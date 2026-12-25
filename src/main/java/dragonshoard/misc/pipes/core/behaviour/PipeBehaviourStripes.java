@@ -1,250 +1,215 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
-
-package buildcraft.transport.pipe.behaviour;
+package dragonshoard.misc.pipes.core.behaviour;
 
 import java.io.IOException;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import dragonshoard.api.core.EnumPipePart;
+import dragonshoard.api.pipes.core.IPipe;
+import dragonshoard.api.pipes.core.IPipeHolder.PipeMessageReceiver;
+import dragonshoard.api.pipes.core.IFlowItems;
+import dragonshoard.api.pipes.core.PipeBehaviour;
+import dragonshoard.api.pipes.core.PipeEventHandler;
+import dragonshoard.api.pipes.core.PipeEventItem;
 
-import net.minecraft.init.Items;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.network.PacketBuffer;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-import net.minecraft.world.WorldServer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.util.FakePlayer;
-import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.LogicalSide;
 
-import dragonshoard.api.core.BuildCraftAPI;
-import dragonshoard.api.mj.IMjConnector;
-import dragonshoard.api.mj.IMjRedstoneReceiver;
-import dragonshoard.api.mj.MjAPI;
-import dragonshoard.api.mj.MjBattery;
-import dragonshoard.api.transport.IStripesActivator;
-import dragonshoard.api.transport.pipe.IFlowItems;
-import dragonshoard.api.transport.pipe.IPipe;
-import dragonshoard.api.transport.pipe.IPipeHolder;
-import dragonshoard.api.transport.pipe.IPipeHolder.PipeMessageReceiver;
-import dragonshoard.api.transport.pipe.PipeApi;
-import dragonshoard.api.transport.pipe.PipeBehaviour;
-import dragonshoard.api.transport.pipe.PipeEventActionActivate;
-import dragonshoard.api.transport.pipe.PipeEventHandler;
-import dragonshoard.api.transport.pipe.PipeEventItem;
-import dragonshoard.api.transport.pipe.PipeEventStatement;
-import dragonshoard.api.transport.pipe.PipeFlow;
-import dragonshoard.api.transport.pluggable.PipePluggable;
+public class PipeBehaviourStripes extends PipeBehaviour {
 
-import buildcraft.lib.misc.BlockUtil;
-import buildcraft.lib.misc.InventoryUtil;
-import buildcraft.lib.misc.MessageUtil;
-import buildcraft.lib.misc.NBTUtilBC;
-import buildcraft.lib.misc.StackUtil;
-
-import buildcraft.transport.BCTransportStatements;
-
-public class PipeBehaviourStripes extends PipeBehaviour implements IStripesActivator, IMjRedstoneReceiver {
-    private final MjBattery battery = new MjBattery(256 * MjAPI.MJ);
-
-    @Nullable
-    public EnumFacing direction = null;
-    private int progress;
+    private Direction direction;
 
     public PipeBehaviourStripes(IPipe pipe) {
         super(pipe);
     }
 
-    public PipeBehaviourStripes(IPipe pipe, NBTTagCompound nbt) {
+    public PipeBehaviourStripes(IPipe pipe, CompoundTag nbt) {
         super(pipe, nbt);
-        battery.deserializeNBT(nbt.getCompoundTag("battery"));
-        setDirection(NBTUtilBC.readEnum(nbt.getTag("direction"), EnumFacing.class));
+
+        if (nbt.contains("direction")) {
+            direction = Direction.from3DDataValue(
+                    nbt.getInt("direction")
+            );
+        }
     }
 
     @Override
-    public NBTTagCompound writeToNbt() {
-        NBTTagCompound nbt = super.writeToNbt();
-        nbt.setTag("battery", battery.serializeNBT());
-        nbt.setTag("direction", NBTUtilBC.writeEnum(direction));
+    public CompoundTag writeToNbt() {
+        CompoundTag nbt = super.writeToNbt();
+
+        if (direction != null) {
+            nbt.putInt("direction", direction.get3DDataValue());
+        }
+
         return nbt;
     }
 
     @Override
-    public void readPayload(PacketBuffer buffer, Side side, MessageContext ctx) throws IOException {
-        super.readPayload(buffer, side, ctx);
-        direction = MessageUtil.readEnumOrNull(buffer, EnumFacing.class);
-    }
-
-    @Override
-    public void writePayload(PacketBuffer buffer, Side side) {
+    public void writePayload(
+            FriendlyByteBuf buffer,
+            LogicalSide side
+    ) {
         super.writePayload(buffer, side);
-        MessageUtil.writeEnumOrNull(buffer, direction);
-    }
+        buffer.writeBoolean(direction != null);
 
-    // Sides
-
-    private void setDirection(@Nullable EnumFacing newValue) {
-        if (direction != newValue) {
-            direction = newValue;
-            if (!pipe.getHolder().getPipeWorld().isRemote) {
-                pipe.getHolder().scheduleNetworkUpdate(PipeMessageReceiver.BEHAVIOUR);
-            }
+        if (direction != null) {
+            buffer.writeEnum(direction);
         }
     }
 
-    // Actions
+    @Override
+    public void readPayload(
+            FriendlyByteBuf buffer,
+            LogicalSide side
+    ) throws IOException {
+        super.readPayload(buffer, side);
 
-    @PipeEventHandler
-    public void addInternalActions(PipeEventStatement.AddActionInternal event) {
-        for (EnumFacing face : EnumFacing.VALUES) {
-            if (!pipe.isConnected(face)) {
-                PipePluggable plug = pipe.getHolder().getPluggable(face);
-                if (plug == null || !plug.isBlocking()) {
-                    event.actions.add(BCTransportStatements.ACTION_PIPE_DIRECTION[face.ordinal()]);
-                }
-            }
+        direction = buffer.readBoolean()
+                ? buffer.readEnum(Direction.class)
+                : null;
+    }
+
+    private void setDirection(Direction newDirection) {
+        if (direction == newDirection) {
+            return;
+        }
+
+        direction = newDirection;
+
+        if (!pipe.getHolder().getPipeWorld().isClientSide) {
+            pipe.getHolder().scheduleNetworkUpdate(
+                    PipeMessageReceiver.BEHAVIOUR
+            );
         }
     }
 
-    @PipeEventHandler
-    public void onActionActivate(PipeEventActionActivate event) {
-        for (EnumFacing face : EnumFacing.VALUES) {
-            if (event.action == BCTransportStatements.ACTION_PIPE_DIRECTION[face.ordinal()]) {
-                setDirection(face);
+    @Override
+    public boolean onPipeActivate(
+            net.minecraft.world.entity.player.Player player,
+            net.minecraft.world.phys.HitResult trace,
+            float hitX,
+            float hitY,
+            float hitZ,
+            EnumPipePart part
+    ) {
+        if (part == EnumPipePart.CENTER) {
+            return advanceDirection();
+        }
+
+        if (part.face != null && !pipe.isConnected(part.face)) {
+            setDirection(part.face);
+            return true;
+        }
+
+        return false;
+    }
+
+    private boolean advanceDirection() {
+        Direction[] directions = Direction.values();
+
+        int start = direction == null
+                ? -1
+                : direction.ordinal();
+
+        for (int i = 1; i <= directions.length; i++) {
+            Direction next = directions[
+                    (start + i + directions.length) % directions.length
+            ];
+
+            if (!pipe.isConnected(next)) {
+                setDirection(next);
+                return true;
             }
         }
-    }
 
-    // IMjRedstoneReceiver
-
-    @Override
-    public boolean canConnect(@Nonnull IMjConnector other) {
-        return true;
-    }
-
-    @Override
-    public long getPowerRequested() {
-        return battery.getCapacity() - battery.getStored();
-    }
-
-    @Override
-    public long receivePower(long microJoules, boolean simulate) {
-        return battery.addPowerChecking(microJoules, simulate);
-    }
-
-    // Stripes
-
-    @Override
-    public boolean canConnect(EnumFacing face, PipeBehaviour other) {
-        return !(other instanceof PipeBehaviourStripes);
+        setDirection(null);
+        return false;
     }
 
     @Override
     public void onTick() {
-        World world = pipe.getHolder().getPipeWorld();
-        BlockPos pos = pipe.getHolder().getPipePos();
-        if (world.isRemote) {
+        Level level = pipe.getHolder().getPipeWorld();
+
+        if (level.isClientSide) {
             return;
         }
+
         if (direction == null || pipe.isConnected(direction)) {
-            int sides = 0;
-            EnumFacing dir = null;
-            for (EnumFacing face : EnumFacing.VALUES) {
+            Direction found = null;
+            int connectedSides = 0;
+
+            for (Direction face : Direction.values()) {
                 if (pipe.isConnected(face)) {
-                    sides++;
-                    dir = face;
+                    connectedSides++;
+                    found = face;
                 }
             }
-            if (sides == 1) {
-                setDirection(dir.getOpposite());
+
+            if (connectedSides == 1) {
+                setDirection(found.getOpposite());
             } else {
                 setDirection(null);
             }
-        }
-        battery.tick(world, pipe.getHolder().getPipePos());
-        if (direction != null) {
-            BlockPos offset = pos.offset(direction);
-            long target = BlockUtil.computeBlockBreakPower(world, offset);
-            if (target > 0) {
-                int offsetHash = offset.hashCode();
-                if (progress < target) {
-                    progress += battery.extractPower(0, Math.min(target - progress, MjAPI.MJ * 10));
-                    if (progress > 0) {
-                        world.sendBlockBreakProgress(offsetHash, offset, (int) (progress * 9 / target));
-                    }
-                } else {
-                    BlockUtil.breakBlockAndGetDrops(
-                        (WorldServer) world,
-                        offset,
-                        new ItemStack(Items.DIAMOND_PICKAXE),
-                        pipe.getHolder().getOwner()
-                    ).ifPresent(stacks -> stacks.forEach(stack -> sendItem(stack, direction)));
-                    progress = 0;
-                }
-            }
-        } else {
-            progress = 0;
         }
     }
 
     @PipeEventHandler
     public void onDrop(PipeEventItem.Drop event) {
-        if (direction == null) {
+        // Stripes registry item processing will be restored
+        // when its modern registry API is migrated.
+    }
+
+    public void dropItem(ItemStack stack, Direction dropDirection) {
+        if (stack.isEmpty()) {
             return;
         }
-        IPipeHolder holder = pipe.getHolder();
-        World world = holder.getPipeWorld();
-        BlockPos pos = holder.getPipePos();
-        FakePlayer player = BuildCraftAPI.fakePlayerProvider.getFakePlayer((WorldServer) world, holder.getOwner(), pos);
-        player.inventory.clear();
-        // set the main hand of the fake player to the stack
-        player.inventory.setInventorySlotContents(player.inventory.currentItem, event.getStack());
-        if (PipeApi.stripeRegistry.handleItem(world, pos, direction, event.getStack(), player, this)) {
-            event.setStack(StackUtil.EMPTY);
-            for (int i = 0; i < player.inventory.getSizeInventory(); i++) {
-                ItemStack stack = player.inventory.removeStackFromSlot(i);
-                if (!stack.isEmpty()) {
-                    sendItem(stack, direction);
-                }
-            }
+
+        Level level = pipe.getHolder().getPipeWorld();
+
+        if (level.isClientSide) {
+            return;
         }
+
+        BlockPos pos = pipe.getHolder().getPipePos();
+        Vec3 center = Vec3.atCenterOf(pos);
+
+        ItemEntity entity = new ItemEntity(
+                level,
+                center.x,
+                center.y,
+                center.z,
+                stack.copy()
+        );
+
+        entity.setDeltaMovement(
+                dropDirection.getStepX() * 0.1,
+                dropDirection.getStepY() * 0.1,
+                dropDirection.getStepZ() * 0.1
+        );
+
+        level.addFreshEntity(entity);
     }
 
-    @Override
-    public void dropItem(@Nonnull ItemStack stack, EnumFacing direction) {
-        InventoryUtil.drop(pipe.getHolder().getPipeWorld(), pipe.getHolder().getPipePos(), stack);
-    }
-
-    @Override
-    public boolean sendItem(@Nonnull ItemStack stack, EnumFacing from) {
-        PipeFlow flow = pipe.getFlow();
-        if (flow instanceof IFlowItems) {
-            ((IFlowItems) flow).insertItemsForce(stack, from, null, 0.02);
-            return true;
-        } else {
+    public boolean sendItem(ItemStack stack, Direction from) {
+        if (stack.isEmpty()) {
             return false;
         }
+
+        if (pipe.getFlow() instanceof IFlowItems flow) {
+            flow.insertItemsForce(stack, from, null, 0.02);
+            return true;
+        }
+
+        return false;
     }
 
-    @Override
-    public <T> T getCapability(@Nonnull Capability<T> capability, EnumFacing facing) {
-        if (capability == MjAPI.CAP_REDSTONE_RECEIVER) {
-            return MjAPI.CAP_REDSTONE_RECEIVER.cast(this);
-        }
-        if (capability == MjAPI.CAP_RECEIVER) {
-            return MjAPI.CAP_RECEIVER.cast(this);
-        }
-        if (capability == MjAPI.CAP_CONNECTOR) {
-            return MjAPI.CAP_CONNECTOR.cast(this);
-        }
-        return super.getCapability(capability, facing);
+    public Direction getDirection() {
+        return direction;
     }
 }

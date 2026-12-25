@@ -1,24 +1,14 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
+package dragonshoard.misc.pipes.core.behaviour;
 
-package buildcraft.transport.pipe.behaviour;
+import dragonshoard.api.pipes.core.IPipe;
+import dragonshoard.api.pipes.core.IFlowRedstoneFlux;
+import dragonshoard.api.pipes.core.PipeBehaviour;
 
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.EnumFacing;
-
-import net.minecraftforge.energy.CapabilityEnergy;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.energy.IEnergyStorage;
-
-import dragonshoard.api.mj.IMjReceiver;
-import dragonshoard.api.mj.MjAPI;
-import dragonshoard.api.transport.pipe.IPipe;
-import dragonshoard.api.transport.pipe.PipeBehaviour;
-
-import buildcraft.transport.pipe.flow.PipeFlowRedstoneFlux;
 
 public class PipeBehaviourWoodPower extends PipeBehaviour {
 
@@ -26,33 +16,36 @@ public class PipeBehaviourWoodPower extends PipeBehaviour {
         super(pipe);
     }
 
-    public PipeBehaviourWoodPower(IPipe pipe, NBTTagCompound nbt) {
+    public PipeBehaviourWoodPower(IPipe pipe, CompoundTag nbt) {
         super(pipe, nbt);
     }
 
     @Override
-    public boolean canConnect(EnumFacing face, PipeBehaviour other) {
+    public boolean canConnect(Direction face, PipeBehaviour other) {
         return !(other instanceof PipeBehaviourWoodPower);
     }
 
     @Override
-    public int getTextureIndex(EnumFacing face) {
+    public int getTextureIndex(Direction face) {
         if (face == null) {
             return 0;
         }
+
         if (pipe.getConnectedPipe(face) != null) {
             return 0;
         }
-        TileEntity tile = pipe.getConnectedTile(face);
-        if (tile == null) {
+
+        BlockEntity tile = pipe.getConnectedTile(face);
+
+        if (tile == null || !(pipe.getFlow() instanceof IFlowRedstoneFlux)) {
             return 0;
         }
-        if (pipe.getFlow() instanceof PipeFlowRedstoneFlux) {
-            IEnergyStorage recv = tile.getCapability(CapabilityEnergy.ENERGY, face.getOpposite());
-            return recv == null ? 1 : recv.canReceive() ? 0 : 1;
-        } else {
-            IMjReceiver recv = tile.getCapability(MjAPI.CAP_RECEIVER, face.getOpposite());
-            return recv == null ? 1 : recv.canReceive() ? 0 : 1;
-        }
+
+        IEnergyStorage receiver = tile.getCapability(
+                ForgeCapabilities.ENERGY,
+                face.getOpposite()
+        ).orElse(null);
+
+        return receiver == null || !receiver.canReceive() ? 1 : 0;
     }
 }

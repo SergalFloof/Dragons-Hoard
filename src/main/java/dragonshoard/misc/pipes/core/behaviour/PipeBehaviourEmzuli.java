@@ -1,234 +1,307 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
 
-package buildcraft.transport.pipe.behaviour;
+package dragonshoard.misc.pipes.core.behaviour;
 
 import java.io.IOException;
-import java.util.Collections;
 import java.util.EnumMap;
 import java.util.EnumSet;
 
-import javax.annotation.Nonnull;
+import dragonshoard.api.pipes.core.IPipe;
+import dragonshoard.api.pipes.core.IPipeHolder.PipeMessageReceiver;
 
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.EnumDyeColor;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.network.PacketBuffer;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.math.RayTraceResult;
-
-import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import net.minecraftforge.fml.relauncher.Side;
-
-import dragonshoard.api.core.EnumPipePart;
-import dragonshoard.api.core.IStackFilter;
-import dragonshoard.api.transport.pipe.IFlowItems;
-import dragonshoard.api.transport.pipe.IPipe;
-import dragonshoard.api.transport.pipe.IPipeHolder.PipeMessageReceiver;
-import dragonshoard.api.transport.pipe.PipeEventActionActivate;
-import dragonshoard.api.transport.pipe.PipeEventStatement;
-
-import buildcraft.lib.misc.EntityUtil;
-import buildcraft.lib.misc.MessageUtil;
-import buildcraft.lib.misc.NBTUtilBC;
-import buildcraft.lib.misc.StackUtil;
-import buildcraft.lib.tile.item.ItemHandlerSimple;
-
-import buildcraft.transport.BCTransportGuis;
-import buildcraft.transport.BCTransportStatements;
-import buildcraft.transport.statements.ActionExtractionPreset;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.world.item.DyeColor;
+import net.minecraftforge.fml.LogicalSide;
+import net.minecraftforge.items.ItemStackHandler;
 
 public class PipeBehaviourEmzuli extends PipeBehaviourWood {
 
     public enum SlotIndex {
-        SQUARE(EnumDyeColor.RED),
-        CIRCLE(EnumDyeColor.GREEN),
-        TRIANGLE(EnumDyeColor.BLUE),
-        CROSS(EnumDyeColor.YELLOW);
+        SQUARE(DyeColor.RED),
+        CIRCLE(DyeColor.GREEN),
+        TRIANGLE(DyeColor.BLUE),
+        CROSS(DyeColor.YELLOW);
 
         public static final SlotIndex[] VALUES = values();
 
-        public final EnumDyeColor colour;
+        public final DyeColor colour;
 
-        SlotIndex(EnumDyeColor colour) {
+        SlotIndex(DyeColor colour) {
             this.colour = colour;
         }
 
         public SlotIndex next() {
-            // @formatter:off
-            switch (this) {
-                case SQUARE: return CIRCLE;
-                case CIRCLE: return TRIANGLE;
-                case TRIANGLE: return CROSS;
-                case CROSS: return SQUARE;
-                default: throw new IllegalStateException("Unknown SlotIndex - " + this + " - " + this.ordinal());
-            }
-            // @formatter:on
+            return values()[(ordinal() + 1) % values().length];
         }
     }
 
-    public final EnumMap<SlotIndex, EnumDyeColor> slotColours = new EnumMap<>(SlotIndex.class);
-    public final ItemHandlerSimple invFilters = new ItemHandlerSimple(4, null);
-    private final EnumSet<SlotIndex> activeSlots;
-    private final byte[] activatedTtl = new byte[SlotIndex.VALUES.length];
-    private SlotIndex currentSlot = null;
+    public final EnumMap<SlotIndex, DyeColor> slotColours =
+            new EnumMap<>(SlotIndex.class);
 
-    private final IStackFilter filter = this::filterMatches;
+    public final ItemStackHandler invFilters = new ItemStackHandler(4) {
+        @Override
+        protected void onContentsChanged(int slot) {
+            PipeBehaviourEmzuli.this.onFilterChanged(slot);
+        }
+    };
+
+    private final EnumSet<SlotIndex> activeSlots =
+            EnumSet.noneOf(SlotIndex.class);
+
+    private final byte[] activatedTtl = new byte[SlotIndex.VALUES.length];
+
+    private SlotIndex currentSlot;
 
     public PipeBehaviourEmzuli(IPipe pipe) {
         super(pipe);
-        activeSlots = EnumSet.noneOf(SlotIndex.class);
     }
 
-    public PipeBehaviourEmzuli(IPipe pipe, NBTTagCompound nbt) {
+    public PipeBehaviourEmzuli(IPipe pipe, CompoundTag nbt) {
         super(pipe, nbt);
-        invFilters.deserializeNBT(nbt.getCompoundTag("Filters"));
-        activeSlots = NBTUtilBC.readEnumSet(nbt.getTag("activeSlots"), SlotIndex.class);
-        currentSlot = NBTUtilBC.readEnum(nbt.getTag("currentSlot"), SlotIndex.class);
+
+        if (nbt.contains("Filters")) {
+            invFilters.deserializeNBT(nbt.getCompound("Filters"));
+        }
+
         for (SlotIndex index : SlotIndex.VALUES) {
-            byte c = nbt.getByte("slotColors[" + index.ordinal() + "]");
-            if (c > 0 && c <= 16) {
-                slotColours.put(index, EnumDyeColor.byMetadata(c - 1));
+            String key = "slotColors[" + index.ordinal() + "]";
+            int colour = nbt.getInt(key);
+
+            if (nbt.contains(key)) {
+                slotColours.put(index, DyeColor.byId(colour));
             }
+
+            activatedTtl[index.ordinal()] =
+                    nbt.getByte("activatedTtl[" + index.ordinal() + "]");
+        }
+
+        for (int ordinal : nbt.getIntArray("activeSlots")) {
+            if (ordinal >= 0 && ordinal < SlotIndex.VALUES.length) {
+                activeSlots.add(SlotIndex.VALUES[ordinal]);
+            }
+        }
+
+        int current = nbt.getInt("currentSlot");
+        if (current >= 0 && current < SlotIndex.VALUES.length) {
+            currentSlot = SlotIndex.VALUES[current];
+        }
+
+        if (currentSlot == null || !isSlotAvailable(currentSlot)) {
+            currentSlot = getNextSlot();
         }
     }
 
     @Override
-    public NBTTagCompound writeToNbt() {
-        NBTTagCompound nbt = super.writeToNbt();
-        nbt.setTag("Filters", invFilters.serializeNBT());
-        nbt.setTag("activeSlots", NBTUtilBC.writeEnumSet(activeSlots, SlotIndex.class));
-        nbt.setTag("currentSlot", NBTUtilBC.writeEnum(currentSlot));
+    public CompoundTag writeToNbt() {
+        CompoundTag nbt = super.writeToNbt();
+
+        nbt.put("Filters", invFilters.serializeNBT());
+
+        int[] active = activeSlots.stream()
+                .mapToInt(Enum::ordinal)
+                .toArray();
+
+        nbt.putIntArray("activeSlots", active);
+        nbt.putInt("currentSlot",
+                currentSlot == null ? -1 : currentSlot.ordinal());
+
         for (SlotIndex index : SlotIndex.VALUES) {
-            EnumDyeColor c = slotColours.get(index);
-            nbt.setByte("slotColors[" + index.ordinal() + "]", (byte) (c == null ? 0 : c.getMetadata() + 1));
+            DyeColor colour = slotColours.get(index);
+
+            if (colour != null) {
+                nbt.putInt(
+                        "slotColors[" + index.ordinal() + "]",
+                        colour.getId()
+                );
+            }
+
+            nbt.putByte(
+                    "activatedTtl[" + index.ordinal() + "]",
+                    activatedTtl[index.ordinal()]
+            );
         }
+
         return nbt;
     }
 
     @Override
-    public void readPayload(PacketBuffer buffer, Side side, MessageContext ctx) throws IOException {
-        super.readPayload(buffer, side, ctx);
-        if (side == Side.CLIENT) {
-            for (SlotIndex index : SlotIndex.VALUES) {
-                EnumDyeColor colour = MessageUtil.readEnumOrNull(buffer, EnumDyeColor.class);
-                if (colour == null) {
-                    slotColours.remove(index);
-                } else {
-                    slotColours.put(index, colour);
-                }
-            }
-            activeSlots.clear();
-            activeSlots.addAll(MessageUtil.readEnumSet(buffer, SlotIndex.class));
-            currentSlot = MessageUtil.readEnumOrNull(buffer, SlotIndex.class);
-        }
-    }
-
-    @Override
-    public void writePayload(PacketBuffer buffer, Side side) {
+    public void writePayload(FriendlyByteBuf buffer, LogicalSide side) {
         super.writePayload(buffer, side);
-        if (side == Side.SERVER) {
+
+        if (side == LogicalSide.SERVER) {
             for (SlotIndex index : SlotIndex.VALUES) {
-                MessageUtil.writeEnumOrNull(buffer, slotColours.get(index));
+                DyeColor colour = slotColours.get(index);
+                buffer.writeBoolean(colour != null);
+
+                if (colour != null) {
+                    buffer.writeEnum(colour);
+                }
+
+                buffer.writeByte(activatedTtl[index.ordinal()]);
             }
-            MessageUtil.writeEnumSet(buffer, activeSlots, SlotIndex.class);
-            MessageUtil.writeEnumOrNull(buffer, currentSlot);
+
+            buffer.writeByte(activeSlots.size());
+
+            for (SlotIndex index : activeSlots) {
+                buffer.writeEnum(index);
+            }
+
+            buffer.writeInt(
+                    currentSlot == null ? -1 : currentSlot.ordinal()
+            );
         }
     }
 
     @Override
-    protected int extractItems(IFlowItems flow, EnumFacing dir, int count, boolean simulate) {
-        if (currentSlot == null && activeSlots.size() > 0) {
-            currentSlot = getNextSlot();
-        }
-        if (currentSlot == null) return 0;
-        int extracted = flow.tryExtractItems(count, dir, slotColours.get(currentSlot), filter, simulate);
-        if (extracted > 0 && !simulate) {
-            currentSlot = getNextSlot();
-            pipe.getHolder().scheduleNetworkUpdate(PipeMessageReceiver.BEHAVIOUR);
-        }
-        return extracted;
-    }
+    public void readPayload(
+            FriendlyByteBuf buffer,
+            LogicalSide side
+    ) throws IOException {
+        super.readPayload(buffer, side);
 
-    private boolean filterMatches(@Nonnull ItemStack stack) {
-        if (currentSlot == null) return false;
-        ItemStack current = invFilters.getStackInSlot(currentSlot.ordinal());
-        if (StackUtil.isMatchingItemOrList(current, stack)) {
-            return true;
+        if (side == LogicalSide.CLIENT) {
+            for (SlotIndex index : SlotIndex.VALUES) {
+                if (buffer.readBoolean()) {
+                    slotColours.put(index, buffer.readEnum(DyeColor.class));
+                } else {
+                    slotColours.remove(index);
+                }
+
+                activatedTtl[index.ordinal()] = buffer.readByte();
+            }
+
+            activeSlots.clear();
+
+            int activeCount = buffer.readUnsignedByte();
+
+            for (int i = 0; i < activeCount; i++) {
+                activeSlots.add(buffer.readEnum(SlotIndex.class));
+            }
+
+            int current = buffer.readInt();
+
+            currentSlot = current >= 0 && current < SlotIndex.VALUES.length
+                    ? SlotIndex.VALUES[current]
+                    : null;
         }
-        return false;
     }
 
     @Override
     public void onTick() {
         super.onTick();
-        if (pipe.getHolder().getPipeWorld().isRemote) {
+
+        if (pipe.getHolder().getPipeWorld().isClientSide()) {
             return;
         }
+
+        boolean changed = false;
+
         for (SlotIndex index : SlotIndex.VALUES) {
-            byte val = activatedTtl[index.ordinal()];
-            if (val > 0) {
-                val--;
-                activatedTtl[index.ordinal()] = val;
+            int ordinal = index.ordinal();
+            byte ttl = activatedTtl[ordinal];
+
+            if (ttl > 0) {
+                ttl--;
+                activatedTtl[ordinal] = ttl;
+                changed = true;
             }
-            if (val == 0) {
-                activeSlots.remove(index);
+
+            if (ttl == 0 && activeSlots.remove(index)) {
+                changed = true;
+
                 if (currentSlot == index) {
                     currentSlot = getNextSlot();
-                    pipe.getHolder().scheduleNetworkUpdate(PipeMessageReceiver.BEHAVIOUR);
                 }
             }
         }
+
+        if (changed) {
+            pipe.getHolder().scheduleNetworkUpdate(
+                    PipeMessageReceiver.BEHAVIOUR
+            );
+        }
+    }
+
+    public void activateSlot(SlotIndex index) {
+        if (index == null || invFilters.getStackInSlot(index.ordinal()).isEmpty()) {
+            return;
+        }
+
+        activeSlots.add(index);
+        activatedTtl[index.ordinal()] = 2;
+
+        if (currentSlot == null) {
+            currentSlot = index;
+        }
+
+        pipe.getHolder().scheduleNetworkUpdate(
+                PipeMessageReceiver.BEHAVIOUR
+        );
+    }
+
+    public void setSlotColour(SlotIndex index, DyeColor colour) {
+        if (index == null) {
+            return;
+        }
+
+        if (colour == null) {
+            slotColours.remove(index);
+        } else {
+            slotColours.put(index, colour);
+        }
+
+        pipe.getHolder().scheduleNetworkUpdate(
+                PipeMessageReceiver.BEHAVIOUR
+        );
+    }
+
+    private void onFilterChanged(int slot) {
+        SlotIndex changed = SlotIndex.VALUES[slot];
+
+        if (invFilters.getStackInSlot(slot).isEmpty()) {
+            activeSlots.remove(changed);
+            activatedTtl[slot] = 0;
+
+            if (currentSlot == changed) {
+                currentSlot = getNextSlot();
+            }
+        } else if (currentSlot == null) {
+            currentSlot = changed;
+        }
+
+        pipe.getHolder().scheduleNetworkUpdate(
+                PipeMessageReceiver.BEHAVIOUR
+        );
+    }
+
+    private boolean isSlotAvailable(SlotIndex index) {
+        return activeSlots.contains(index)
+                && !invFilters.getStackInSlot(index.ordinal()).isEmpty();
     }
 
     private SlotIndex getNextSlot() {
-        SlotIndex current = currentSlot == null ? SlotIndex.CROSS : currentSlot;
-        int i = SlotIndex.VALUES.length;
-        while (i-- > 0) {
-            current = current.next();
-            if (activeSlots.contains(current) && !invFilters.getStackInSlot(current.ordinal()).isEmpty()) {
-                return current;
+        SlotIndex start = currentSlot == null
+                ? SlotIndex.CROSS
+                : currentSlot;
+
+        SlotIndex next = start;
+
+        for (int i = 0; i < SlotIndex.VALUES.length; i++) {
+            next = next.next();
+
+            if (isSlotAvailable(next)) {
+                return next;
             }
         }
+
         return null;
     }
 
     public SlotIndex getCurrentSlot() {
-        return this.currentSlot;
+        return currentSlot;
     }
 
     public EnumSet<SlotIndex> getActiveSlots() {
-        return this.activeSlots;
-    }
-
-    @Override
-    public boolean onPipeActivate(EntityPlayer player, RayTraceResult trace, float hitX, float hitY, float hitZ, EnumPipePart part) {
-        if (EntityUtil.getWrenchHand(player) != null) {
-            return super.onPipeActivate(player, trace, hitX, hitY, hitZ, part);
-        }
-        if (player.isServerWorld()) {
-            BCTransportGuis.PIPE_EMZULI.openGui(player, pipe.getHolder().getPipePos());
-        }
-        return true;
-    }
-
-    @Override
-    public void addActions(PipeEventStatement.AddActionInternal event) {
-        super.addActions(event);
-        Collections.addAll(event.actions, BCTransportStatements.ACTION_EXTRACTION_PRESET);
-    }
-
-    @Override
-    public void onActionActivate(PipeEventActionActivate event) {
-        super.onActionActivate(event);
-        if (event.action instanceof ActionExtractionPreset) {
-            ActionExtractionPreset preset = (ActionExtractionPreset) event.action;
-            activeSlots.add(preset.index);
-            activatedTtl[preset.index.ordinal()] = 2;
-        }
+        return EnumSet.copyOf(activeSlots);
     }
 }

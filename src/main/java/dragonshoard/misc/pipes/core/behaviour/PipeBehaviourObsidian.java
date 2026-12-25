@@ -1,104 +1,71 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
-
-package buildcraft.transport.pipe.behaviour;
+package dragonshoard.misc.pipes.core.behaviour;
 
 import java.util.List;
+import java.util.Map;
 import java.util.WeakHashMap;
 
-import javax.annotation.Nonnull;
+import dragonshoard.api.pipes.core.IFlowItems;
+import dragonshoard.api.pipes.core.IPipe;
+import dragonshoard.api.pipes.core.PipeBehaviour;
+import dragonshoard.api.pipes.core.PipeEventHandler;
+import dragonshoard.api.pipes.core.PipeEventItem;
 
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.item.EntityItem;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.math.AxisAlignedBB;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
-import net.minecraftforge.common.capabilities.Capability;
-
-import dragonshoard.api.inventory.IItemTransactor;
-import dragonshoard.api.mj.IMjConnector;
-import dragonshoard.api.mj.IMjRedstoneReceiver;
-import dragonshoard.api.mj.MjAPI;
-import dragonshoard.api.mj.MjCapabilityHelper;
-import dragonshoard.api.transport.pipe.IFlowFluid;
-import dragonshoard.api.transport.pipe.IFlowItems;
-import dragonshoard.api.transport.pipe.IPipe;
-import dragonshoard.api.transport.pipe.PipeBehaviour;
-import dragonshoard.api.transport.pipe.PipeEventHandler;
-import dragonshoard.api.transport.pipe.PipeEventItem;
-import dragonshoard.api.transport.pipe.PipeFlow;
-
-import buildcraft.lib.inventory.ItemTransactorHelper;
-import buildcraft.lib.inventory.filter.StackFilter;
-import buildcraft.lib.misc.BoundingBoxUtil;
-import buildcraft.lib.misc.VecUtil;
-
-public class PipeBehaviourObsidian extends PipeBehaviour implements IMjRedstoneReceiver {
-    private static final long POWER_PER_ITEM = MjAPI.MJ / 2;
-    private static final long POWER_PER_METRE = MjAPI.MJ / 4;
+public class PipeBehaviourObsidian extends PipeBehaviour {
 
     private static final double INSERT_SPEED = 0.04;
     private static final int DROP_GAP = 20;
+    private static final int SUCK_DISTANCE = 4;
 
-    private final MjCapabilityHelper mjCaps = new MjCapabilityHelper(this);
-    /** Map of recently dropped item to the tick when it can be picked up */
-    private final WeakHashMap<EntityItem, Long> entityDropTime = new WeakHashMap<>();
-    private int toWaitTicks = 0;
+    private final Map<ItemEntity, Long> entityDropTime = new WeakHashMap<>();
+
+    private int toWaitTicks;
 
     public PipeBehaviourObsidian(IPipe pipe) {
         super(pipe);
     }
 
-    public PipeBehaviourObsidian(IPipe pipe, NBTTagCompound nbt) {
+    public PipeBehaviourObsidian(IPipe pipe, net.minecraft.nbt.CompoundTag nbt) {
         super(pipe, nbt);
-        // Saves us from writing out the entity item's ID
         toWaitTicks = DROP_GAP;
     }
 
     @Override
-    public NBTTagCompound writeToNbt() {
-        NBTTagCompound nbt = super.writeToNbt();
-        return nbt;
-    }
-
-    @Override
-    public void onTick() {
-        if (pipe.getHolder().getPipeWorld().isRemote) {
-            return;
-        }
-        toWaitTicks--;
-        if (toWaitTicks > 0) {
-            return;
-        } else {
-            toWaitTicks = 0;
-        }
-    }
-
-    @Override
-    public boolean canConnect(EnumFacing face, PipeBehaviour other) {
+    public boolean canConnect(Direction face, PipeBehaviour other) {
         return !(other instanceof PipeBehaviourObsidian);
     }
 
     @Override
     public void onEntityCollide(Entity entity) {
-        if (pipe.getHolder().getPipeWorld().isRemote) {
+        Level level = pipe.getHolder().getPipeWorld();
+
+        if (level.isClientSide || toWaitTicks > 0) {
             return;
         }
-        EnumFacing openFace = getOpenFace();
+
+        if (!(entity instanceof ItemEntity itemEntity)) {
+            return;
+        }
+
+        Direction openFace = getOpenFace();
+
         if (openFace != null) {
-            trySuckEntity(entity, openFace, Long.MAX_VALUE, false);
+            trySuckItem(itemEntity, openFace);
         }
     }
 
-    private EnumFacing getOpenFace() {
-        EnumFacing openFace = null;
-        for (EnumFacing face : EnumFacing.VALUES) {
+    private Direction getOpenFace() {
+        Direction openFace = null;
+
+        for (Direction face : Direction.values()) {
             if (pipe.isConnected(face)) {
                 if (openFace == null) {
                     openFace = face.getOpposite();
@@ -107,125 +74,102 @@ public class PipeBehaviourObsidian extends PipeBehaviour implements IMjRedstoneR
                 }
             }
         }
+
         return openFace;
     }
 
-    protected AxisAlignedBB getSuckingBox(EnumFacing openFace, int distance) {
-        AxisAlignedBB bb = BoundingBoxUtil.makeAround(VecUtil.convertCenter(pipe.getHolder().getPipePos()), 0.4);
-        switch (openFace) {
-            default:
-            case WEST:
-                return bb.offset(-distance, 0, 0).grow(0.5, distance, distance);
-            case EAST:
-                return bb.offset(distance, 0, 0).grow(0.5, distance, distance);
-            case DOWN:
-                return bb.offset(0, -distance, 0).grow(distance, 0.5, distance);
-            case UP:
-                return bb.offset(0, distance, 0).grow(distance, 0.5, distance);
-            case NORTH:
-                return bb.offset(0, 0, -distance).grow(distance, distance, 0.5);
-            case SOUTH:
-                return bb.offset(0, 0, distance).grow(distance, distance, 0.5);
-        }
+    protected AABB getSuckingBox(Direction openFace, int distance) {
+        BlockPos pos = pipe.getHolder().getPipePos();
+        Vec3 center = Vec3.atCenterOf(pos);
+
+        AABB box = new AABB(
+                center.x - 0.4,
+                center.y - 0.4,
+                center.z - 0.4,
+                center.x + 0.4,
+                center.y + 0.4,
+                center.z + 0.4
+        );
+
+        return switch (openFace) {
+            case WEST -> box.move(-distance, 0, 0)
+                    .inflate(0.5, distance, distance);
+            case EAST -> box.move(distance, 0, 0)
+                    .inflate(0.5, distance, distance);
+            case DOWN -> box.move(0, -distance, 0)
+                    .inflate(distance, 0.5, distance);
+            case UP -> box.move(0, distance, 0)
+                    .inflate(distance, 0.5, distance);
+            case NORTH -> box.move(0, 0, -distance)
+                    .inflate(distance, distance, 0.5);
+            case SOUTH -> box.move(0, 0, distance)
+                    .inflate(distance, distance, 0.5);
+        };
     }
 
-    /** @return The left over power */
-    protected long trySuckEntity(Entity entity, EnumFacing faceFrom, long power, boolean simulate) {
-        if (entity.isDead || entity instanceof EntityLivingBase) {
-            return power;
+    private boolean trySuckItem(ItemEntity entity, Direction faceFrom) {
+        if (entity.isRemoved() || entity.getItem().isEmpty()) {
+            return false;
         }
 
-        Long tickPickupObj = entityDropTime.get(entity);
-        if (tickPickupObj != null) {
-            long tickPickup = tickPickupObj;
-            long tickNow = pipe.getHolder().getPipeWorld().getTotalWorldTime();
-            if (tickNow < tickPickup) {
-                return power;
-            } else {
-                entityDropTime.remove(entity);
+        Long pickupTime = entityDropTime.get(entity);
+        long currentTime = pipe.getHolder().getPipeWorld().getGameTime();
+
+        if (pickupTime != null) {
+            if (currentTime < pickupTime) {
+                return false;
             }
+
+            entityDropTime.remove(entity);
         }
 
-        PipeFlow flow = pipe.getFlow();
-
-        IFlowItems flowItem = flow instanceof IFlowItems ? (IFlowItems) flow : null;
-        IFlowFluid flowFluid = flow instanceof IFlowFluid ? (IFlowFluid) flow : null;
-
-        IItemTransactor transactor = ItemTransactorHelper.getTransactorForEntity(entity, faceFrom.getOpposite());
-
-        if (flowItem != null) {
-            long powerReqPerItem;
-            int max;
-            if (power == Long.MAX_VALUE) {
-                max = Integer.MAX_VALUE;
-                powerReqPerItem = 0;
-            } else {
-                double distance = Math.sqrt(entity.getDistanceSqToCenter(pipe.getHolder().getPipePos()));
-                powerReqPerItem = (long) (Math.max(1, distance) * POWER_PER_METRE + POWER_PER_ITEM);
-                max = (int) (power / powerReqPerItem);
-            }
-            ItemStack extracted = transactor.extract(StackFilter.ALL, 1, max, simulate);
-            if (!extracted.isEmpty()) {
-                if (!simulate) {
-                    flowItem.insertItemsForce(extracted, faceFrom, null, INSERT_SPEED);
-                }
-                return power - powerReqPerItem * extracted.getCount();
-            }
+        if (!(pipe.getFlow() instanceof IFlowItems flow)) {
+            return false;
         }
-        if (flowFluid != null) {
-            // TODO: Fluid extraction!
-        }
-        return power;
+
+        ItemStack stack = entity.getItem().copy();
+
+        flow.insertItemsForce(stack, faceFrom, null, INSERT_SPEED);
+
+        entity.discard();
+        toWaitTicks = DROP_GAP;
+        return true;
     }
 
     @PipeEventHandler
     public void onPipeDrop(PipeEventItem.Drop drop) {
-        entityDropTime.put(drop.getEntity(), pipe.getHolder().getPipeWorld().getTotalWorldTime() + DROP_GAP);
-    }
-
-    // IMjRedstoneReceiver
-
-    @Override
-    public boolean canConnect(@Nonnull IMjConnector other) {
-        return true;
+        entityDropTime.put(
+                drop.getEntity(),
+                pipe.getHolder().getPipeWorld().getGameTime() + DROP_GAP
+        );
     }
 
     @Override
-    public long getPowerRequested() {
-        final long power = 512 * MjAPI.MJ;
-        return power - receivePower(power, true);
-    }
+    public void onTick() {
+        Level level = pipe.getHolder().getPipeWorld();
 
-    @Override
-    public long receivePower(long microJoules, boolean simulate) {
-        if (toWaitTicks > 0) {
-            return microJoules;
-        }
-        EnumFacing openFace = getOpenFace();
-        if (openFace == null) {
-            return microJoules;
+        if (level.isClientSide || toWaitTicks > 0) {
+            if (toWaitTicks > 0) {
+                toWaitTicks--;
+            }
+            return;
         }
 
-        for (int d = 1; d < 5; d++) {
-            AxisAlignedBB aabb = getSuckingBox(openFace, d);
-            List<Entity> discoveredEntities = pipe.getHolder().getPipeWorld().getEntitiesWithinAABB(Entity.class, aabb);
+        Direction openFace = getOpenFace();
 
-            for (Entity entity : discoveredEntities) {
-                long leftOver = trySuckEntity(entity, openFace, microJoules, simulate);
-                if (leftOver < microJoules) {
-                    return leftOver;
+        if (openFace == null || !(pipe.getFlow() instanceof IFlowItems)) {
+            return;
+        }
+
+        for (int distance = 1; distance <= SUCK_DISTANCE; distance++) {
+            AABB box = getSuckingBox(openFace, distance);
+            List<ItemEntity> items = level.getEntitiesOfClass(ItemEntity.class, box);
+
+            for (ItemEntity item : items) {
+                if (trySuckItem(item, openFace)) {
+                    return;
                 }
             }
         }
-        return microJoules - MjAPI.MJ;
-    }
-
-    @Override
-    public <T> T getCapability(Capability<T> capability, EnumFacing facing) {
-        T cap = mjCaps.getCapability(capability, facing);
-        if (cap != null) {
-            return cap;
-        }
-        return super.getCapability(capability, facing);
     }
 }

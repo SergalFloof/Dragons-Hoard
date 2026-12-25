@@ -1,82 +1,51 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
+package dragonshoard.misc.pipes.core.behaviour;
 
-package buildcraft.transport.pipe.behaviour;
+import dragonshoard.api.pipes.core.IPipe;
+import dragonshoard.api.pipes.core.IPipeHolder.PipeMessageReceiver;
+import dragonshoard.api.pipes.core.PipeBehaviour;
 
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.math.RayTraceResult;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 
-import net.minecraftforge.items.IItemHandlerModifiable;
-
-import dragonshoard.api.BCModules;
-import dragonshoard.api.core.EnumPipePart;
-import dragonshoard.api.transport.pipe.IPipe;
-import dragonshoard.api.transport.pipe.PipeBehaviour;
-
-import buildcraft.lib.misc.AdvancementUtil;
-import buildcraft.lib.tile.item.ItemHandlerSimple;
-
-import buildcraft.transport.BCTransportGuis;
+import net.minecraftforge.items.ItemStackHandler;
 
 public abstract class PipeBehaviourDiamond extends PipeBehaviour {
 
     public static final int FILTERS_PER_SIDE = 9;
-    public static final ResourceLocation ADVANCEMENT_NEED_LIST =
-        BCModules.TRANSPORT.createLocation("too_many_pipe_filters");
 
-    public final ItemHandlerSimple filters = new ItemHandlerSimple(FILTERS_PER_SIDE * 6, this::onFilterSlotChange);
+    public final ItemStackHandler filters = new ItemStackHandler(FILTERS_PER_SIDE * 6) {
+        @Override
+        protected void onContentsChanged(int slot) {
+            if (pipe.getHolder().getPipeWorld().isClientSide) {
+                return;
+            }
+
+            pipe.getHolder().scheduleNetworkUpdate(PipeMessageReceiver.BEHAVIOUR);
+            pipe.markForUpdate();
+        }
+    };
 
     public PipeBehaviourDiamond(IPipe pipe) {
         super(pipe);
     }
 
-    public PipeBehaviourDiamond(IPipe pipe, NBTTagCompound nbt) {
+    public PipeBehaviourDiamond(IPipe pipe, CompoundTag nbt) {
         super(pipe, nbt);
-        filters.deserializeNBT(nbt.getCompoundTag("filters"));
+
+        if (nbt.contains("filters")) {
+            filters.deserializeNBT(nbt.getCompound("filters"));
+        }
     }
 
     @Override
-    public NBTTagCompound writeToNbt() {
-        NBTTagCompound nbt = super.writeToNbt();
-        nbt.setTag("filters", filters.serializeNBT());
+    public CompoundTag writeToNbt() {
+        CompoundTag nbt = super.writeToNbt();
+        nbt.put("filters", filters.serializeNBT());
         return nbt;
     }
 
-    protected void onFilterSlotChange(IItemHandlerModifiable itemHandler, int slot, ItemStack before, ItemStack after) {
-        if (pipe.getHolder().getPipeWorld().isRemote) {
-            return;
-        }
-        int baseIndex = FILTERS_PER_SIDE * (slot / FILTERS_PER_SIDE);
-        int count = 0;
-        for (int i = 0; i < FILTERS_PER_SIDE; i++) {
-            int idx = i + baseIndex;
-            if (!filters.getStackInSlot(idx).isEmpty()) {
-                count++;
-            }
-        }
-        if (count >= FILTERS_PER_SIDE - 2) {
-            AdvancementUtil.unlockAdvancement(pipe.getHolder().getOwner().getId(), ADVANCEMENT_NEED_LIST);
-        }
-    }
-
     @Override
-    public int getTextureIndex(EnumFacing face) {
+    public int getTextureIndex(Direction face) {
         return face == null ? 0 : face.ordinal() + 1;
-    }
-
-    @Override
-    public boolean onPipeActivate(EntityPlayer player, RayTraceResult trace, float hitX, float hitY, float hitZ,
-        EnumPipePart part) {
-        if (!player.world.isRemote) {
-            BCTransportGuis.PIPE_DIAMOND.openGui(player, pipe.getHolder().getPipePos());
-        }
-        return true;
     }
 }

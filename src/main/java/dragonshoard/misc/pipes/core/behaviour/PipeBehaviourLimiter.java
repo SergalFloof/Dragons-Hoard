@@ -1,142 +1,110 @@
-package buildcraft.transport.pipe.behaviour;
+package dragonshoard.misc.pipes.core.behaviour;
 
 import java.io.IOException;
 
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.network.PacketBuffer;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.math.RayTraceResult;
-import net.minecraft.util.text.TextComponentTranslation;
-
-import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import net.minecraftforge.fml.relauncher.Side;
-
 import dragonshoard.api.core.EnumPipePart;
-import dragonshoard.api.mj.MjAPI;
-import dragonshoard.api.transport.pipe.IFlowPowerLike;
-import dragonshoard.api.transport.pipe.IPipe;
-import dragonshoard.api.transport.pipe.IPipeHolder.PipeMessageReceiver;
-import dragonshoard.api.transport.pipe.PipeApi;
-import dragonshoard.api.transport.pipe.PipeApi.PowerTransferInfo;
-import dragonshoard.api.transport.pipe.PipeApi.RedstoneFluxTransferInfo;
-import dragonshoard.api.transport.pipe.PipeBehaviour;
-import dragonshoard.api.transport.pipe.PipeEventActionActivate;
-import dragonshoard.api.transport.pipe.PipeEventHandler;
-import dragonshoard.api.transport.pipe.PipeEventPower;
-import dragonshoard.api.transport.pipe.PipeEventRedstoneFlux;
+import dragonshoard.api.pipes.core.IFlowPowerLike;
+import dragonshoard.api.pipes.core.IFlowRedstoneFlux;
+import dragonshoard.api.pipes.core.IPipe;
+import dragonshoard.api.pipes.core.IPipeHolder.PipeMessageReceiver;
+import dragonshoard.api.pipes.core.PipeApi;
+import dragonshoard.api.pipes.core.PipeBehaviour;
+import dragonshoard.api.pipes.core.PipeEventHandler;
+import dragonshoard.api.pipes.core.PipeEventRedstoneFlux;
 
-import buildcraft.lib.misc.EntityUtil;
-import buildcraft.lib.misc.MathUtil;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.HitResult;
 
-import buildcraft.transport.pipe.flow.PipeFlowRedstoneFlux;
-import buildcraft.transport.statements.ActionPowerLimit;
+import net.minecraftforge.fml.LogicalSide;
 
 public class PipeBehaviourLimiter extends PipeBehaviour {
 
     public static final int MAX_SHIFT = 6;
 
-    private int limitShift = 0;
+    private int limitShift;
 
     public PipeBehaviourLimiter(IPipe pipe) {
         super(pipe);
     }
 
-    public PipeBehaviourLimiter(IPipe pipe, NBTTagCompound nbt) {
+    public PipeBehaviourLimiter(IPipe pipe, CompoundTag nbt) {
         super(pipe, nbt);
-        limitShift = MathUtil.clamp(nbt.getInteger("limitShift"), 0, MAX_SHIFT);
+        limitShift = Math.max(0, Math.min(MAX_SHIFT, nbt.getInt("limitShift")));
     }
 
     @Override
-    public NBTTagCompound writeToNbt() {
-        NBTTagCompound nbt = super.writeToNbt();
-        nbt.setInteger("limitShift", limitShift);
+    public CompoundTag writeToNbt() {
+        CompoundTag nbt = super.writeToNbt();
+        nbt.putInt("limitShift", limitShift);
         return nbt;
     }
 
     @Override
-    public void readPayload(PacketBuffer buffer, Side side, MessageContext ctx) throws IOException {
-        super.readPayload(buffer, side, ctx);
-        limitShift = buffer.readUnsignedByte();
-    }
-
-    @Override
-    public void writePayload(PacketBuffer buffer, Side side) {
-        super.writePayload(buffer, side);
+    public void writePayload(FriendlyByteBuf buffer, LogicalSide side) {
         buffer.writeByte(limitShift);
     }
 
+    @Override
+    public void readPayload(
+            FriendlyByteBuf buffer,
+            LogicalSide side
+    ) throws IOException {
+        limitShift = Math.max(0, Math.min(MAX_SHIFT, buffer.readUnsignedByte()));
+    }
+
     @PipeEventHandler
-    public void configurePower(PipeEventPower.Configure event) {
+    public void configureRedstoneFlux(PipeEventRedstoneFlux.Configure event) {
         if (limitShift == MAX_SHIFT) {
             event.disableTransfer();
         } else {
             event.setMaxPower(event.getMaxPower() >> limitShift);
-        }
-    }
-
-    @PipeEventHandler
-    public void configurePower(PipeEventRedstoneFlux.Configure event) {
-        if (limitShift == MAX_SHIFT) {
-            event.disableTransfer();
-        } else {
-            event.setMaxPower(event.getMaxPower() >> limitShift);
-        }
-    }
-
-    @PipeEventHandler
-    public void onActionActivate(PipeEventActionActivate event) {
-        if (event.action instanceof ActionPowerLimit) {
-            limitShift = ((ActionPowerLimit) event.action).limitShift;
-
-            requestReconfigure();
         }
     }
 
     @Override
     public boolean onPipeActivate(
-        EntityPlayer player, RayTraceResult trace, float hitX, float hitY, float hitZ, EnumPipePart part
+            Player player,
+            HitResult trace,
+            float hitX,
+            float hitY,
+            float hitZ,
+            EnumPipePart part
     ) {
-        if (EntityUtil.getWrenchHand(player) == null) {
-            return false;
+        if (player.level().isClientSide) {
+            return true;
         }
 
-        if (!player.world.isRemote) {
-            EntityUtil.activateWrench(player, trace);
-            limitShift++;
-            if (limitShift > MAX_SHIFT) {
-                limitShift = 0;
-            }
-
-            boolean isRf = pipe.getFlow() instanceof PipeFlowRedstoneFlux;
-            final int limit;
-            if (limitShift == MAX_SHIFT) {
-                limit = 0;
-            } else if (isRf) {
-                RedstoneFluxTransferInfo transferInfo = PipeApi.getRfTransferInfo(pipe.getDefinition());
-                limit = transferInfo.transferPerTick >> limitShift;
-            } else {
-                PowerTransferInfo transferInfo = PipeApi.getPowerTransferInfo(pipe.getDefinition());
-                limit = (int) ((transferInfo.transferPerTick >> limitShift) / MjAPI.MJ);
-            }
-            String key = "chat.pipe." + (isRf ? "rf" : "power") + ".iron.mode";
-            TextComponentTranslation chat = new TextComponentTranslation(key, limit);
-            player.sendStatusMessage(chat, true);
-
-            requestReconfigure();
+        limitShift++;
+        if (limitShift > MAX_SHIFT) {
+            limitShift = 0;
         }
+
+        int limit = limitShift == MAX_SHIFT
+                ? 0
+                : PipeApi.getRfTransferInfo(pipe.getDefinition()).transferPerTick >> limitShift;
+
+        player.displayClientMessage(
+                Component.translatable("chat.pipe.rf.iron.mode", limit),
+                true
+        );
+
+        requestReconfigure();
         return true;
     }
 
     private void requestReconfigure() {
-        if (pipe.getFlow() instanceof IFlowPowerLike) {
-            ((IFlowPowerLike) pipe.getFlow()).reconfigure();
+        if (pipe.getFlow() instanceof IFlowPowerLike flow) {
+            flow.reconfigure();
             pipe.getHolder().scheduleNetworkUpdate(PipeMessageReceiver.BEHAVIOUR);
         }
     }
 
     @Override
-    public int getTextureIndex(EnumFacing face) {
+    public int getTextureIndex(Direction face) {
         return MAX_SHIFT - limitShift;
     }
 }
