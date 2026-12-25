@@ -1,7 +1,6 @@
 package dragonshoard.arboretum.core.models.baker;
 
 import dragonshoard.arboretum.api.core.IModelBaker;
-import dragonshoard.arboretum.core.debug.ModelPathDiagnostics;
 import dragonshoard.arboretum.core.models.ModelBlockCached;
 import dragonshoard.core.client.model.IMultipassBlock;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -50,20 +49,10 @@ public class ModelMutlipass<B extends Block & IMultipassBlock<K>, K>
         boolean ceramicDiagnostic = block.toString().contains("ceramic_pattern");
 
         if (ceramicDiagnostic) {
-            ModelPathDiagnostics.logMessage(
-                    "CERAMIC MULTIPASS BAKE ENTERED"
-                    + " | BLOCK: " + block
-                    + " | KEY: " + key
-                    + " | INVENTORY: " + inventory
-                    + " | RENDER PASSES: " + block.getRenderPasses()
-            );
         }
 
         if (key == null) {
             if (ceramicDiagnostic) {
-                ModelPathDiagnostics.logMessage(
-                        "CERAMIC MULTIPASS BAKE ABORTED | REASON: NULL KEY"
-                );
             }
             return;
         }
@@ -80,24 +69,12 @@ public class ModelMutlipass<B extends Block & IMultipassBlock<K>, K>
                     String spriteName = sprite == null
                             ? "<null>"
                             : sprite.contents().name().toString();
-                    ModelPathDiagnostics.logMessage(
-                            "CERAMIC MULTIPASS FACE"
-                            + " | PASS: " + pass
-                            + " | FACE: " + facing
-                            + " | SPRITE: " + spriteName
-                            + " | NULL: " + (sprite == null)
-                            + " | MISSING: " + "minecraft:missingno".equals(spriteName)
-                    );
                 }
             }
 
             baker.addBlockModel(null, sprites, pass);
 
             if (ceramicDiagnostic) {
-                ModelPathDiagnostics.logMessage(
-                        "CERAMIC MULTIPASS PASS SUBMITTED TO BAKER"
-                        + " | PASS: " + pass
-                );
             }
         }
 
@@ -110,12 +87,6 @@ public class ModelMutlipass<B extends Block & IMultipassBlock<K>, K>
             String particleName = particleSprite == null
                     ? "<null>"
                     : particleSprite.contents().name().toString();
-            ModelPathDiagnostics.logMessage(
-                    "CERAMIC MULTIPASS PARTICLE"
-                    + " | SPRITE: " + particleName
-                    + " | NULL: " + (particleSprite == null)
-                    + " | MISSING: " + "minecraft:missingno".equals(particleName)
-            );
         }
     }
 }
