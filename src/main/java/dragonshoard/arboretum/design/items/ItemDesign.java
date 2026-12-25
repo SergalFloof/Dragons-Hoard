@@ -2,7 +2,6 @@ package dragonshoard.arboretum.design.items;
 
 import dragonshoard.arboretum.core.blocks.ItemMetadata;
 import dragonshoard.arboretum.core.blocks.TileEntityMetadata;
-import dragonshoard.arboretum.core.debug.ModelPathDiagnostics;
 import dragonshoard.arboretum.core.items.IColoredItem;
 import dragonshoard.arboretum.design.DesignHelper;
 import dragonshoard.arboretum.design.blocks.BlockDesign;
@@ -36,14 +35,6 @@ public class ItemDesign extends ItemMetadata implements IColoredItem {
                 ? designBlock.getSecondaryColour()
                 : designBlock.getPrimaryColour();
 
-        ModelPathDiagnostics.logMessage(
-                "CERAMIC ITEM COLOR REQUEST"
-                + " | ITEM: " + stack.getItem()
-                + " | METADATA: " + metadata
-                + " | TINT INDEX: " + tintIndex
-                + " | DESIGN: " + designBlock.getDesign().getName()
-                + " | COLOR: #" + String.format("%06X", color & 0xFFFFFF)
-        );
 
         return color;
     }
