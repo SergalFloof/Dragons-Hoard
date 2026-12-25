@@ -1,8 +1,0 @@
-{
-    "parent": "block/orientable",
-    "textures": {
-        "front": "computercraft:block/adv_monitor15",
-        "side": "computercraft:block/adv_monitor4",
-        "top": "computercraft:block/adv_monitor0"
-    }
-}
