@@ -25,7 +25,6 @@ import dragonshoard.arboretum.botany.blocks.BlockPlant;
 import dragonshoard.arboretum.botany.blocks.BlockSoil;
 import dragonshoard.arboretum.botany.items.ItemFlowerGE;
 import dragonshoard.arboretum.core.config.Constants;
-import dragonshoard.arboretum.core.debug.ModelPathDiagnostics;
 import dragonshoard.arboretum.core.items.IColoredItem;
 import dragonshoard.arboretum.registration.BlockRegistration;
 import dragonshoard.arboretum.registration.ItemRegistration;
@@ -204,14 +203,6 @@ public class ModelManager implements IModelManager {
     public void registerBlockClient(Block block) {
     	ResourceLocation blockId = BuiltInRegistries.BLOCK.getKey(block);
 
-    	ModelPathDiagnostics.logMessage(
-    	        "BLOCK CLIENT REGISTRATION: "
-    	        + blockId
-    	        + " | CLASS: "
-    	        + block.getClass().getName()
-    	        + " | STATE MAPPER: "
-    	        + (block instanceof IStateMapperRegister)
-    	);
         if (block instanceof IItemModelProvider provider) {
             itemModelProviders.add(provider);
         }
@@ -270,12 +261,6 @@ public class ModelManager implements IModelManager {
 
         for (IStateMapperRegister register : stateMapperRegisters) {
             if (register instanceof Block block) {
-                ModelPathDiagnostics.logMessage(
-                        "STATE MAPPER CALLED: "
-                        + BuiltInRegistries.BLOCK.getKey(block)
-                        + " | CLASS: "
-                        + block.getClass().getName()
-                );
             }
 
             register.registerStateMapper();
@@ -334,14 +319,6 @@ public class ModelManager implements IModelManager {
     public static void registerCustomBlockModel(BlockModelEntry entry) {
         customBlockModels.add(entry);
 
-        ModelPathDiagnostics.logMessage(
-                "CUSTOM MODEL QUEUED: "
-                + entry.blockModelLocation
-                + " | ITEM MODEL: "
-                + entry.itemModelLocation
-                + " | MODEL CLASS: "
-                + entry.model.getClass().getName()
-        );
     }
 
     public void registerCustomModel(ModelEntry entry) {
@@ -356,26 +333,9 @@ public class ModelManager implements IModelManager {
         }
 
         for (BlockModelEntry entry : customBlockModels) {
-        	ModelPathDiagnostics.logMessage(
-        	        "CUSTOM MODEL BAKE STARTED: "
-        	        + entry.blockModelLocation
-        	        + " | ITEM MODEL: "
-        	        + entry.itemModelLocation
-        	        + " | MODEL CLASS: "
-        	        + entry.model.getClass().getName()
-        	);
             if (entry.addStateMapper) {
                 for (BlockState state :
                         entry.block.getStateDefinition().getPossibleStates()) {
-                	ModelPathDiagnostics.logMessage(
-                	        "CUSTOM MODEL BAKE INSERTED: "
-                	        + entry.blockModelLocation
-                	        + " | BLOCK MODEL PRESENT: "
-                	        + models.containsKey(entry.blockModelLocation)
-                	        + " | ITEM MODEL PRESENT: "
-                	        + (entry.itemModelLocation != null
-                	                && models.containsKey(entry.itemModelLocation))
-                	);
                     models.put(
                     		
                             BlockModelShaper.stateToModelLocation(state),
