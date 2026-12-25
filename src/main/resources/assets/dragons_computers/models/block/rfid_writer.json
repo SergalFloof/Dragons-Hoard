@@ -1,10 +1,10 @@
 {
 	"ambientocclusion": false,
   "textures": {
-    "particle": "computercraft:block/rfid_writer_side",
-    "front": "computercraft:block/rfid_writer_front",
-    "side": "computercraft:block/rfid_writer_side",
-    "top": "computercraft:block/rfid_writer_top"
+    "particle": "dragons_computers:block/rfid_writer_side",
+    "front": "dragons_computers:block/rfid_writer_front",
+    "side": "dragons_computers:block/rfid_writer_side",
+    "top": "dragons_computers:block/rfid_writer_top"
   },
   "elements": [
     {
