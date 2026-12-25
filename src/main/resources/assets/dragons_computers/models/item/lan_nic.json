@@ -1,5 +1,5 @@
 {
-  "parent": "computercraft:block/lan_nic",
+  "parent": "dragons_computers:block/lan_nic",
   "display": {
     "thirdperson_righthand": {
       "rotation": [
