@@ -5585,15 +5585,15 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dragons_hoard:pipes/pipePowerAdapterBottom"
+      "resource": "dragons_hoard:pipes/pipe_power_adapter_bottom"
     },
     {
       "type": "minecraft:single",
-      "resource": "dragons_hoard:pipes/pipePowerAdapterSide"
+      "resource": "dragons_hoard:pipes/pipe_power_adapter_side"
     },
     {
       "type": "minecraft:single",
-      "resource": "dragons_hoard:pipes/pipePowerAdapterTop"
+      "resource": "dragons_hoard:pipes/pipe_power_adapter_top"
     },
     {
       "type": "minecraft:single",
