@@ -69,11 +69,7 @@ public abstract class BlockStructure extends BlockForestry {
                 String validationError = controller.getLastValidationError();
 
                 if (validationError != null && level.isClientSide) {
-                    if (controller.getClass().getName().equals(
-                            "dragonshoard.arboretum.apiculture.multiblock.AlvearyController")) {
-                    }
-
-                    long tick = level.getGameTime();
+long tick = level.getGameTime();
 
                     if (tick > previousMessageTick + 20) {
                         player.displayClientMessage(
