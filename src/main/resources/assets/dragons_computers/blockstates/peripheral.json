@@ -1,2016 +1,2016 @@
 {
   "variants": {
     "facing=north,variant=disk_drive_empty": {
-      "model": "computercraft:block/disk_drive_empty"
+      "model": "dragons_computers:block/disk_drive_empty"
     },
     "facing=south,variant=disk_drive_empty": {
-      "model": "computercraft:block/disk_drive_empty",
+      "model": "dragons_computers:block/disk_drive_empty",
       "y": 180
     },
     "facing=west,variant=disk_drive_empty": {
-      "model": "computercraft:block/disk_drive_empty",
+      "model": "dragons_computers:block/disk_drive_empty",
       "y": 270
     },
     "facing=east,variant=disk_drive_empty": {
-      "model": "computercraft:block/disk_drive_empty",
+      "model": "dragons_computers:block/disk_drive_empty",
       "y": 90
     },
     "facing=north,variant=disk_drive_full": {
-      "model": "computercraft:block/disk_drive_full"
+      "model": "dragons_computers:block/disk_drive_full"
     },
     "facing=south,variant=disk_drive_full": {
-      "model": "computercraft:block/disk_drive_full",
+      "model": "dragons_computers:block/disk_drive_full",
       "y": 180
     },
     "facing=west,variant=disk_drive_full": {
-      "model": "computercraft:block/disk_drive_full",
+      "model": "dragons_computers:block/disk_drive_full",
       "y": 270
     },
     "facing=east,variant=disk_drive_full": {
-      "model": "computercraft:block/disk_drive_full",
+      "model": "dragons_computers:block/disk_drive_full",
       "y": 90
     },
     "facing=north,variant=disk_drive_invalid": {
-      "model": "computercraft:block/disk_drive_invalid"
+      "model": "dragons_computers:block/disk_drive_invalid"
     },
     "facing=south,variant=disk_drive_invalid": {
-      "model": "computercraft:block/disk_drive_invalid",
+      "model": "dragons_computers:block/disk_drive_invalid",
       "y": 180
     },
     "facing=west,variant=disk_drive_invalid": {
-      "model": "computercraft:block/disk_drive_invalid",
+      "model": "dragons_computers:block/disk_drive_invalid",
       "y": 270
     },
     "facing=east,variant=disk_drive_invalid": {
-      "model": "computercraft:block/disk_drive_invalid",
+      "model": "dragons_computers:block/disk_drive_invalid",
       "y": 90
     },
     "facing=north,variant=speaker": {
-      "model": "computercraft:block/speaker"
+      "model": "dragons_computers:block/speaker"
     },
     "facing=south,variant=speaker": {
-      "model": "computercraft:block/speaker",
+      "model": "dragons_computers:block/speaker",
       "y": 180
     },
     "facing=west,variant=speaker": {
-      "model": "computercraft:block/speaker",
+      "model": "dragons_computers:block/speaker",
       "y": 270
     },
     "facing=east,variant=speaker": {
-      "model": "computercraft:block/speaker",
+      "model": "dragons_computers:block/speaker",
       "y": 90
     },
     "facing=north,variant=printer_empty": {
-      "model": "computercraft:block/printer_empty"
+      "model": "dragons_computers:block/printer_empty"
     },
     "facing=south,variant=printer_empty": {
-      "model": "computercraft:block/printer_empty",
+      "model": "dragons_computers:block/printer_empty",
       "y": 180
     },
     "facing=west,variant=printer_empty": {
-      "model": "computercraft:block/printer_empty",
+      "model": "dragons_computers:block/printer_empty",
       "y": 270
     },
     "facing=east,variant=printer_empty": {
-      "model": "computercraft:block/printer_empty",
+      "model": "dragons_computers:block/printer_empty",
       "y": 90
     },
     "facing=north,variant=printer_top_full": {
-      "model": "computercraft:block/printer_top_full"
+      "model": "dragons_computers:block/printer_top_full"
     },
     "facing=south,variant=printer_top_full": {
-      "model": "computercraft:block/printer_top_full",
+      "model": "dragons_computers:block/printer_top_full",
       "y": 180
     },
     "facing=west,variant=printer_top_full": {
-      "model": "computercraft:block/printer_top_full",
+      "model": "dragons_computers:block/printer_top_full",
       "y": 270
     },
     "facing=east,variant=printer_top_full": {
-      "model": "computercraft:block/printer_top_full",
+      "model": "dragons_computers:block/printer_top_full",
       "y": 90
     },
     "facing=north,variant=printer_bottom_full": {
-      "model": "computercraft:block/printer_bottom_full"
+      "model": "dragons_computers:block/printer_bottom_full"
     },
     "facing=south,variant=printer_bottom_full": {
-      "model": "computercraft:block/printer_bottom_full",
+      "model": "dragons_computers:block/printer_bottom_full",
       "y": 180
     },
     "facing=west,variant=printer_bottom_full": {
-      "model": "computercraft:block/printer_bottom_full",
+      "model": "dragons_computers:block/printer_bottom_full",
       "y": 270
     },
     "facing=east,variant=printer_bottom_full": {
-      "model": "computercraft:block/printer_bottom_full",
+      "model": "dragons_computers:block/printer_bottom_full",
       "y": 90
     },
     "facing=north,variant=printer_both_full": {
-      "model": "computercraft:block/printer_both_full"
+      "model": "dragons_computers:block/printer_both_full"
     },
     "facing=south,variant=printer_both_full": {
-      "model": "computercraft:block/printer_both_full",
+      "model": "dragons_computers:block/printer_both_full",
       "y": 180
     },
     "facing=west,variant=printer_both_full": {
-      "model": "computercraft:block/printer_both_full",
+      "model": "dragons_computers:block/printer_both_full",
       "y": 270
     },
     "facing=east,variant=printer_both_full": {
-      "model": "computercraft:block/printer_both_full",
+      "model": "dragons_computers:block/printer_both_full",
       "y": 90
     },
     "facing=north,variant=wireless_modem_off": {
-      "model": "computercraft:block/wireless_modem_off"
+      "model": "dragons_computers:block/wireless_modem_off"
     },
     "facing=south,variant=wireless_modem_off": {
-      "model": "computercraft:block/wireless_modem_off",
+      "model": "dragons_computers:block/wireless_modem_off",
       "y": 180
     },
     "facing=west,variant=wireless_modem_off": {
-      "model": "computercraft:block/wireless_modem_off",
+      "model": "dragons_computers:block/wireless_modem_off",
       "y": 270
     },
     "facing=east,variant=wireless_modem_off": {
-      "model": "computercraft:block/wireless_modem_off",
+      "model": "dragons_computers:block/wireless_modem_off",
       "y": 90
     },
     "facing=north,variant=wireless_modem_on": {
-      "model": "computercraft:block/wireless_modem_on"
+      "model": "dragons_computers:block/wireless_modem_on"
     },
     "facing=south,variant=wireless_modem_on": {
-      "model": "computercraft:block/wireless_modem_on",
+      "model": "dragons_computers:block/wireless_modem_on",
       "y": 180
     },
     "facing=west,variant=wireless_modem_on": {
-      "model": "computercraft:block/wireless_modem_on",
+      "model": "dragons_computers:block/wireless_modem_on",
       "y": 270
     },
     "facing=east,variant=wireless_modem_on": {
-      "model": "computercraft:block/wireless_modem_on",
+      "model": "dragons_computers:block/wireless_modem_on",
       "y": 90
     },
     "facing=north,variant=wireless_modem_up_off": {
-      "model": "computercraft:block/wireless_modem_off",
+      "model": "dragons_computers:block/wireless_modem_off",
       "x": 270
     },
     "facing=south,variant=wireless_modem_up_off": {
-      "model": "computercraft:block/wireless_modem_off",
+      "model": "dragons_computers:block/wireless_modem_off",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=wireless_modem_up_off": {
-      "model": "computercraft:block/wireless_modem_off",
+      "model": "dragons_computers:block/wireless_modem_off",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=wireless_modem_up_off": {
-      "model": "computercraft:block/wireless_modem_off",
+      "model": "dragons_computers:block/wireless_modem_off",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=wireless_modem_up_on": {
-      "model": "computercraft:block/wireless_modem_on",
+      "model": "dragons_computers:block/wireless_modem_on",
       "x": 270
     },
     "facing=south,variant=wireless_modem_up_on": {
-      "model": "computercraft:block/wireless_modem_on",
+      "model": "dragons_computers:block/wireless_modem_on",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=wireless_modem_up_on": {
-      "model": "computercraft:block/wireless_modem_on",
+      "model": "dragons_computers:block/wireless_modem_on",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=wireless_modem_up_on": {
-      "model": "computercraft:block/wireless_modem_on",
+      "model": "dragons_computers:block/wireless_modem_on",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=wireless_modem_down_off": {
-      "model": "computercraft:block/wireless_modem_off",
+      "model": "dragons_computers:block/wireless_modem_off",
       "x": 90
     },
     "facing=south,variant=wireless_modem_down_off": {
-      "model": "computercraft:block/wireless_modem_off",
+      "model": "dragons_computers:block/wireless_modem_off",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=wireless_modem_down_off": {
-      "model": "computercraft:block/wireless_modem_off",
+      "model": "dragons_computers:block/wireless_modem_off",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=wireless_modem_down_off": {
-      "model": "computercraft:block/wireless_modem_off",
+      "model": "dragons_computers:block/wireless_modem_off",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=wireless_modem_down_on": {
-      "model": "computercraft:block/wireless_modem_on",
+      "model": "dragons_computers:block/wireless_modem_on",
       "x": 90
     },
     "facing=south,variant=wireless_modem_down_on": {
-      "model": "computercraft:block/wireless_modem_on",
+      "model": "dragons_computers:block/wireless_modem_on",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=wireless_modem_down_on": {
-      "model": "computercraft:block/wireless_modem_on",
+      "model": "dragons_computers:block/wireless_modem_on",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=wireless_modem_down_on": {
-      "model": "computercraft:block/wireless_modem_on",
+      "model": "dragons_computers:block/wireless_modem_on",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=monitor": {
-      "model": "computercraft:block/monitor"
+      "model": "dragons_computers:block/monitor"
     },
     "facing=south,variant=monitor": {
-      "model": "computercraft:block/monitor",
+      "model": "dragons_computers:block/monitor",
       "y": 180
     },
     "facing=west,variant=monitor": {
-      "model": "computercraft:block/monitor",
+      "model": "dragons_computers:block/monitor",
       "y": 270
     },
     "facing=east,variant=monitor": {
-      "model": "computercraft:block/monitor",
+      "model": "dragons_computers:block/monitor",
       "y": 90
     },
     "facing=north,variant=monitor_r": {
-      "model": "computercraft:block/monitor_r"
+      "model": "dragons_computers:block/monitor_r"
     },
     "facing=south,variant=monitor_r": {
-      "model": "computercraft:block/monitor_r",
+      "model": "dragons_computers:block/monitor_r",
       "y": 180
     },
     "facing=west,variant=monitor_r": {
-      "model": "computercraft:block/monitor_r",
+      "model": "dragons_computers:block/monitor_r",
       "y": 270
     },
     "facing=east,variant=monitor_r": {
-      "model": "computercraft:block/monitor_r",
+      "model": "dragons_computers:block/monitor_r",
       "y": 90
     },
     "facing=north,variant=monitor_lr": {
-      "model": "computercraft:block/monitor_lr"
+      "model": "dragons_computers:block/monitor_lr"
     },
     "facing=south,variant=monitor_lr": {
-      "model": "computercraft:block/monitor_lr",
+      "model": "dragons_computers:block/monitor_lr",
       "y": 180
     },
     "facing=west,variant=monitor_lr": {
-      "model": "computercraft:block/monitor_lr",
+      "model": "dragons_computers:block/monitor_lr",
       "y": 270
     },
     "facing=east,variant=monitor_lr": {
-      "model": "computercraft:block/monitor_lr",
+      "model": "dragons_computers:block/monitor_lr",
       "y": 90
     },
     "facing=north,variant=monitor_l": {
-      "model": "computercraft:block/monitor_l"
+      "model": "dragons_computers:block/monitor_l"
     },
     "facing=south,variant=monitor_l": {
-      "model": "computercraft:block/monitor_l",
+      "model": "dragons_computers:block/monitor_l",
       "y": 180
     },
     "facing=west,variant=monitor_l": {
-      "model": "computercraft:block/monitor_l",
+      "model": "dragons_computers:block/monitor_l",
       "y": 270
     },
     "facing=east,variant=monitor_l": {
-      "model": "computercraft:block/monitor_l",
+      "model": "dragons_computers:block/monitor_l",
       "y": 90
     },
     "facing=north,variant=monitor_d": {
-      "model": "computercraft:block/monitor_d"
+      "model": "dragons_computers:block/monitor_d"
     },
     "facing=south,variant=monitor_d": {
-      "model": "computercraft:block/monitor_d",
+      "model": "dragons_computers:block/monitor_d",
       "y": 180
     },
     "facing=west,variant=monitor_d": {
-      "model": "computercraft:block/monitor_d",
+      "model": "dragons_computers:block/monitor_d",
       "y": 270
     },
     "facing=east,variant=monitor_d": {
-      "model": "computercraft:block/monitor_d",
+      "model": "dragons_computers:block/monitor_d",
       "y": 90
     },
     "facing=north,variant=monitor_ud": {
-      "model": "computercraft:block/monitor_ud"
+      "model": "dragons_computers:block/monitor_ud"
     },
     "facing=south,variant=monitor_ud": {
-      "model": "computercraft:block/monitor_ud",
+      "model": "dragons_computers:block/monitor_ud",
       "y": 180
     },
     "facing=west,variant=monitor_ud": {
-      "model": "computercraft:block/monitor_ud",
+      "model": "dragons_computers:block/monitor_ud",
       "y": 270
     },
     "facing=east,variant=monitor_ud": {
-      "model": "computercraft:block/monitor_ud",
+      "model": "dragons_computers:block/monitor_ud",
       "y": 90
     },
     "facing=north,variant=monitor_u": {
-      "model": "computercraft:block/monitor_u"
+      "model": "dragons_computers:block/monitor_u"
     },
     "facing=south,variant=monitor_u": {
-      "model": "computercraft:block/monitor_u",
+      "model": "dragons_computers:block/monitor_u",
       "y": 180
     },
     "facing=west,variant=monitor_u": {
-      "model": "computercraft:block/monitor_u",
+      "model": "dragons_computers:block/monitor_u",
       "y": 270
     },
     "facing=east,variant=monitor_u": {
-      "model": "computercraft:block/monitor_u",
+      "model": "dragons_computers:block/monitor_u",
       "y": 90
     },
     "facing=north,variant=monitor_rd": {
-      "model": "computercraft:block/monitor_rd"
+      "model": "dragons_computers:block/monitor_rd"
     },
     "facing=south,variant=monitor_rd": {
-      "model": "computercraft:block/monitor_rd",
+      "model": "dragons_computers:block/monitor_rd",
       "y": 180
     },
     "facing=west,variant=monitor_rd": {
-      "model": "computercraft:block/monitor_rd",
+      "model": "dragons_computers:block/monitor_rd",
       "y": 270
     },
     "facing=east,variant=monitor_rd": {
-      "model": "computercraft:block/monitor_rd",
+      "model": "dragons_computers:block/monitor_rd",
       "y": 90
     },
     "facing=north,variant=monitor_lrd": {
-      "model": "computercraft:block/monitor_lrd"
+      "model": "dragons_computers:block/monitor_lrd"
     },
     "facing=south,variant=monitor_lrd": {
-      "model": "computercraft:block/monitor_lrd",
+      "model": "dragons_computers:block/monitor_lrd",
       "y": 180
     },
     "facing=west,variant=monitor_lrd": {
-      "model": "computercraft:block/monitor_lrd",
+      "model": "dragons_computers:block/monitor_lrd",
       "y": 270
     },
     "facing=east,variant=monitor_lrd": {
-      "model": "computercraft:block/monitor_lrd",
+      "model": "dragons_computers:block/monitor_lrd",
       "y": 90
     },
     "facing=north,variant=monitor_ld": {
-      "model": "computercraft:block/monitor_ld"
+      "model": "dragons_computers:block/monitor_ld"
     },
     "facing=south,variant=monitor_ld": {
-      "model": "computercraft:block/monitor_ld",
+      "model": "dragons_computers:block/monitor_ld",
       "y": 180
     },
     "facing=west,variant=monitor_ld": {
-      "model": "computercraft:block/monitor_ld",
+      "model": "dragons_computers:block/monitor_ld",
       "y": 270
     },
     "facing=east,variant=monitor_ld": {
-      "model": "computercraft:block/monitor_ld",
+      "model": "dragons_computers:block/monitor_ld",
       "y": 90
     },
     "facing=north,variant=monitor_rud": {
-      "model": "computercraft:block/monitor_rud"
+      "model": "dragons_computers:block/monitor_rud"
     },
     "facing=south,variant=monitor_rud": {
-      "model": "computercraft:block/monitor_rud",
+      "model": "dragons_computers:block/monitor_rud",
       "y": 180
     },
     "facing=west,variant=monitor_rud": {
-      "model": "computercraft:block/monitor_rud",
+      "model": "dragons_computers:block/monitor_rud",
       "y": 270
     },
     "facing=east,variant=monitor_rud": {
-      "model": "computercraft:block/monitor_rud",
+      "model": "dragons_computers:block/monitor_rud",
       "y": 90
     },
     "facing=north,variant=monitor_lrud": {
-      "model": "computercraft:block/monitor_lrud"
+      "model": "dragons_computers:block/monitor_lrud"
     },
     "facing=south,variant=monitor_lrud": {
-      "model": "computercraft:block/monitor_lrud",
+      "model": "dragons_computers:block/monitor_lrud",
       "y": 180
     },
     "facing=west,variant=monitor_lrud": {
-      "model": "computercraft:block/monitor_lrud",
+      "model": "dragons_computers:block/monitor_lrud",
       "y": 270
     },
     "facing=east,variant=monitor_lrud": {
-      "model": "computercraft:block/monitor_lrud",
+      "model": "dragons_computers:block/monitor_lrud",
       "y": 90
     },
     "facing=north,variant=monitor_lud": {
-      "model": "computercraft:block/monitor_lud"
+      "model": "dragons_computers:block/monitor_lud"
     },
     "facing=south,variant=monitor_lud": {
-      "model": "computercraft:block/monitor_lud",
+      "model": "dragons_computers:block/monitor_lud",
       "y": 180
     },
     "facing=west,variant=monitor_lud": {
-      "model": "computercraft:block/monitor_lud",
+      "model": "dragons_computers:block/monitor_lud",
       "y": 270
     },
     "facing=east,variant=monitor_lud": {
-      "model": "computercraft:block/monitor_lud",
+      "model": "dragons_computers:block/monitor_lud",
       "y": 90
     },
     "facing=north,variant=monitor_ru": {
-      "model": "computercraft:block/monitor_ru"
+      "model": "dragons_computers:block/monitor_ru"
     },
     "facing=south,variant=monitor_ru": {
-      "model": "computercraft:block/monitor_ru",
+      "model": "dragons_computers:block/monitor_ru",
       "y": 180
     },
     "facing=west,variant=monitor_ru": {
-      "model": "computercraft:block/monitor_ru",
+      "model": "dragons_computers:block/monitor_ru",
       "y": 270
     },
     "facing=east,variant=monitor_ru": {
-      "model": "computercraft:block/monitor_ru",
+      "model": "dragons_computers:block/monitor_ru",
       "y": 90
     },
     "facing=north,variant=monitor_lru": {
-      "model": "computercraft:block/monitor_lru"
+      "model": "dragons_computers:block/monitor_lru"
     },
     "facing=south,variant=monitor_lru": {
-      "model": "computercraft:block/monitor_lru",
+      "model": "dragons_computers:block/monitor_lru",
       "y": 180
     },
     "facing=west,variant=monitor_lru": {
-      "model": "computercraft:block/monitor_lru",
+      "model": "dragons_computers:block/monitor_lru",
       "y": 270
     },
     "facing=east,variant=monitor_lru": {
-      "model": "computercraft:block/monitor_lru",
+      "model": "dragons_computers:block/monitor_lru",
       "y": 90
     },
     "facing=north,variant=monitor_lu": {
-      "model": "computercraft:block/monitor_lu"
+      "model": "dragons_computers:block/monitor_lu"
     },
     "facing=south,variant=monitor_lu": {
-      "model": "computercraft:block/monitor_lu",
+      "model": "dragons_computers:block/monitor_lu",
       "y": 180
     },
     "facing=west,variant=monitor_lu": {
-      "model": "computercraft:block/monitor_lu",
+      "model": "dragons_computers:block/monitor_lu",
       "y": 270
     },
     "facing=east,variant=monitor_lu": {
-      "model": "computercraft:block/monitor_lu",
+      "model": "dragons_computers:block/monitor_lu",
       "y": 90
     },
     "facing=north,variant=monitor_up": {
-      "model": "computercraft:block/monitor",
+      "model": "dragons_computers:block/monitor",
       "x": 270
     },
     "facing=south,variant=monitor_up": {
-      "model": "computercraft:block/monitor",
+      "model": "dragons_computers:block/monitor",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=monitor_up": {
-      "model": "computercraft:block/monitor",
+      "model": "dragons_computers:block/monitor",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=monitor_up": {
-      "model": "computercraft:block/monitor",
+      "model": "dragons_computers:block/monitor",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=monitor_up_r": {
-      "model": "computercraft:block/monitor_r",
+      "model": "dragons_computers:block/monitor_r",
       "x": 270
     },
     "facing=south,variant=monitor_up_r": {
-      "model": "computercraft:block/monitor_r",
+      "model": "dragons_computers:block/monitor_r",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=monitor_up_r": {
-      "model": "computercraft:block/monitor_r",
+      "model": "dragons_computers:block/monitor_r",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=monitor_up_r": {
-      "model": "computercraft:block/monitor_r",
+      "model": "dragons_computers:block/monitor_r",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=monitor_up_lr": {
-      "model": "computercraft:block/monitor_lr",
+      "model": "dragons_computers:block/monitor_lr",
       "x": 270
     },
     "facing=south,variant=monitor_up_lr": {
-      "model": "computercraft:block/monitor_lr",
+      "model": "dragons_computers:block/monitor_lr",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=monitor_up_lr": {
-      "model": "computercraft:block/monitor_lr",
+      "model": "dragons_computers:block/monitor_lr",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=monitor_up_lr": {
-      "model": "computercraft:block/monitor_lr",
+      "model": "dragons_computers:block/monitor_lr",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=monitor_up_l": {
-      "model": "computercraft:block/monitor_l",
+      "model": "dragons_computers:block/monitor_l",
       "x": 270
     },
     "facing=south,variant=monitor_up_l": {
-      "model": "computercraft:block/monitor_l",
+      "model": "dragons_computers:block/monitor_l",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=monitor_up_l": {
-      "model": "computercraft:block/monitor_l",
+      "model": "dragons_computers:block/monitor_l",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=monitor_up_l": {
-      "model": "computercraft:block/monitor_l",
+      "model": "dragons_computers:block/monitor_l",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=monitor_up_d": {
-      "model": "computercraft:block/monitor_d",
+      "model": "dragons_computers:block/monitor_d",
       "x": 270
     },
     "facing=south,variant=monitor_up_d": {
-      "model": "computercraft:block/monitor_d",
+      "model": "dragons_computers:block/monitor_d",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=monitor_up_d": {
-      "model": "computercraft:block/monitor_d",
+      "model": "dragons_computers:block/monitor_d",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=monitor_up_d": {
-      "model": "computercraft:block/monitor_d",
+      "model": "dragons_computers:block/monitor_d",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=monitor_up_ud": {
-      "model": "computercraft:block/monitor_ud",
+      "model": "dragons_computers:block/monitor_ud",
       "x": 270
     },
     "facing=south,variant=monitor_up_ud": {
-      "model": "computercraft:block/monitor_ud",
+      "model": "dragons_computers:block/monitor_ud",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=monitor_up_ud": {
-      "model": "computercraft:block/monitor_ud",
+      "model": "dragons_computers:block/monitor_ud",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=monitor_up_ud": {
-      "model": "computercraft:block/monitor_ud",
+      "model": "dragons_computers:block/monitor_ud",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=monitor_up_u": {
-      "model": "computercraft:block/monitor_u",
+      "model": "dragons_computers:block/monitor_u",
       "x": 270
     },
     "facing=south,variant=monitor_up_u": {
-      "model": "computercraft:block/monitor_u",
+      "model": "dragons_computers:block/monitor_u",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=monitor_up_u": {
-      "model": "computercraft:block/monitor_u",
+      "model": "dragons_computers:block/monitor_u",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=monitor_up_u": {
-      "model": "computercraft:block/monitor_u",
+      "model": "dragons_computers:block/monitor_u",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=monitor_up_rd": {
-      "model": "computercraft:block/monitor_rd",
+      "model": "dragons_computers:block/monitor_rd",
       "x": 270
     },
     "facing=south,variant=monitor_up_rd": {
-      "model": "computercraft:block/monitor_rd",
+      "model": "dragons_computers:block/monitor_rd",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=monitor_up_rd": {
-      "model": "computercraft:block/monitor_rd",
+      "model": "dragons_computers:block/monitor_rd",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=monitor_up_rd": {
-      "model": "computercraft:block/monitor_rd",
+      "model": "dragons_computers:block/monitor_rd",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=monitor_up_lrd": {
-      "model": "computercraft:block/monitor_lrd",
+      "model": "dragons_computers:block/monitor_lrd",
       "x": 270
     },
     "facing=south,variant=monitor_up_lrd": {
-      "model": "computercraft:block/monitor_lrd",
+      "model": "dragons_computers:block/monitor_lrd",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=monitor_up_lrd": {
-      "model": "computercraft:block/monitor_lrd",
+      "model": "dragons_computers:block/monitor_lrd",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=monitor_up_lrd": {
-      "model": "computercraft:block/monitor_lrd",
+      "model": "dragons_computers:block/monitor_lrd",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=monitor_up_ld": {
-      "model": "computercraft:block/monitor_ld",
+      "model": "dragons_computers:block/monitor_ld",
       "x": 270
     },
     "facing=south,variant=monitor_up_ld": {
-      "model": "computercraft:block/monitor_ld",
+      "model": "dragons_computers:block/monitor_ld",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=monitor_up_ld": {
-      "model": "computercraft:block/monitor_ld",
+      "model": "dragons_computers:block/monitor_ld",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=monitor_up_ld": {
-      "model": "computercraft:block/monitor_ld",
+      "model": "dragons_computers:block/monitor_ld",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=monitor_up_rud": {
-      "model": "computercraft:block/monitor_rud",
+      "model": "dragons_computers:block/monitor_rud",
       "x": 270
     },
     "facing=south,variant=monitor_up_rud": {
-      "model": "computercraft:block/monitor_rud",
+      "model": "dragons_computers:block/monitor_rud",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=monitor_up_rud": {
-      "model": "computercraft:block/monitor_rud",
+      "model": "dragons_computers:block/monitor_rud",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=monitor_up_rud": {
-      "model": "computercraft:block/monitor_rud",
+      "model": "dragons_computers:block/monitor_rud",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=monitor_up_lrud": {
-      "model": "computercraft:block/monitor_lrud",
+      "model": "dragons_computers:block/monitor_lrud",
       "x": 270
     },
     "facing=south,variant=monitor_up_lrud": {
-      "model": "computercraft:block/monitor_lrud",
+      "model": "dragons_computers:block/monitor_lrud",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=monitor_up_lrud": {
-      "model": "computercraft:block/monitor_lrud",
+      "model": "dragons_computers:block/monitor_lrud",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=monitor_up_lrud": {
-      "model": "computercraft:block/monitor_lrud",
+      "model": "dragons_computers:block/monitor_lrud",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=monitor_up_lud": {
-      "model": "computercraft:block/monitor_lud",
+      "model": "dragons_computers:block/monitor_lud",
       "x": 270
     },
     "facing=south,variant=monitor_up_lud": {
-      "model": "computercraft:block/monitor_lud",
+      "model": "dragons_computers:block/monitor_lud",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=monitor_up_lud": {
-      "model": "computercraft:block/monitor_lud",
+      "model": "dragons_computers:block/monitor_lud",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=monitor_up_lud": {
-      "model": "computercraft:block/monitor_lud",
+      "model": "dragons_computers:block/monitor_lud",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=monitor_up_ru": {
-      "model": "computercraft:block/monitor_ru",
+      "model": "dragons_computers:block/monitor_ru",
       "x": 270
     },
     "facing=south,variant=monitor_up_ru": {
-      "model": "computercraft:block/monitor_ru",
+      "model": "dragons_computers:block/monitor_ru",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=monitor_up_ru": {
-      "model": "computercraft:block/monitor_ru",
+      "model": "dragons_computers:block/monitor_ru",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=monitor_up_ru": {
-      "model": "computercraft:block/monitor_ru",
+      "model": "dragons_computers:block/monitor_ru",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=monitor_up_lru": {
-      "model": "computercraft:block/monitor_lru",
+      "model": "dragons_computers:block/monitor_lru",
       "x": 270
     },
     "facing=south,variant=monitor_up_lru": {
-      "model": "computercraft:block/monitor_lru",
+      "model": "dragons_computers:block/monitor_lru",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=monitor_up_lru": {
-      "model": "computercraft:block/monitor_lru",
+      "model": "dragons_computers:block/monitor_lru",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=monitor_up_lru": {
-      "model": "computercraft:block/monitor_lru",
+      "model": "dragons_computers:block/monitor_lru",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=monitor_up_lu": {
-      "model": "computercraft:block/monitor_lu",
+      "model": "dragons_computers:block/monitor_lu",
       "x": 270
     },
     "facing=south,variant=monitor_up_lu": {
-      "model": "computercraft:block/monitor_lu",
+      "model": "dragons_computers:block/monitor_lu",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=monitor_up_lu": {
-      "model": "computercraft:block/monitor_lu",
+      "model": "dragons_computers:block/monitor_lu",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=monitor_up_lu": {
-      "model": "computercraft:block/monitor_lu",
+      "model": "dragons_computers:block/monitor_lu",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=monitor_down": {
-      "model": "computercraft:block/monitor",
+      "model": "dragons_computers:block/monitor",
       "x": 90
     },
     "facing=south,variant=monitor_down": {
-      "model": "computercraft:block/monitor",
+      "model": "dragons_computers:block/monitor",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=monitor_down": {
-      "model": "computercraft:block/monitor",
+      "model": "dragons_computers:block/monitor",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=monitor_down": {
-      "model": "computercraft:block/monitor",
+      "model": "dragons_computers:block/monitor",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=monitor_down_r": {
-      "model": "computercraft:block/monitor_r",
+      "model": "dragons_computers:block/monitor_r",
       "x": 90
     },
     "facing=south,variant=monitor_down_r": {
-      "model": "computercraft:block/monitor_r",
+      "model": "dragons_computers:block/monitor_r",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=monitor_down_r": {
-      "model": "computercraft:block/monitor_r",
+      "model": "dragons_computers:block/monitor_r",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=monitor_down_r": {
-      "model": "computercraft:block/monitor_r",
+      "model": "dragons_computers:block/monitor_r",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=monitor_down_lr": {
-      "model": "computercraft:block/monitor_lr",
+      "model": "dragons_computers:block/monitor_lr",
       "x": 90
     },
     "facing=south,variant=monitor_down_lr": {
-      "model": "computercraft:block/monitor_lr",
+      "model": "dragons_computers:block/monitor_lr",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=monitor_down_lr": {
-      "model": "computercraft:block/monitor_lr",
+      "model": "dragons_computers:block/monitor_lr",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=monitor_down_lr": {
-      "model": "computercraft:block/monitor_lr",
+      "model": "dragons_computers:block/monitor_lr",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=monitor_down_l": {
-      "model": "computercraft:block/monitor_l",
+      "model": "dragons_computers:block/monitor_l",
       "x": 90
     },
     "facing=south,variant=monitor_down_l": {
-      "model": "computercraft:block/monitor_l",
+      "model": "dragons_computers:block/monitor_l",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=monitor_down_l": {
-      "model": "computercraft:block/monitor_l",
+      "model": "dragons_computers:block/monitor_l",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=monitor_down_l": {
-      "model": "computercraft:block/monitor_l",
+      "model": "dragons_computers:block/monitor_l",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=monitor_down_d": {
-      "model": "computercraft:block/monitor_d",
+      "model": "dragons_computers:block/monitor_d",
       "x": 90
     },
     "facing=south,variant=monitor_down_d": {
-      "model": "computercraft:block/monitor_d",
+      "model": "dragons_computers:block/monitor_d",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=monitor_down_d": {
-      "model": "computercraft:block/monitor_d",
+      "model": "dragons_computers:block/monitor_d",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=monitor_down_d": {
-      "model": "computercraft:block/monitor_d",
+      "model": "dragons_computers:block/monitor_d",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=monitor_down_ud": {
-      "model": "computercraft:block/monitor_ud",
+      "model": "dragons_computers:block/monitor_ud",
       "x": 90
     },
     "facing=south,variant=monitor_down_ud": {
-      "model": "computercraft:block/monitor_ud",
+      "model": "dragons_computers:block/monitor_ud",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=monitor_down_ud": {
-      "model": "computercraft:block/monitor_ud",
+      "model": "dragons_computers:block/monitor_ud",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=monitor_down_ud": {
-      "model": "computercraft:block/monitor_ud",
+      "model": "dragons_computers:block/monitor_ud",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=monitor_down_u": {
-      "model": "computercraft:block/monitor_u",
+      "model": "dragons_computers:block/monitor_u",
       "x": 90
     },
     "facing=south,variant=monitor_down_u": {
-      "model": "computercraft:block/monitor_u",
+      "model": "dragons_computers:block/monitor_u",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=monitor_down_u": {
-      "model": "computercraft:block/monitor_u",
+      "model": "dragons_computers:block/monitor_u",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=monitor_down_u": {
-      "model": "computercraft:block/monitor_u",
+      "model": "dragons_computers:block/monitor_u",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=monitor_down_rd": {
-      "model": "computercraft:block/monitor_rd",
+      "model": "dragons_computers:block/monitor_rd",
       "x": 90
     },
     "facing=south,variant=monitor_down_rd": {
-      "model": "computercraft:block/monitor_rd",
+      "model": "dragons_computers:block/monitor_rd",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=monitor_down_rd": {
-      "model": "computercraft:block/monitor_rd",
+      "model": "dragons_computers:block/monitor_rd",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=monitor_down_rd": {
-      "model": "computercraft:block/monitor_rd",
+      "model": "dragons_computers:block/monitor_rd",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=monitor_down_lrd": {
-      "model": "computercraft:block/monitor_lrd",
+      "model": "dragons_computers:block/monitor_lrd",
       "x": 90
     },
     "facing=south,variant=monitor_down_lrd": {
-      "model": "computercraft:block/monitor_lrd",
+      "model": "dragons_computers:block/monitor_lrd",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=monitor_down_lrd": {
-      "model": "computercraft:block/monitor_lrd",
+      "model": "dragons_computers:block/monitor_lrd",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=monitor_down_lrd": {
-      "model": "computercraft:block/monitor_lrd",
+      "model": "dragons_computers:block/monitor_lrd",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=monitor_down_ld": {
-      "model": "computercraft:block/monitor_ld",
+      "model": "dragons_computers:block/monitor_ld",
       "x": 90
     },
     "facing=south,variant=monitor_down_ld": {
-      "model": "computercraft:block/monitor_ld",
+      "model": "dragons_computers:block/monitor_ld",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=monitor_down_ld": {
-      "model": "computercraft:block/monitor_ld",
+      "model": "dragons_computers:block/monitor_ld",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=monitor_down_ld": {
-      "model": "computercraft:block/monitor_ld",
+      "model": "dragons_computers:block/monitor_ld",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=monitor_down_rud": {
-      "model": "computercraft:block/monitor_rud",
+      "model": "dragons_computers:block/monitor_rud",
       "x": 90
     },
     "facing=south,variant=monitor_down_rud": {
-      "model": "computercraft:block/monitor_rud",
+      "model": "dragons_computers:block/monitor_rud",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=monitor_down_rud": {
-      "model": "computercraft:block/monitor_rud",
+      "model": "dragons_computers:block/monitor_rud",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=monitor_down_rud": {
-      "model": "computercraft:block/monitor_rud",
+      "model": "dragons_computers:block/monitor_rud",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=monitor_down_lrud": {
-      "model": "computercraft:block/monitor_lrud",
+      "model": "dragons_computers:block/monitor_lrud",
       "x": 90
     },
     "facing=south,variant=monitor_down_lrud": {
-      "model": "computercraft:block/monitor_lrud",
+      "model": "dragons_computers:block/monitor_lrud",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=monitor_down_lrud": {
-      "model": "computercraft:block/monitor_lrud",
+      "model": "dragons_computers:block/monitor_lrud",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=monitor_down_lrud": {
-      "model": "computercraft:block/monitor_lrud",
+      "model": "dragons_computers:block/monitor_lrud",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=monitor_down_lud": {
-      "model": "computercraft:block/monitor_lud",
+      "model": "dragons_computers:block/monitor_lud",
       "x": 90
     },
     "facing=south,variant=monitor_down_lud": {
-      "model": "computercraft:block/monitor_lud",
+      "model": "dragons_computers:block/monitor_lud",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=monitor_down_lud": {
-      "model": "computercraft:block/monitor_lud",
+      "model": "dragons_computers:block/monitor_lud",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=monitor_down_lud": {
-      "model": "computercraft:block/monitor_lud",
+      "model": "dragons_computers:block/monitor_lud",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=monitor_down_ru": {
-      "model": "computercraft:block/monitor_ru",
+      "model": "dragons_computers:block/monitor_ru",
       "x": 90
     },
     "facing=south,variant=monitor_down_ru": {
-      "model": "computercraft:block/monitor_ru",
+      "model": "dragons_computers:block/monitor_ru",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=monitor_down_ru": {
-      "model": "computercraft:block/monitor_ru",
+      "model": "dragons_computers:block/monitor_ru",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=monitor_down_ru": {
-      "model": "computercraft:block/monitor_ru",
+      "model": "dragons_computers:block/monitor_ru",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=monitor_down_lru": {
-      "model": "computercraft:block/monitor_lru",
+      "model": "dragons_computers:block/monitor_lru",
       "x": 90
     },
     "facing=south,variant=monitor_down_lru": {
-      "model": "computercraft:block/monitor_lru",
+      "model": "dragons_computers:block/monitor_lru",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=monitor_down_lru": {
-      "model": "computercraft:block/monitor_lru",
+      "model": "dragons_computers:block/monitor_lru",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=monitor_down_lru": {
-      "model": "computercraft:block/monitor_lru",
+      "model": "dragons_computers:block/monitor_lru",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=monitor_down_lu": {
-      "model": "computercraft:block/monitor_lu",
+      "model": "dragons_computers:block/monitor_lu",
       "x": 90
     },
     "facing=south,variant=monitor_down_lu": {
-      "model": "computercraft:block/monitor_lu",
+      "model": "dragons_computers:block/monitor_lu",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=monitor_down_lu": {
-      "model": "computercraft:block/monitor_lu",
+      "model": "dragons_computers:block/monitor_lu",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=monitor_down_lu": {
-      "model": "computercraft:block/monitor_lu",
+      "model": "dragons_computers:block/monitor_lu",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=advanced_monitor": {
-      "model": "computercraft:block/advanced_monitor"
+      "model": "dragons_computers:block/advanced_monitor"
     },
     "facing=south,variant=advanced_monitor": {
-      "model": "computercraft:block/advanced_monitor",
+      "model": "dragons_computers:block/advanced_monitor",
       "y": 180
     },
     "facing=west,variant=advanced_monitor": {
-      "model": "computercraft:block/advanced_monitor",
+      "model": "dragons_computers:block/advanced_monitor",
       "y": 270
     },
     "facing=east,variant=advanced_monitor": {
-      "model": "computercraft:block/advanced_monitor",
+      "model": "dragons_computers:block/advanced_monitor",
       "y": 90
     },
     "facing=north,variant=advanced_monitor_r": {
-      "model": "computercraft:block/advanced_monitor_r"
+      "model": "dragons_computers:block/advanced_monitor_r"
     },
     "facing=south,variant=advanced_monitor_r": {
-      "model": "computercraft:block/advanced_monitor_r",
+      "model": "dragons_computers:block/advanced_monitor_r",
       "y": 180
     },
     "facing=west,variant=advanced_monitor_r": {
-      "model": "computercraft:block/advanced_monitor_r",
+      "model": "dragons_computers:block/advanced_monitor_r",
       "y": 270
     },
     "facing=east,variant=advanced_monitor_r": {
-      "model": "computercraft:block/advanced_monitor_r",
+      "model": "dragons_computers:block/advanced_monitor_r",
       "y": 90
     },
     "facing=north,variant=advanced_monitor_lr": {
-      "model": "computercraft:block/advanced_monitor_lr"
+      "model": "dragons_computers:block/advanced_monitor_lr"
     },
     "facing=south,variant=advanced_monitor_lr": {
-      "model": "computercraft:block/advanced_monitor_lr",
+      "model": "dragons_computers:block/advanced_monitor_lr",
       "y": 180
     },
     "facing=west,variant=advanced_monitor_lr": {
-      "model": "computercraft:block/advanced_monitor_lr",
+      "model": "dragons_computers:block/advanced_monitor_lr",
       "y": 270
     },
     "facing=east,variant=advanced_monitor_lr": {
-      "model": "computercraft:block/advanced_monitor_lr",
+      "model": "dragons_computers:block/advanced_monitor_lr",
       "y": 90
     },
     "facing=north,variant=advanced_monitor_l": {
-      "model": "computercraft:block/advanced_monitor_l"
+      "model": "dragons_computers:block/advanced_monitor_l"
     },
     "facing=south,variant=advanced_monitor_l": {
-      "model": "computercraft:block/advanced_monitor_l",
+      "model": "dragons_computers:block/advanced_monitor_l",
       "y": 180
     },
     "facing=west,variant=advanced_monitor_l": {
-      "model": "computercraft:block/advanced_monitor_l",
+      "model": "dragons_computers:block/advanced_monitor_l",
       "y": 270
     },
     "facing=east,variant=advanced_monitor_l": {
-      "model": "computercraft:block/advanced_monitor_l",
+      "model": "dragons_computers:block/advanced_monitor_l",
       "y": 90
     },
     "facing=north,variant=advanced_monitor_d": {
-      "model": "computercraft:block/advanced_monitor_d"
+      "model": "dragons_computers:block/advanced_monitor_d"
     },
     "facing=south,variant=advanced_monitor_d": {
-      "model": "computercraft:block/advanced_monitor_d",
+      "model": "dragons_computers:block/advanced_monitor_d",
       "y": 180
     },
     "facing=west,variant=advanced_monitor_d": {
-      "model": "computercraft:block/advanced_monitor_d",
+      "model": "dragons_computers:block/advanced_monitor_d",
       "y": 270
     },
     "facing=east,variant=advanced_monitor_d": {
-      "model": "computercraft:block/advanced_monitor_d",
+      "model": "dragons_computers:block/advanced_monitor_d",
       "y": 90
     },
     "facing=north,variant=advanced_monitor_ud": {
-      "model": "computercraft:block/advanced_monitor_ud"
+      "model": "dragons_computers:block/advanced_monitor_ud"
     },
     "facing=south,variant=advanced_monitor_ud": {
-      "model": "computercraft:block/advanced_monitor_ud",
+      "model": "dragons_computers:block/advanced_monitor_ud",
       "y": 180
     },
     "facing=west,variant=advanced_monitor_ud": {
-      "model": "computercraft:block/advanced_monitor_ud",
+      "model": "dragons_computers:block/advanced_monitor_ud",
       "y": 270
     },
     "facing=east,variant=advanced_monitor_ud": {
-      "model": "computercraft:block/advanced_monitor_ud",
+      "model": "dragons_computers:block/advanced_monitor_ud",
       "y": 90
     },
     "facing=north,variant=advanced_monitor_u": {
-      "model": "computercraft:block/advanced_monitor_u"
+      "model": "dragons_computers:block/advanced_monitor_u"
     },
     "facing=south,variant=advanced_monitor_u": {
-      "model": "computercraft:block/advanced_monitor_u",
+      "model": "dragons_computers:block/advanced_monitor_u",
       "y": 180
     },
     "facing=west,variant=advanced_monitor_u": {
-      "model": "computercraft:block/advanced_monitor_u",
+      "model": "dragons_computers:block/advanced_monitor_u",
       "y": 270
     },
     "facing=east,variant=advanced_monitor_u": {
-      "model": "computercraft:block/advanced_monitor_u",
+      "model": "dragons_computers:block/advanced_monitor_u",
       "y": 90
     },
     "facing=north,variant=advanced_monitor_rd": {
-      "model": "computercraft:block/advanced_monitor_rd"
+      "model": "dragons_computers:block/advanced_monitor_rd"
     },
     "facing=south,variant=advanced_monitor_rd": {
-      "model": "computercraft:block/advanced_monitor_rd",
+      "model": "dragons_computers:block/advanced_monitor_rd",
       "y": 180
     },
     "facing=west,variant=advanced_monitor_rd": {
-      "model": "computercraft:block/advanced_monitor_rd",
+      "model": "dragons_computers:block/advanced_monitor_rd",
       "y": 270
     },
     "facing=east,variant=advanced_monitor_rd": {
-      "model": "computercraft:block/advanced_monitor_rd",
+      "model": "dragons_computers:block/advanced_monitor_rd",
       "y": 90
     },
     "facing=north,variant=advanced_monitor_lrd": {
-      "model": "computercraft:block/advanced_monitor_lrd"
+      "model": "dragons_computers:block/advanced_monitor_lrd"
     },
     "facing=south,variant=advanced_monitor_lrd": {
-      "model": "computercraft:block/advanced_monitor_lrd",
+      "model": "dragons_computers:block/advanced_monitor_lrd",
       "y": 180
     },
     "facing=west,variant=advanced_monitor_lrd": {
-      "model": "computercraft:block/advanced_monitor_lrd",
+      "model": "dragons_computers:block/advanced_monitor_lrd",
       "y": 270
     },
     "facing=east,variant=advanced_monitor_lrd": {
-      "model": "computercraft:block/advanced_monitor_lrd",
+      "model": "dragons_computers:block/advanced_monitor_lrd",
       "y": 90
     },
     "facing=north,variant=advanced_monitor_ld": {
-      "model": "computercraft:block/advanced_monitor_ld"
+      "model": "dragons_computers:block/advanced_monitor_ld"
     },
     "facing=south,variant=advanced_monitor_ld": {
-      "model": "computercraft:block/advanced_monitor_ld",
+      "model": "dragons_computers:block/advanced_monitor_ld",
       "y": 180
     },
     "facing=west,variant=advanced_monitor_ld": {
-      "model": "computercraft:block/advanced_monitor_ld",
+      "model": "dragons_computers:block/advanced_monitor_ld",
       "y": 270
     },
     "facing=east,variant=advanced_monitor_ld": {
-      "model": "computercraft:block/advanced_monitor_ld",
+      "model": "dragons_computers:block/advanced_monitor_ld",
       "y": 90
     },
     "facing=north,variant=advanced_monitor_rud": {
-      "model": "computercraft:block/advanced_monitor_rud"
+      "model": "dragons_computers:block/advanced_monitor_rud"
     },
     "facing=south,variant=advanced_monitor_rud": {
-      "model": "computercraft:block/advanced_monitor_rud",
+      "model": "dragons_computers:block/advanced_monitor_rud",
       "y": 180
     },
     "facing=west,variant=advanced_monitor_rud": {
-      "model": "computercraft:block/advanced_monitor_rud",
+      "model": "dragons_computers:block/advanced_monitor_rud",
       "y": 270
     },
     "facing=east,variant=advanced_monitor_rud": {
-      "model": "computercraft:block/advanced_monitor_rud",
+      "model": "dragons_computers:block/advanced_monitor_rud",
       "y": 90
     },
     "facing=north,variant=advanced_monitor_lrud": {
-      "model": "computercraft:block/advanced_monitor_lrud"
+      "model": "dragons_computers:block/advanced_monitor_lrud"
     },
     "facing=south,variant=advanced_monitor_lrud": {
-      "model": "computercraft:block/advanced_monitor_lrud",
+      "model": "dragons_computers:block/advanced_monitor_lrud",
       "y": 180
     },
     "facing=west,variant=advanced_monitor_lrud": {
-      "model": "computercraft:block/advanced_monitor_lrud",
+      "model": "dragons_computers:block/advanced_monitor_lrud",
       "y": 270
     },
     "facing=east,variant=advanced_monitor_lrud": {
-      "model": "computercraft:block/advanced_monitor_lrud",
+      "model": "dragons_computers:block/advanced_monitor_lrud",
       "y": 90
     },
     "facing=north,variant=advanced_monitor_lud": {
-      "model": "computercraft:block/advanced_monitor_lud"
+      "model": "dragons_computers:block/advanced_monitor_lud"
     },
     "facing=south,variant=advanced_monitor_lud": {
-      "model": "computercraft:block/advanced_monitor_lud",
+      "model": "dragons_computers:block/advanced_monitor_lud",
       "y": 180
     },
     "facing=west,variant=advanced_monitor_lud": {
-      "model": "computercraft:block/advanced_monitor_lud",
+      "model": "dragons_computers:block/advanced_monitor_lud",
       "y": 270
     },
     "facing=east,variant=advanced_monitor_lud": {
-      "model": "computercraft:block/advanced_monitor_lud",
+      "model": "dragons_computers:block/advanced_monitor_lud",
       "y": 90
     },
     "facing=north,variant=advanced_monitor_ru": {
-      "model": "computercraft:block/advanced_monitor_ru"
+      "model": "dragons_computers:block/advanced_monitor_ru"
     },
     "facing=south,variant=advanced_monitor_ru": {
-      "model": "computercraft:block/advanced_monitor_ru",
+      "model": "dragons_computers:block/advanced_monitor_ru",
       "y": 180
     },
     "facing=west,variant=advanced_monitor_ru": {
-      "model": "computercraft:block/advanced_monitor_ru",
+      "model": "dragons_computers:block/advanced_monitor_ru",
       "y": 270
     },
     "facing=east,variant=advanced_monitor_ru": {
-      "model": "computercraft:block/advanced_monitor_ru",
+      "model": "dragons_computers:block/advanced_monitor_ru",
       "y": 90
     },
     "facing=north,variant=advanced_monitor_lru": {
-      "model": "computercraft:block/advanced_monitor_lru"
+      "model": "dragons_computers:block/advanced_monitor_lru"
     },
     "facing=south,variant=advanced_monitor_lru": {
-      "model": "computercraft:block/advanced_monitor_lru",
+      "model": "dragons_computers:block/advanced_monitor_lru",
       "y": 180
     },
     "facing=west,variant=advanced_monitor_lru": {
-      "model": "computercraft:block/advanced_monitor_lru",
+      "model": "dragons_computers:block/advanced_monitor_lru",
       "y": 270
     },
     "facing=east,variant=advanced_monitor_lru": {
-      "model": "computercraft:block/advanced_monitor_lru",
+      "model": "dragons_computers:block/advanced_monitor_lru",
       "y": 90
     },
     "facing=north,variant=advanced_monitor_lu": {
-      "model": "computercraft:block/advanced_monitor_lu"
+      "model": "dragons_computers:block/advanced_monitor_lu"
     },
     "facing=south,variant=advanced_monitor_lu": {
-      "model": "computercraft:block/advanced_monitor_lu",
+      "model": "dragons_computers:block/advanced_monitor_lu",
       "y": 180
     },
     "facing=west,variant=advanced_monitor_lu": {
-      "model": "computercraft:block/advanced_monitor_lu",
+      "model": "dragons_computers:block/advanced_monitor_lu",
       "y": 270
     },
     "facing=east,variant=advanced_monitor_lu": {
-      "model": "computercraft:block/advanced_monitor_lu",
+      "model": "dragons_computers:block/advanced_monitor_lu",
       "y": 90
     },
     "facing=north,variant=advanced_monitor_up": {
-      "model": "computercraft:block/advanced_monitor",
+      "model": "dragons_computers:block/advanced_monitor",
       "x": 270
     },
     "facing=south,variant=advanced_monitor_up": {
-      "model": "computercraft:block/advanced_monitor",
+      "model": "dragons_computers:block/advanced_monitor",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=advanced_monitor_up": {
-      "model": "computercraft:block/advanced_monitor",
+      "model": "dragons_computers:block/advanced_monitor",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=advanced_monitor_up": {
-      "model": "computercraft:block/advanced_monitor",
+      "model": "dragons_computers:block/advanced_monitor",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=advanced_monitor_up_r": {
-      "model": "computercraft:block/advanced_monitor_r",
+      "model": "dragons_computers:block/advanced_monitor_r",
       "x": 270
     },
     "facing=south,variant=advanced_monitor_up_r": {
-      "model": "computercraft:block/advanced_monitor_r",
+      "model": "dragons_computers:block/advanced_monitor_r",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=advanced_monitor_up_r": {
-      "model": "computercraft:block/advanced_monitor_r",
+      "model": "dragons_computers:block/advanced_monitor_r",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=advanced_monitor_up_r": {
-      "model": "computercraft:block/advanced_monitor_r",
+      "model": "dragons_computers:block/advanced_monitor_r",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=advanced_monitor_up_lr": {
-      "model": "computercraft:block/advanced_monitor_lr",
+      "model": "dragons_computers:block/advanced_monitor_lr",
       "x": 270
     },
     "facing=south,variant=advanced_monitor_up_lr": {
-      "model": "computercraft:block/advanced_monitor_lr",
+      "model": "dragons_computers:block/advanced_monitor_lr",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=advanced_monitor_up_lr": {
-      "model": "computercraft:block/advanced_monitor_lr",
+      "model": "dragons_computers:block/advanced_monitor_lr",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=advanced_monitor_up_lr": {
-      "model": "computercraft:block/advanced_monitor_lr",
+      "model": "dragons_computers:block/advanced_monitor_lr",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=advanced_monitor_up_l": {
-      "model": "computercraft:block/advanced_monitor_l",
+      "model": "dragons_computers:block/advanced_monitor_l",
       "x": 270
     },
     "facing=south,variant=advanced_monitor_up_l": {
-      "model": "computercraft:block/advanced_monitor_l",
+      "model": "dragons_computers:block/advanced_monitor_l",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=advanced_monitor_up_l": {
-      "model": "computercraft:block/advanced_monitor_l",
+      "model": "dragons_computers:block/advanced_monitor_l",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=advanced_monitor_up_l": {
-      "model": "computercraft:block/advanced_monitor_l",
+      "model": "dragons_computers:block/advanced_monitor_l",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=advanced_monitor_up_d": {
-      "model": "computercraft:block/advanced_monitor_d",
+      "model": "dragons_computers:block/advanced_monitor_d",
       "x": 270
     },
     "facing=south,variant=advanced_monitor_up_d": {
-      "model": "computercraft:block/advanced_monitor_d",
+      "model": "dragons_computers:block/advanced_monitor_d",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=advanced_monitor_up_d": {
-      "model": "computercraft:block/advanced_monitor_d",
+      "model": "dragons_computers:block/advanced_monitor_d",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=advanced_monitor_up_d": {
-      "model": "computercraft:block/advanced_monitor_d",
+      "model": "dragons_computers:block/advanced_monitor_d",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=advanced_monitor_up_ud": {
-      "model": "computercraft:block/advanced_monitor_ud",
+      "model": "dragons_computers:block/advanced_monitor_ud",
       "x": 270
     },
     "facing=south,variant=advanced_monitor_up_ud": {
-      "model": "computercraft:block/advanced_monitor_ud",
+      "model": "dragons_computers:block/advanced_monitor_ud",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=advanced_monitor_up_ud": {
-      "model": "computercraft:block/advanced_monitor_ud",
+      "model": "dragons_computers:block/advanced_monitor_ud",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=advanced_monitor_up_ud": {
-      "model": "computercraft:block/advanced_monitor_ud",
+      "model": "dragons_computers:block/advanced_monitor_ud",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=advanced_monitor_up_u": {
-      "model": "computercraft:block/advanced_monitor_u",
+      "model": "dragons_computers:block/advanced_monitor_u",
       "x": 270
     },
     "facing=south,variant=advanced_monitor_up_u": {
-      "model": "computercraft:block/advanced_monitor_u",
+      "model": "dragons_computers:block/advanced_monitor_u",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=advanced_monitor_up_u": {
-      "model": "computercraft:block/advanced_monitor_u",
+      "model": "dragons_computers:block/advanced_monitor_u",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=advanced_monitor_up_u": {
-      "model": "computercraft:block/advanced_monitor_u",
+      "model": "dragons_computers:block/advanced_monitor_u",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=advanced_monitor_up_rd": {
-      "model": "computercraft:block/advanced_monitor_rd",
+      "model": "dragons_computers:block/advanced_monitor_rd",
       "x": 270
     },
     "facing=south,variant=advanced_monitor_up_rd": {
-      "model": "computercraft:block/advanced_monitor_rd",
+      "model": "dragons_computers:block/advanced_monitor_rd",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=advanced_monitor_up_rd": {
-      "model": "computercraft:block/advanced_monitor_rd",
+      "model": "dragons_computers:block/advanced_monitor_rd",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=advanced_monitor_up_rd": {
-      "model": "computercraft:block/advanced_monitor_rd",
+      "model": "dragons_computers:block/advanced_monitor_rd",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=advanced_monitor_up_lrd": {
-      "model": "computercraft:block/advanced_monitor_lrd",
+      "model": "dragons_computers:block/advanced_monitor_lrd",
       "x": 270
     },
     "facing=south,variant=advanced_monitor_up_lrd": {
-      "model": "computercraft:block/advanced_monitor_lrd",
+      "model": "dragons_computers:block/advanced_monitor_lrd",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=advanced_monitor_up_lrd": {
-      "model": "computercraft:block/advanced_monitor_lrd",
+      "model": "dragons_computers:block/advanced_monitor_lrd",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=advanced_monitor_up_lrd": {
-      "model": "computercraft:block/advanced_monitor_lrd",
+      "model": "dragons_computers:block/advanced_monitor_lrd",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=advanced_monitor_up_ld": {
-      "model": "computercraft:block/advanced_monitor_ld",
+      "model": "dragons_computers:block/advanced_monitor_ld",
       "x": 270
     },
     "facing=south,variant=advanced_monitor_up_ld": {
-      "model": "computercraft:block/advanced_monitor_ld",
+      "model": "dragons_computers:block/advanced_monitor_ld",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=advanced_monitor_up_ld": {
-      "model": "computercraft:block/advanced_monitor_ld",
+      "model": "dragons_computers:block/advanced_monitor_ld",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=advanced_monitor_up_ld": {
-      "model": "computercraft:block/advanced_monitor_ld",
+      "model": "dragons_computers:block/advanced_monitor_ld",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=advanced_monitor_up_rud": {
-      "model": "computercraft:block/advanced_monitor_rud",
+      "model": "dragons_computers:block/advanced_monitor_rud",
       "x": 270
     },
     "facing=south,variant=advanced_monitor_up_rud": {
-      "model": "computercraft:block/advanced_monitor_rud",
+      "model": "dragons_computers:block/advanced_monitor_rud",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=advanced_monitor_up_rud": {
-      "model": "computercraft:block/advanced_monitor_rud",
+      "model": "dragons_computers:block/advanced_monitor_rud",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=advanced_monitor_up_rud": {
-      "model": "computercraft:block/advanced_monitor_rud",
+      "model": "dragons_computers:block/advanced_monitor_rud",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=advanced_monitor_up_lrud": {
-      "model": "computercraft:block/advanced_monitor_lrud",
+      "model": "dragons_computers:block/advanced_monitor_lrud",
       "x": 270
     },
     "facing=south,variant=advanced_monitor_up_lrud": {
-      "model": "computercraft:block/advanced_monitor_lrud",
+      "model": "dragons_computers:block/advanced_monitor_lrud",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=advanced_monitor_up_lrud": {
-      "model": "computercraft:block/advanced_monitor_lrud",
+      "model": "dragons_computers:block/advanced_monitor_lrud",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=advanced_monitor_up_lrud": {
-      "model": "computercraft:block/advanced_monitor_lrud",
+      "model": "dragons_computers:block/advanced_monitor_lrud",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=advanced_monitor_up_lud": {
-      "model": "computercraft:block/advanced_monitor_lud",
+      "model": "dragons_computers:block/advanced_monitor_lud",
       "x": 270
     },
     "facing=south,variant=advanced_monitor_up_lud": {
-      "model": "computercraft:block/advanced_monitor_lud",
+      "model": "dragons_computers:block/advanced_monitor_lud",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=advanced_monitor_up_lud": {
-      "model": "computercraft:block/advanced_monitor_lud",
+      "model": "dragons_computers:block/advanced_monitor_lud",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=advanced_monitor_up_lud": {
-      "model": "computercraft:block/advanced_monitor_lud",
+      "model": "dragons_computers:block/advanced_monitor_lud",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=advanced_monitor_up_ru": {
-      "model": "computercraft:block/advanced_monitor_ru",
+      "model": "dragons_computers:block/advanced_monitor_ru",
       "x": 270
     },
     "facing=south,variant=advanced_monitor_up_ru": {
-      "model": "computercraft:block/advanced_monitor_ru",
+      "model": "dragons_computers:block/advanced_monitor_ru",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=advanced_monitor_up_ru": {
-      "model": "computercraft:block/advanced_monitor_ru",
+      "model": "dragons_computers:block/advanced_monitor_ru",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=advanced_monitor_up_ru": {
-      "model": "computercraft:block/advanced_monitor_ru",
+      "model": "dragons_computers:block/advanced_monitor_ru",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=advanced_monitor_up_lru": {
-      "model": "computercraft:block/advanced_monitor_lru",
+      "model": "dragons_computers:block/advanced_monitor_lru",
       "x": 270
     },
     "facing=south,variant=advanced_monitor_up_lru": {
-      "model": "computercraft:block/advanced_monitor_lru",
+      "model": "dragons_computers:block/advanced_monitor_lru",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=advanced_monitor_up_lru": {
-      "model": "computercraft:block/advanced_monitor_lru",
+      "model": "dragons_computers:block/advanced_monitor_lru",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=advanced_monitor_up_lru": {
-      "model": "computercraft:block/advanced_monitor_lru",
+      "model": "dragons_computers:block/advanced_monitor_lru",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=advanced_monitor_up_lu": {
-      "model": "computercraft:block/advanced_monitor_lu",
+      "model": "dragons_computers:block/advanced_monitor_lu",
       "x": 270
     },
     "facing=south,variant=advanced_monitor_up_lu": {
-      "model": "computercraft:block/advanced_monitor_lu",
+      "model": "dragons_computers:block/advanced_monitor_lu",
       "y": 180,
       "x": 270
     },
     "facing=west,variant=advanced_monitor_up_lu": {
-      "model": "computercraft:block/advanced_monitor_lu",
+      "model": "dragons_computers:block/advanced_monitor_lu",
       "y": 270,
       "x": 270
     },
     "facing=east,variant=advanced_monitor_up_lu": {
-      "model": "computercraft:block/advanced_monitor_lu",
+      "model": "dragons_computers:block/advanced_monitor_lu",
       "y": 90,
       "x": 270
     },
     "facing=north,variant=advanced_monitor_down": {
-      "model": "computercraft:block/advanced_monitor",
+      "model": "dragons_computers:block/advanced_monitor",
       "x": 90
     },
     "facing=south,variant=advanced_monitor_down": {
-      "model": "computercraft:block/advanced_monitor",
+      "model": "dragons_computers:block/advanced_monitor",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=advanced_monitor_down": {
-      "model": "computercraft:block/advanced_monitor",
+      "model": "dragons_computers:block/advanced_monitor",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=advanced_monitor_down": {
-      "model": "computercraft:block/advanced_monitor",
+      "model": "dragons_computers:block/advanced_monitor",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=advanced_monitor_down_r": {
-      "model": "computercraft:block/advanced_monitor_r",
+      "model": "dragons_computers:block/advanced_monitor_r",
       "x": 90
     },
     "facing=south,variant=advanced_monitor_down_r": {
-      "model": "computercraft:block/advanced_monitor_r",
+      "model": "dragons_computers:block/advanced_monitor_r",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=advanced_monitor_down_r": {
-      "model": "computercraft:block/advanced_monitor_r",
+      "model": "dragons_computers:block/advanced_monitor_r",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=advanced_monitor_down_r": {
-      "model": "computercraft:block/advanced_monitor_r",
+      "model": "dragons_computers:block/advanced_monitor_r",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=advanced_monitor_down_lr": {
-      "model": "computercraft:block/advanced_monitor_lr",
+      "model": "dragons_computers:block/advanced_monitor_lr",
       "x": 90
     },
     "facing=south,variant=advanced_monitor_down_lr": {
-      "model": "computercraft:block/advanced_monitor_lr",
+      "model": "dragons_computers:block/advanced_monitor_lr",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=advanced_monitor_down_lr": {
-      "model": "computercraft:block/advanced_monitor_lr",
+      "model": "dragons_computers:block/advanced_monitor_lr",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=advanced_monitor_down_lr": {
-      "model": "computercraft:block/advanced_monitor_lr",
+      "model": "dragons_computers:block/advanced_monitor_lr",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=advanced_monitor_down_l": {
-      "model": "computercraft:block/advanced_monitor_l",
+      "model": "dragons_computers:block/advanced_monitor_l",
       "x": 90
     },
     "facing=south,variant=advanced_monitor_down_l": {
-      "model": "computercraft:block/advanced_monitor_l",
+      "model": "dragons_computers:block/advanced_monitor_l",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=advanced_monitor_down_l": {
-      "model": "computercraft:block/advanced_monitor_l",
+      "model": "dragons_computers:block/advanced_monitor_l",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=advanced_monitor_down_l": {
-      "model": "computercraft:block/advanced_monitor_l",
+      "model": "dragons_computers:block/advanced_monitor_l",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=advanced_monitor_down_d": {
-      "model": "computercraft:block/advanced_monitor_d",
+      "model": "dragons_computers:block/advanced_monitor_d",
       "x": 90
     },
     "facing=south,variant=advanced_monitor_down_d": {
-      "model": "computercraft:block/advanced_monitor_d",
+      "model": "dragons_computers:block/advanced_monitor_d",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=advanced_monitor_down_d": {
-      "model": "computercraft:block/advanced_monitor_d",
+      "model": "dragons_computers:block/advanced_monitor_d",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=advanced_monitor_down_d": {
-      "model": "computercraft:block/advanced_monitor_d",
+      "model": "dragons_computers:block/advanced_monitor_d",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=advanced_monitor_down_ud": {
-      "model": "computercraft:block/advanced_monitor_ud",
+      "model": "dragons_computers:block/advanced_monitor_ud",
       "x": 90
     },
     "facing=south,variant=advanced_monitor_down_ud": {
-      "model": "computercraft:block/advanced_monitor_ud",
+      "model": "dragons_computers:block/advanced_monitor_ud",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=advanced_monitor_down_ud": {
-      "model": "computercraft:block/advanced_monitor_ud",
+      "model": "dragons_computers:block/advanced_monitor_ud",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=advanced_monitor_down_ud": {
-      "model": "computercraft:block/advanced_monitor_ud",
+      "model": "dragons_computers:block/advanced_monitor_ud",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=advanced_monitor_down_u": {
-      "model": "computercraft:block/advanced_monitor_u",
+      "model": "dragons_computers:block/advanced_monitor_u",
       "x": 90
     },
     "facing=south,variant=advanced_monitor_down_u": {
-      "model": "computercraft:block/advanced_monitor_u",
+      "model": "dragons_computers:block/advanced_monitor_u",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=advanced_monitor_down_u": {
-      "model": "computercraft:block/advanced_monitor_u",
+      "model": "dragons_computers:block/advanced_monitor_u",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=advanced_monitor_down_u": {
-      "model": "computercraft:block/advanced_monitor_u",
+      "model": "dragons_computers:block/advanced_monitor_u",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=advanced_monitor_down_rd": {
-      "model": "computercraft:block/advanced_monitor_rd",
+      "model": "dragons_computers:block/advanced_monitor_rd",
       "x": 90
     },
     "facing=south,variant=advanced_monitor_down_rd": {
-      "model": "computercraft:block/advanced_monitor_rd",
+      "model": "dragons_computers:block/advanced_monitor_rd",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=advanced_monitor_down_rd": {
-      "model": "computercraft:block/advanced_monitor_rd",
+      "model": "dragons_computers:block/advanced_monitor_rd",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=advanced_monitor_down_rd": {
-      "model": "computercraft:block/advanced_monitor_rd",
+      "model": "dragons_computers:block/advanced_monitor_rd",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=advanced_monitor_down_lrd": {
-      "model": "computercraft:block/advanced_monitor_lrd",
+      "model": "dragons_computers:block/advanced_monitor_lrd",
       "x": 90
     },
     "facing=south,variant=advanced_monitor_down_lrd": {
-      "model": "computercraft:block/advanced_monitor_lrd",
+      "model": "dragons_computers:block/advanced_monitor_lrd",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=advanced_monitor_down_lrd": {
-      "model": "computercraft:block/advanced_monitor_lrd",
+      "model": "dragons_computers:block/advanced_monitor_lrd",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=advanced_monitor_down_lrd": {
-      "model": "computercraft:block/advanced_monitor_lrd",
+      "model": "dragons_computers:block/advanced_monitor_lrd",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=advanced_monitor_down_ld": {
-      "model": "computercraft:block/advanced_monitor_ld",
+      "model": "dragons_computers:block/advanced_monitor_ld",
       "x": 90
     },
     "facing=south,variant=advanced_monitor_down_ld": {
-      "model": "computercraft:block/advanced_monitor_ld",
+      "model": "dragons_computers:block/advanced_monitor_ld",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=advanced_monitor_down_ld": {
-      "model": "computercraft:block/advanced_monitor_ld",
+      "model": "dragons_computers:block/advanced_monitor_ld",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=advanced_monitor_down_ld": {
-      "model": "computercraft:block/advanced_monitor_ld",
+      "model": "dragons_computers:block/advanced_monitor_ld",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=advanced_monitor_down_rud": {
-      "model": "computercraft:block/advanced_monitor_rud",
+      "model": "dragons_computers:block/advanced_monitor_rud",
       "x": 90
     },
     "facing=south,variant=advanced_monitor_down_rud": {
-      "model": "computercraft:block/advanced_monitor_rud",
+      "model": "dragons_computers:block/advanced_monitor_rud",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=advanced_monitor_down_rud": {
-      "model": "computercraft:block/advanced_monitor_rud",
+      "model": "dragons_computers:block/advanced_monitor_rud",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=advanced_monitor_down_rud": {
-      "model": "computercraft:block/advanced_monitor_rud",
+      "model": "dragons_computers:block/advanced_monitor_rud",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=advanced_monitor_down_lrud": {
-      "model": "computercraft:block/advanced_monitor_lrud",
+      "model": "dragons_computers:block/advanced_monitor_lrud",
       "x": 90
     },
     "facing=south,variant=advanced_monitor_down_lrud": {
-      "model": "computercraft:block/advanced_monitor_lrud",
+      "model": "dragons_computers:block/advanced_monitor_lrud",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=advanced_monitor_down_lrud": {
-      "model": "computercraft:block/advanced_monitor_lrud",
+      "model": "dragons_computers:block/advanced_monitor_lrud",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=advanced_monitor_down_lrud": {
-      "model": "computercraft:block/advanced_monitor_lrud",
+      "model": "dragons_computers:block/advanced_monitor_lrud",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=advanced_monitor_down_lud": {
-      "model": "computercraft:block/advanced_monitor_lud",
+      "model": "dragons_computers:block/advanced_monitor_lud",
       "x": 90
     },
     "facing=south,variant=advanced_monitor_down_lud": {
-      "model": "computercraft:block/advanced_monitor_lud",
+      "model": "dragons_computers:block/advanced_monitor_lud",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=advanced_monitor_down_lud": {
-      "model": "computercraft:block/advanced_monitor_lud",
+      "model": "dragons_computers:block/advanced_monitor_lud",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=advanced_monitor_down_lud": {
-      "model": "computercraft:block/advanced_monitor_lud",
+      "model": "dragons_computers:block/advanced_monitor_lud",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=advanced_monitor_down_ru": {
-      "model": "computercraft:block/advanced_monitor_ru",
+      "model": "dragons_computers:block/advanced_monitor_ru",
       "x": 90
     },
     "facing=south,variant=advanced_monitor_down_ru": {
-      "model": "computercraft:block/advanced_monitor_ru",
+      "model": "dragons_computers:block/advanced_monitor_ru",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=advanced_monitor_down_ru": {
-      "model": "computercraft:block/advanced_monitor_ru",
+      "model": "dragons_computers:block/advanced_monitor_ru",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=advanced_monitor_down_ru": {
-      "model": "computercraft:block/advanced_monitor_ru",
+      "model": "dragons_computers:block/advanced_monitor_ru",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=advanced_monitor_down_lru": {
-      "model": "computercraft:block/advanced_monitor_lru",
+      "model": "dragons_computers:block/advanced_monitor_lru",
       "x": 90
     },
     "facing=south,variant=advanced_monitor_down_lru": {
-      "model": "computercraft:block/advanced_monitor_lru",
+      "model": "dragons_computers:block/advanced_monitor_lru",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=advanced_monitor_down_lru": {
-      "model": "computercraft:block/advanced_monitor_lru",
+      "model": "dragons_computers:block/advanced_monitor_lru",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=advanced_monitor_down_lru": {
-      "model": "computercraft:block/advanced_monitor_lru",
+      "model": "dragons_computers:block/advanced_monitor_lru",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=advanced_monitor_down_lu": {
-      "model": "computercraft:block/advanced_monitor_lu",
+      "model": "dragons_computers:block/advanced_monitor_lu",
       "x": 90
     },
     "facing=south,variant=advanced_monitor_down_lu": {
-      "model": "computercraft:block/advanced_monitor_lu",
+      "model": "dragons_computers:block/advanced_monitor_lu",
       "y": 180,
       "x": 90
     },
     "facing=west,variant=advanced_monitor_down_lu": {
-      "model": "computercraft:block/advanced_monitor_lu",
+      "model": "dragons_computers:block/advanced_monitor_lu",
       "y": 270,
       "x": 90
     },
     "facing=east,variant=advanced_monitor_down_lu": {
-      "model": "computercraft:block/advanced_monitor_lu",
+      "model": "dragons_computers:block/advanced_monitor_lu",
       "y": 90,
       "x": 90
     },
     "facing=north,variant=rfid_reader": {
-      "model": "computercraft:block/rfid_reader"
+      "model": "dragons_computers:block/rfid_reader"
     },
     "facing=south,variant=rfid_reader": {
-      "model": "computercraft:block/rfid_reader",
+      "model": "dragons_computers:block/rfid_reader",
       "y": 180
     },
     "facing=west,variant=rfid_reader": {
-      "model": "computercraft:block/rfid_reader",
+      "model": "dragons_computers:block/rfid_reader",
       "y": 270
     },
     "facing=east,variant=rfid_reader": {
-      "model": "computercraft:block/rfid_reader",
+      "model": "dragons_computers:block/rfid_reader",
       "y": 90
     },
     "facing=north,variant=rfid_writer": {
-      "model": "computercraft:block/rfid_writer"
+      "model": "dragons_computers:block/rfid_writer"
     },
     "facing=south,variant=rfid_writer": {
-      "model": "computercraft:block/rfid_writer",
+      "model": "dragons_computers:block/rfid_writer",
       "y": 180
     },
     "facing=west,variant=rfid_writer": {
-      "model": "computercraft:block/rfid_writer",
+      "model": "dragons_computers:block/rfid_writer",
       "y": 270
     },
     "facing=east,variant=rfid_writer": {
-      "model": "computercraft:block/rfid_writer",
+      "model": "dragons_computers:block/rfid_writer",
       "y": 90
     },
     "facing=north,variant=magnetic_reader": {
-      "model": "computercraft:block/magnetic_reader"
+      "model": "dragons_computers:block/magnetic_reader"
     },
     "facing=south,variant=magnetic_reader": {
-      "model": "computercraft:block/magnetic_reader",
+      "model": "dragons_computers:block/magnetic_reader",
       "y": 180
     },
     "facing=west,variant=magnetic_reader": {
-      "model": "computercraft:block/magnetic_reader",
+      "model": "dragons_computers:block/magnetic_reader",
       "y": 270
     },
     "facing=east,variant=magnetic_reader": {
-      "model": "computercraft:block/magnetic_reader",
+      "model": "dragons_computers:block/magnetic_reader",
       "y": 90
     },
     "facing=north,variant=lan_nic": {
-      "model": "computercraft:block/lan_nic"
+      "model": "dragons_computers:block/lan_nic"
     },
     "facing=south,variant=lan_nic": {
-      "model": "computercraft:block/lan_nic",
+      "model": "dragons_computers:block/lan_nic",
       "y": 180
     },
     "facing=west,variant=lan_nic": {
-      "model": "computercraft:block/lan_nic",
+      "model": "dragons_computers:block/lan_nic",
       "y": 270
     },
     "facing=east,variant=lan_nic": {
-      "model": "computercraft:block/lan_nic",
+      "model": "dragons_computers:block/lan_nic",
       "y": 90
     },
 	"facing=up,variant=lan_nic": {
-  "model": "computercraft:block/lan_nic",
+  "model": "dragons_computers:block/lan_nic",
   "x": 270
 },
 "facing=down,variant=lan_nic": {
-  "model": "computercraft:block/lan_nic",
+  "model": "dragons_computers:block/lan_nic",
   "x": 90
 },
 "facing=north,variant=lan_nic_cable": {
-  "model": "computercraft:block/lan_nic_cable"
+  "model": "dragons_computers:block/lan_nic_cable"
 },
 "facing=south,variant=lan_nic_cable": {
-  "model": "computercraft:block/lan_nic_cable",
+  "model": "dragons_computers:block/lan_nic_cable",
   "y": 180
 },
 "facing=west,variant=lan_nic_cable": {
-  "model": "computercraft:block/lan_nic_cable",
+  "model": "dragons_computers:block/lan_nic_cable",
   "y": 270
 },
 "facing=east,variant=lan_nic_cable": {
-  "model": "computercraft:block/lan_nic_cable",
+  "model": "dragons_computers:block/lan_nic_cable",
   "y": 90
 },
 "facing=up,variant=lan_nic_cable": {
-  "model": "computercraft:block/lan_nic_cable",
+  "model": "dragons_computers:block/lan_nic_cable",
   "x": 270
 },
 "facing=down,variant=lan_nic_cable": {
-  "model": "computercraft:block/lan_nic_cable",
+  "model": "dragons_computers:block/lan_nic_cable",
   "x": 90
 }
   }
