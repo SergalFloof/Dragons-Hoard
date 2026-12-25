@@ -6306,6 +6306,366 @@
     {
       "type": "minecraft:single",
       "resource": "dragons_hoard:item/marker_volume"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/advanced_inscriber"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/advanced_inscriber_inside"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/advanced_inscriber_inside_2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/advanced_inscriber_on"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/advanced_solar_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/advanced_solar_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/advanced_solar_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/chunk_loader"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/crystal_growth/crystel_growth_chamber"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/crystal_growth/crystel_growth_chamber_plug"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/crystal_growth/crystel_growth_chamber_plug_inside"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/crystal_growth/crystel_growth_chamber_plug_inside_idle"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/double_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/double_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/double_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/gravi_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/gravi_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/gravi_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/hybrid_solar_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/hybrid_solar_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/hybrid_solar_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/oct_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/oct_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/oct_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quad_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quad_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quad_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quantum_solar_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quantum_solar_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quantum_solar_side_alt"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quantum_solar_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quint_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quint_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/quint_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/rod_h"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/rod_v"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/sept_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/sept_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/sept_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/sext_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/sext_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/sext_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_double_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_double_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_double_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_gravi_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_gravi_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_gravi_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_oct_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_oct_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_oct_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_quad_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_quad_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_quad_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_quint_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_quint_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_quint_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_sept_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_sept_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_sept_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_sext_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_sext_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_sext_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_triple_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_triple_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/super_triple_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/tank/end"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/tank/side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/tank/side_joined_below"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/top_sticky"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/triple_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/triple_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/triple_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/tube/default"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/tube/end"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/tube/side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/ultimate_solar_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/ultimate_solar_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:block/ultimate_solar_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/pipePowerAdapter"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/redstoneCrystal"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/redstone_chipset/diamond"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/redstone_chipset/gold"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/redstone_chipset/iron"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/redstone_chipset/quartz"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:item/redstone_chipset/red"
     }
   ]
 }
