@@ -3,6 +3,10 @@ package dragonshoard.core.client;
 import dragonshoard.DragonsHoard;
 import dragonshoard.api.pipes.core.PipeApiClient;
 import dragonshoard.misc.pipes.client.PipeRegistryClient;
+import dragonshoard.misc.pipes.client.PipeBlockColours;
+import dragonshoard.misc.facades.client.FacadeItemColours;
+import dragonshoard.registry.BlockReg;
+import dragonshoard.registry.FacadeItems;
 import dragonshoard.misc.pipes.client.model.key.KeyPlugBlocker;
 import dragonshoard.misc.facades.client.model.key.KeyPlugFacade;
 import dragonshoard.misc.facades.client.model.plug.PlugBakerFacade;
@@ -29,6 +33,7 @@ import net.minecraft.util.RandomSource;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -64,6 +69,22 @@ public final class ClientEvents {
         );
 
         registerPipeClientRenderers();
+    }
+
+    @SubscribeEvent
+    public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
+        event.register(
+                PipeBlockColours.INSTANCE,
+                BlockReg.PIPE_HOLDER.get()
+        );
+    }
+
+    @SubscribeEvent
+    public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
+        event.register(
+                FacadeItemColours.INSTANCE,
+                FacadeItems.FACADE.get()
+        );
     }
 
     private static void registerPipeClientRenderers() {
