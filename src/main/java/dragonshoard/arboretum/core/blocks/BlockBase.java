@@ -31,7 +31,6 @@ import dragonshoard.arboretum.api.core.ITextureManager;
 import dragonshoard.arboretum.core.circuits.ISocketable;
 import dragonshoard.arboretum.core.tiles.TileBase;
 import dragonshoard.arboretum.core.tiles.TileForestry;
-import dragonshoard.arboretum.core.utils.FactoryDiagnostics;
 import dragonshoard.arboretum.core.utils.InventoryUtil;
 import dragonshoard.core.world.CoreBlockEntityUtil;
 import dragonshoard.core.world.IBlockRotatable;
@@ -154,14 +153,6 @@ public class BlockBase<P extends Enum<P> & IBlockType & StringRepresentable>
                 || blockName.equals("arb_chest")
                 || blockName.equals("lepi_chest");
         if (naturalistChest && !level.isClientSide) {
-            FactoryDiagnostics.log(
-                    "Naturalist chest interaction: block=" + blockName
-                            + ", pos=" + pos
-                            + ", blockEntity=" + (blockEntity == null
-                                    ? "null"
-                                    : blockEntity.getClass().getName())
-                            + ", removed=" + (blockEntity != null && blockEntity.isRemoved())
-            );
         }
 
         if (!(blockEntity instanceof TileBase tile)) {
@@ -170,17 +161,6 @@ public class BlockBase<P extends Enum<P> & IBlockType & StringRepresentable>
 
         boolean usable = CoreBlockEntityUtil.isUsableByPlayer(player, tile);
         if (naturalistChest && !level.isClientSide) {
-            FactoryDiagnostics.log(
-                    "Naturalist chest usability: block=" + blockName
-                            + ", usable=" + usable
-                            + ", levelPresent=" + (tile.getLevel() != null)
-                            + ", sameBlockEntity=" + (tile.getLevel() != null
-                                    && tile.getLevel().getBlockEntity(pos) == tile)
-                            + ", distanceSquared=" + player.distanceToSqr(
-                                    pos.getX() + 0.5D,
-                                    pos.getY() + 0.5D,
-                                    pos.getZ() + 0.5D)
-            );
         }
         if (!usable) {
             return InteractionResult.PASS;
@@ -190,10 +170,6 @@ public class BlockBase<P extends Enum<P> & IBlockType & StringRepresentable>
                 && FluidUtil.interactWithFluidHandler(
                         player, hand, level, pos, hit.getDirection());
         if (naturalistChest && !level.isClientSide) {
-            FactoryDiagnostics.log(
-                    "Naturalist chest fluid interaction: block=" + blockName
-                            + ", handled=" + fluidHandled
-            );
         }
         if (fluidHandled) {
             return InteractionResult.SUCCESS;
@@ -201,17 +177,9 @@ public class BlockBase<P extends Enum<P> & IBlockType & StringRepresentable>
 
         if (!level.isClientSide) {
             if (naturalistChest) {
-                FactoryDiagnostics.log(
-                        "Naturalist chest opening menu: block=" + blockName
-                                + ", tile=" + tile.getClass().getName()
-                                + ", player=" + player.getClass().getName()
-                );
             }
             tile.openGui(player, player.getItemInHand(hand));
             if (naturalistChest) {
-                FactoryDiagnostics.log(
-                        "Naturalist chest openGui returned: block=" + blockName
-                );
             }
         }
 
