@@ -46,6 +46,10 @@ public final class PipeModelPipelineLog {
     }
 
     public static void log(long trace, String stage, String details) {
+        if (trace == 0L
+                && !LOGGED_ONCE.add("unscoped:" + stage + ":" + details)) {
+            return;
+        }
         LOGGER.info("[PIPE-MODEL][{}][{}] {}", trace == 0L ? "UNSCOPED" : trace,
                 stage, details);
     }
