@@ -6,6 +6,7 @@
   },
   "elements": [
     {
+      "comment": "Original BuildCraft striped torch shaft",
       "from": [7, 0, 7],
       "to": [9, 9, 9],
       "shade": false,
@@ -19,59 +20,17 @@
       }
     },
     {
-      "comment": "Lower rounded blue bulb",
-      "from": [5, 9, 5],
-      "to": [11, 11, 11],
-      "shade": false,
+      "comment": "Compact rounded blue bulb, mapped to the blue tip area",
+      "from": [6, 9, 6],
+      "to": [10, 13, 10],
+      "shade": true,
       "faces": {
-        "north": { "uv": [0, 0, 4, 4], "texture": "#all" },
-        "south": { "uv": [0, 0, 4, 4], "texture": "#all" },
-        "east": { "uv": [0, 0, 4, 4], "texture": "#all" },
-        "west": { "uv": [0, 0, 4, 4], "texture": "#all" },
-        "up": { "uv": [0, 0, 4, 4], "texture": "#all" },
-        "down": { "uv": [0, 0, 4, 4], "texture": "#all" }
-      }
-    },
-    {
-      "comment": "Widest section of rounded bulb",
-      "from": [4, 11, 5],
-      "to": [12, 14, 11],
-      "shade": false,
-      "faces": {
-        "north": { "uv": [0, 0, 4, 4], "texture": "#all" },
-        "south": { "uv": [0, 0, 4, 4], "texture": "#all" },
-        "east": { "uv": [0, 0, 4, 4], "texture": "#all" },
-        "west": { "uv": [0, 0, 4, 4], "texture": "#all" },
-        "up": { "uv": [0, 0, 4, 4], "texture": "#all" },
-        "down": { "uv": [0, 0, 4, 4], "texture": "#all" }
-      }
-    },
-    {
-      "comment": "Front and back rounding of bulb",
-      "from": [5, 11, 4],
-      "to": [11, 14, 12],
-      "shade": false,
-      "faces": {
-        "north": { "uv": [0, 0, 4, 4], "texture": "#all" },
-        "south": { "uv": [0, 0, 4, 4], "texture": "#all" },
-        "east": { "uv": [0, 0, 4, 4], "texture": "#all" },
-        "west": { "uv": [0, 0, 4, 4], "texture": "#all" },
-        "up": { "uv": [0, 0, 4, 4], "texture": "#all" },
-        "down": { "uv": [0, 0, 4, 4], "texture": "#all" }
-      }
-    },
-    {
-      "comment": "Upper rounded bulb",
-      "from": [5, 14, 5],
-      "to": [11, 16, 11],
-      "shade": false,
-      "faces": {
-        "north": { "uv": [0, 0, 4, 4], "texture": "#all" },
-        "south": { "uv": [0, 0, 4, 4], "texture": "#all" },
-        "east": { "uv": [0, 0, 4, 4], "texture": "#all" },
-        "west": { "uv": [0, 0, 4, 4], "texture": "#all" },
-        "up": { "uv": [0, 0, 4, 4], "texture": "#all" },
-        "down": { "uv": [0, 0, 4, 4], "texture": "#all" }
+        "north": { "uv": [6, 0, 10, 4], "texture": "#all" },
+        "south": { "uv": [6, 0, 10, 4], "texture": "#all" },
+        "east": { "uv": [6, 0, 10, 4], "texture": "#all" },
+        "west": { "uv": [6, 0, 10, 4], "texture": "#all" },
+        "up": { "uv": [6, 0, 10, 4], "texture": "#all" },
+        "down": { "uv": [6, 0, 10, 4], "texture": "#all" }
       }
     }
   ]
