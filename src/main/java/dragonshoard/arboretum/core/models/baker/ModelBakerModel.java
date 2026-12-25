@@ -11,7 +11,6 @@ import java.util.Map;
 import org.apache.commons.lang3.tuple.Pair;
 
 import dragonshoard.arboretum.api.core.IModelBakerModel;
-import dragonshoard.arboretum.core.debug.ModelPathDiagnostics;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.renderer.block.model.ItemTransforms;
@@ -257,15 +256,6 @@ public class ModelBakerModel implements IModelBakerModel {
             for (Direction face : Direction.values()) {
                 directionalCount += faceQuads.get(face).size();
             }
-            ModelPathDiagnostics.logMessage(
-                    "MODEL BAKER GETQUADS"
-                    + " | SIDE: null"
-                    + " | STATE: " + state
-                    + " | ITEM QUADS RETURNED: " + quads.size()
-                    + " | DIRECTIONAL STORED: " + directionalCount
-                    + " | GENERAL STORED: " + generalQuads.size()
-                    + " | INCLUDE DIRECTIONAL: " + includeDirectionalQuadsInGeneral
-            );
         }
 		return quads;
 	}
