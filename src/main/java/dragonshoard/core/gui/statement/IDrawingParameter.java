@@ -2,13 +2,13 @@ package dragonshoard.core.gui.statement;
 
 import dragonshoard.api.statements.IStatementParameter;
 import dragonshoard.core.gui.ISimpleDrawable;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 
 
 /** An {@link IStatementParameter} that provides methods to draw itself. */
 public interface IDrawingParameter extends IStatementParameter {
-    @SideOnly(Side.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     ISimpleDrawable getDrawable();
 }
