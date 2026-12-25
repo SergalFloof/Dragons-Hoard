@@ -1,5 +1,5 @@
 {
-  "parent": "computercraft:block/rfid_writer",
+  "parent": "dragons_computers:block/rfid_writer",
   "display": {
     "thirdperson_righthand": {
       "rotation": [
