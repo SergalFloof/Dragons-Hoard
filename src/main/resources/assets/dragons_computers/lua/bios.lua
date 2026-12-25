@@ -144,7 +144,7 @@ if _VERSION == "Lua 5.3" then
     ]] )()
 end
 
-if string.find( _HOST, "ComputerCraft" ) == 1 then
+if string.find( _HOST, "Dragons Computers" ) == 1 then
     -- Prevent access to metatables or environments of strings, as these are global between all computers
     local nativegetmetatable = getmetatable
     local nativeerror = error
@@ -179,7 +179,7 @@ end
 
 -- Install lua parts of the os api
 function os.version()
-    return "CraftOS 1.8"
+    return "DragonOS 3.11"
 end
 
 function os.pullEventRaw( sFilter )
