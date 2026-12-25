@@ -5126,6 +5126,618 @@
     {
       "type": "minecraft:single",
       "resource": "arboretum:block/ceramic/overlappedbarred2.1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/andesite_fluid"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/andesite_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/clay_fluid"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/clay_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/cobblestone_fluid"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/cobblestone_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/cobblestone_power"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/cobblestone_rf"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/colour_border_inner"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/colour_border_outer"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/colour_item_box"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_black"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_brown"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_cyan"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_gray"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_green"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_light_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_lime"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_magenta"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_orange"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_pink"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_purple"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_red"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_silver"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_white"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/daizuli_item_yellow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamnd_rf_m128"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_fluid"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_fluid_down"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_fluid_east"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_fluid_itemstack"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_fluid_north"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_fluid_south"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_fluid_up"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_fluid_west"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_fluid_west_cb"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_item_down"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_item_east"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_item_itemstack"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_item_north"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_item_south"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_item_up"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_item_west"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_item_west_cb"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_power"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_rf"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_rf_m0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_rf_m1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_rf_m128"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_rf_m16"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_rf_m2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_rf_m32"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_rf_m4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_rf_m64"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_rf_m8"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_wood_fluid_clear"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_wood_fluid_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_wood_item_clear"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_wood_item_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_wood_power_clear"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_wood_power_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_wood_rf_clear"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diamond_wood_rf_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diorite_fluid"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diorite_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diorite_power"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/diorite_rf"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/emzuli_item_clear"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/emzuli_item_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/gold_fluid"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/gold_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/gold_power"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/gold_rf"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/granite_fluid"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/granite_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_fluid_clear"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_fluid_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_item_clear"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_item_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_power_clear"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_power_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_rf_clear"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_rf_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_rf_m0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_rf_m1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_rf_m128"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_rf_m16"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_rf_m2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_rf_m32"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_rf_m4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_rf_m64"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/iron_rf_m8"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_base"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_black"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_brown"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_cyan"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_gray"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_green"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_light_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_lime"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_magenta"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_orange"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_pink"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_purple"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_red"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_silver"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_white"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/lapis_item_yellow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/obsidian_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/overlay_stained"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/pipePowerAdapterBottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/pipePowerAdapterSide"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/pipePowerAdapterTop"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/plug"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/power_adapter"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/power_flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/power_flow_overload"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/power_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/quartz_fluid"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/quartz_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/quartz_power"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/quartz_rf"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/rf_flow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/rf_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/robot_station"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/robot_station_base"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/robot_station_linked"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/robot_station_reserved"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/sandstone_fluid"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/sandstone_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/sandstone_power"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/sandstone_rf"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/stone_fluid"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/stone_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/stone_power"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/stone_rf"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/stripes_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/structure"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/transparent_facade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/void_fluid"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/void_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/wood_fluid_clear"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/wood_fluid_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/wood_item_clear"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/wood_item_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/wood_power_clear"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/wood_power_filled"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/wood_rf_clear"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:pipes/wood_rf_filled"
     }
   ]
 }
