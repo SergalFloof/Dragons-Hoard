@@ -216,20 +216,6 @@ public enum PipeBaseModelGenStandard implements IPipeBaseModelGen {
         return false;
     }
 
-    private static String describeSpriteArray(TextureAtlasSprite[] sprites) {
-        if (sprites == null) return "null";
-        StringBuilder result = new StringBuilder("[");
-        for (int i = 0; i < sprites.length; i++) {
-            if (i > 0) result.append(", ");
-            result.append(i).append('=').append(describeSprite(sprites[i]));
-        }
-        return result.append(']').toString();
-    }
-
-    private static String describeSprite(TextureAtlasSprite sprite) {
-        return sprite == null ? "<null>" : sprite.contents().name().toString();
-    }
-
     private static MutableQuad createFace(
             Direction face,
             Vector3f center,
