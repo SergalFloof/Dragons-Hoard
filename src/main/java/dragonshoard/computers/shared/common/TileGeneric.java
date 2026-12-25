@@ -2,7 +2,6 @@ package dragonshoard.computers.shared.common;
 
 import dragonshoard.computers.DragonsComputers;
 import dragonshoard.computers.shared.network.ComputerCraftPacket;
-import dragonshoard.computers.shared.util.InputDebugLog;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -47,9 +46,6 @@ public abstract class TileGeneric extends BlockEntity
                 pos.getZ()
             };
 
-            InputDebugLog.log(
-                "CLIENT requesting block-entity update; pos=" + pos
-            );
             DragonsComputers.sendToServer(packet);
         }
     }
@@ -240,12 +236,6 @@ public abstract class TileGeneric extends BlockEntity
     )
     {
         CompoundTag tag = packet.getTag();
-        InputDebugLog.log(
-            (level != null && level.isClientSide ? "CLIENT" : "SERVER")
-                + " received block-entity data packet; pos=" + getBlockPos()
-                + ", hasInstanceID=" + (tag != null && tag.contains("instanceID"))
-                + ", instanceID=" + (tag != null && tag.contains("instanceID") ? tag.getInt("instanceID") : "missing")
-        );
 
         // Runtime-only fields such as a computer's instanceID are written
         // by writeDescription(), not by the persistent save/load methods.
