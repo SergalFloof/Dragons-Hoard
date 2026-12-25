@@ -17,6 +17,7 @@ import dragonshoard.core.util.LocaleUtil;
 
 import dragonshoard.misc.pipes.core.BCTransportPipes;
 import dragonshoard.misc.pipes.core.behaviour.PipeBehaviourLimiter;
+import dragonshoard.misc.pipes.client.PipeSprites;
 
 public abstract class ActionPowerLimit extends BCStatement
         implements IActionInternal {
@@ -61,8 +62,7 @@ public abstract class ActionPowerLimit extends BCStatement
     @Override
     @OnlyIn(Dist.CLIENT)
     public ISprite getSprite() {
-        // RF limiter sprites still need to be added to PipeSprites.
-        return null;
+        return PipeSprites.getPowerLimitSprite(limitShift);
     }
 
     @Override
