@@ -64,12 +64,6 @@ public enum ModelPipe implements BakedModel {
                 );
             }
 
-            PipeModelPipelineLog.logOnce(
-                    "block-model-empty:" + renderType,
-                    "BLOCK_MODEL_REQUEST",
-                    "tileOrPipeMissing=true; renderType=" + renderType
-                            + "; translucent=" + translucent
-                            + "; returnedQuadCount=" + quads.size());
             return quads;
         }
 
@@ -79,14 +73,6 @@ public enum ModelPipe implements BakedModel {
             quads = PipeModelCacheAll.getCutoutModel(tile);
         }
 
-        PipeModelPipelineLog.logOnce(
-                "block-model:" + tile.getBlockPos() + ":" + renderType,
-                "BLOCK_MODEL_REQUEST",
-                "position=" + tile.getBlockPos()
-                        + "; pipeClass=" + tile.getPipe().getClass().getName()
-                        + "; renderType=" + renderType
-                        + "; translucent=" + translucent
-                        + "; returnedQuadCount=" + quads.size());
         return quads;
     }
 
