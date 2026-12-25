@@ -1,0 +1,20 @@
+{
+    "parent": "item/generated",
+    "textures": {
+        "layer0": "computercraft:item/page"
+    },
+    "overrides": [
+        {
+            "predicate": {
+                "computercraft:type": 1
+            },
+            "model": "computercraft:item/pages"
+        },
+        {
+            "predicate": {
+                "computercraft:type": 2
+            },
+            "model": "computercraft:item/book"
+        }
+    ]
+}

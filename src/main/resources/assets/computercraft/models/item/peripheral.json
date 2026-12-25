@@ -1,0 +1,59 @@
+{
+  "parent": "computercraft:block/disk_drive_empty",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "computercraft:item/wireless_modem"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "computercraft:item/monitor"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "computercraft:item/printer"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4
+      },
+      "model": "computercraft:item/advanced_monitor"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 5
+      },
+      "model": "computercraft:item/speaker"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 6
+      },
+      "model": "computercraft:item/rfid_reader"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7
+      },
+      "model": "computercraft:item/rfid_writer"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 8
+      },
+      "model": "computercraft:item/magnetic_reader"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 9
+      },
+      "model": "computercraft:item/lan_nic"
+    }
+  ]
+}

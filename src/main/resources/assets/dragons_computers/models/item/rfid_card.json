@@ -1,0 +1,95 @@
+{
+    "parent": "computercraft:item/rfid_card_0",
+    "overrides": [
+        {
+            "predicate": {
+                "custom_model_data": 1
+            },
+            "model": "computercraft:item/rfid_card_1"
+        },
+        {
+            "predicate": {
+                "custom_model_data": 2
+            },
+            "model": "computercraft:item/rfid_card_2"
+        },
+        {
+            "predicate": {
+                "custom_model_data": 3
+            },
+            "model": "computercraft:item/rfid_card_3"
+        },
+        {
+            "predicate": {
+                "custom_model_data": 4
+            },
+            "model": "computercraft:item/rfid_card_4"
+        },
+        {
+            "predicate": {
+                "custom_model_data": 5
+            },
+            "model": "computercraft:item/rfid_card_5"
+        },
+        {
+            "predicate": {
+                "custom_model_data": 6
+            },
+            "model": "computercraft:item/rfid_card_6"
+        },
+        {
+            "predicate": {
+                "custom_model_data": 7
+            },
+            "model": "computercraft:item/rfid_card_7"
+        },
+        {
+            "predicate": {
+                "custom_model_data": 8
+            },
+            "model": "computercraft:item/rfid_card_8"
+        },
+        {
+            "predicate": {
+                "custom_model_data": 9
+            },
+            "model": "computercraft:item/rfid_card_9"
+        },
+        {
+            "predicate": {
+                "custom_model_data": 10
+            },
+            "model": "computercraft:item/rfid_card_10"
+        },
+        {
+            "predicate": {
+                "custom_model_data": 11
+            },
+            "model": "computercraft:item/rfid_card_11"
+        },
+        {
+            "predicate": {
+                "custom_model_data": 12
+            },
+            "model": "computercraft:item/rfid_card_12"
+        },
+        {
+            "predicate": {
+                "custom_model_data": 13
+            },
+            "model": "computercraft:item/rfid_card_13"
+        },
+        {
+            "predicate": {
+                "custom_model_data": 14
+            },
+            "model": "computercraft:item/rfid_card_14"
+        },
+        {
+            "predicate": {
+                "custom_model_data": 15
+            },
+            "model": "computercraft:item/rfid_card_15"
+        }
+    ]
+}

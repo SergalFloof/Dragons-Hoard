@@ -1,0 +1,8 @@
+{
+    "parent": "block/orientable",
+    "textures": {
+        "front": "computercraft:block/computer_front_on_advanced",
+        "side": "computercraft:block/computer_side_advanced",
+        "top": "computercraft:block/computer_top_advanced"
+    }
+}
