@@ -13,7 +13,8 @@ import dragonshoard.core.network.PacketBufferBC;
 import dragonshoard.core.util.MathUtil;
 import dragonshoard.misc.facades.client.model.key.KeyPlugFacade;
 import dragonshoard.misc.pipes.client.model.key.KeyPlugBlocker;
-import buildcraft.silicon.BCSiliconItems;
+import dragonshoard.registry.FacadeItems;
+
 
 
 import io.netty.buffer.ByteBuf;
@@ -25,6 +26,7 @@ import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.color.block.BlockColors;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
@@ -116,8 +118,11 @@ public class PluggableFacade extends PipePluggable implements IFacade {
         }
 
         this.states = FacadeInstance.readFromNbt(
-            nbt.getCompound("facade")
-        );
+        	    nbt.getCompound("facade"),
+        	    holder.getPipeWorld()
+        	        .registryAccess()
+        	        .lookupOrThrow(Registries.BLOCK)
+        	);
 
         this.activeState = MathUtil.clamp(
             nbt.getInt("activeState"),
@@ -194,7 +199,7 @@ public class PluggableFacade extends PipePluggable implements IFacade {
 
     @Override
     public ItemStack getPickStack() {
-        return BCSiliconItems.plugFacade.createItemStack(this.states);
+    	return FacadeItems.FACADE.get().createItemStack(this.states);
     }
 
     @Override

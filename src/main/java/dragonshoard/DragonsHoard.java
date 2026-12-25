@@ -14,6 +14,7 @@ import dragonshoard.registry.BlockEntityReg;
 import dragonshoard.registry.BlockReg;
 import dragonshoard.registry.MusicDiscModule;
 import dragonshoard.registry.CreativeTabs;
+import dragonshoard.registry.FacadeItems;
 import net.minecraft.core.registries.BuiltInRegistries;
 //import dragonshoard.registry.Particles;
 import net.minecraft.resources.ResourceLocation;
@@ -61,6 +62,7 @@ public class DragonsHoard {
      // Core block registrations
         BlockReg.register(modEventBus);
         BlockEntityReg.register(modEventBus);
+        FacadeItems.register(modEventBus);
         ChunkLoaderMenus.register(modEventBus);
 
         if (ModList.get().isLoaded("ae2")) {

@@ -1,17 +1,18 @@
+
 package dragonshoard.misc.pipes.client.model.key;
 
-import net.minecraft.util.BlockRenderLayer;
-import net.minecraft.util.EnumFacing;
+import dragonshoard.api.pipes.pluggable.PluggableModelKey;
 
-import dragonshoard.api.transport.pluggable.PluggableModelKey;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.core.Direction;
 
 public final class KeyPlugBlocker extends PluggableModelKey {
-    public KeyPlugBlocker(EnumFacing side) {
-        super(BlockRenderLayer.CUTOUT, side);
+
+    public KeyPlugBlocker(Direction side) {
+        super(RenderType.cutout(), side);
     }
 
-    /** Factory for {@link #KeyPlugBlocker(EnumFacing)} that avoids class verification errors. */
-    public static PluggableModelKey create(EnumFacing side) {
+    public static PluggableModelKey create(Direction side) {
         return new KeyPlugBlocker(side);
     }
 }

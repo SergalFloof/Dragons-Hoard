@@ -11,7 +11,6 @@ import javax.annotation.Nonnull;
 import com.google.common.collect.ImmutableSet;
 
 import dragonshoard.api.BCItems;
-import dragonshoard.api.mj.MjAPI;
 import dragonshoard.api.recipes.AssemblyRecipe;
 import dragonshoard.api.recipes.IngredientStack;
 import dragonshoard.core.recipe.ChangingItemStack;
@@ -23,7 +22,7 @@ import dragonshoard.misc.facades.plug.FacadeBlockStateInfo;
 import dragonshoard.misc.facades.plug.FacadeInstance;
 import dragonshoard.misc.facades.plug.FacadePhasedState;
 import dragonshoard.misc.facades.plug.FacadeStateManager;
-import dragonshoard.misc.facades.BCSiliconItems;
+import dragonshoard.registry.FacadeItems;
 
 import net.minecraft.core.NonNullList;
 import net.minecraft.resources.ResourceLocation;
@@ -36,10 +35,7 @@ public class FacadeAssemblyRecipes extends AssemblyRecipe {
     public static final FacadeAssemblyRecipes INSTANCE = new FacadeAssemblyRecipes();
 
     private static final int TIME_GAP = 500;
-    private static final long MJ_COST = 64L * MjAPI.MJ;
-
-    private static final ChangingObject<Long> MJ_COSTS =
-        new ChangingObject<>(new Long[] { MJ_COST });
+    
 
     static {
         INSTANCE.setRegistryName(
@@ -48,15 +44,16 @@ public class FacadeAssemblyRecipes extends AssemblyRecipe {
     }
 
     public static ItemStack createFacadeStack(
-        FacadeBlockStateInfo info,
-        boolean isHollow
-    ) {
-        ItemStack stack = BCSiliconItems.plugFacade.createItemStack(
-            FacadeInstance.createSingle(info, isHollow)
-        );
-        stack.setCount(6);
-        return stack;
-    }
+    	    FacadeBlockStateInfo info,
+    	    boolean isHollow
+    	) {
+    	    ItemStack stack = FacadeItems.FACADE.get().createItemStack(
+    	        FacadeInstance.createSingle(info, isHollow)
+    	    );
+
+    	    stack.setCount(6);
+    	    return stack;
+    	}
 
     public ChangingItemStack[] getRecipeInputs() {
         ChangingItemStack[] inputs = new ChangingItemStack[2];
@@ -92,10 +89,6 @@ public class FacadeAssemblyRecipes extends AssemblyRecipe {
         changing.setTimeGap(TIME_GAP);
 
         return changing;
-    }
-
-    public ChangingObject<Long> getMjCost() {
-        return MJ_COSTS;
     }
 
     @Override
@@ -157,10 +150,5 @@ public class FacadeAssemblyRecipes extends AssemblyRecipe {
             new IngredientStack(Ingredient.of(baseRequirementStack()), 3);
 
         return ImmutableSet.of(ingredientType, ingredientBase);
-    }
-
-    @Override
-    public long getRequiredMicroJoulesFor(@Nonnull ItemStack output) {
-        return MJ_COST;
     }
 }

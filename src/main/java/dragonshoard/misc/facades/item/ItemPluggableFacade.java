@@ -12,11 +12,12 @@ import dragonshoard.misc.facades.plug.FacadeBlockStateInfo;
 import dragonshoard.misc.facades.plug.FacadeInstance;
 import dragonshoard.misc.facades.plug.FacadeStateManager;
 import dragonshoard.misc.facades.plug.PluggableFacade;
-
+import dragonshoard.registry.FacadePlugs;
 
 import javax.annotation.Nullable;
 
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.world.InteractionHand;
@@ -81,8 +82,9 @@ public class ItemPluggableFacade extends ItemBC_Neptune
         }
 
         return FacadeInstance.readFromNbt(
-            tag.getCompound(FACADE_TAG)
-        );
+        	    tag.getCompound(FACADE_TAG),
+        	    BuiltInRegistries.BLOCK.asLookup()
+        	);
     }
 
     @Override
@@ -116,7 +118,7 @@ public class ItemPluggableFacade extends ItemBC_Neptune
         FacadeInstance facade = getStates(stack);
 
         return new PluggableFacade(
-            BCSiliconPlugs.facade,
+        	FacadePlugs.facade,
             holder,
             side,
             facade

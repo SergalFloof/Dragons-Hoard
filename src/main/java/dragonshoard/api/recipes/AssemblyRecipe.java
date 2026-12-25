@@ -54,5 +54,4 @@ public abstract class AssemblyRecipe implements Comparable<AssemblyRecipe> {
 
     public abstract Set<IngredientStack> getInputsFor(@Nonnull ItemStack itemStack);
 
-    public abstract long getRequiredMicroJoulesFor(@Nonnull ItemStack itemStack);
 }
