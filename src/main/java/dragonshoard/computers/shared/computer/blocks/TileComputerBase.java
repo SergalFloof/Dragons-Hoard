@@ -12,7 +12,6 @@ import dragonshoard.computers.shared.computer.core.IComputer;
 import dragonshoard.computers.shared.computer.core.ServerComputer;
 import dragonshoard.computers.shared.peripheral.PeripheralType;
 import dragonshoard.computers.shared.peripheral.common.IPeripheralItem;
-import dragonshoard.computers.shared.util.InputDebugLog;
 import dragonshoard.computers.shared.util.DirectionUtil;
 import dragonshoard.computers.shared.util.PeripheralUtil;
 import dragonshoard.computers.shared.util.RedstoneUtil;
@@ -650,12 +649,6 @@ public abstract class TileComputerBase extends TileGeneric
             m_instanceID =
                 DragonsComputers.serverComputerRegistry.getUnusedInstanceID();
 
-            InputDebugLog.log(
-                "SERVER assigned instanceID=" + m_instanceID
-                    + " (previous=" + previousInstanceID + ")"
-                    + ", computerID=" + m_computerID
-                    + ", pos=" + getBlockPos()
-            );
             changed = true;
         }
 
@@ -676,12 +669,6 @@ public abstract class TileComputerBase extends TileGeneric
 
         if (changed)
         {
-            InputDebugLog.log(
-                "SERVER computer registry ready; instanceID=" + m_instanceID
-                    + ", computerID=" + m_computerID
-                    + ", registered=" + DragonsComputers.serverComputerRegistry.contains(m_instanceID)
-                    + ", pos=" + getBlockPos()
-            );
             updateBlock();
             updateInput();
         }
@@ -703,13 +690,6 @@ public abstract class TileComputerBase extends TileGeneric
     @Nullable
     public ClientComputer createClientComputer()
     {
-        InputDebugLog.log(
-            "CLIENT createComputer; instanceID=" + m_instanceID
-                + ", computerID=" + m_computerID
-                + ", level=" + (level == null ? "null" : level.isClientSide ? "client" : "server")
-                + ", registryContains=" + (m_instanceID >= 0 && DragonsComputers.clientComputerRegistry.contains(m_instanceID))
-                + ", pos=" + getBlockPos()
-        );
 
         if (level != null && level.isClientSide && m_instanceID >= 0)
         {
@@ -723,18 +703,9 @@ public abstract class TileComputerBase extends TileGeneric
 
             ClientComputer clientComputer =
                 DragonsComputers.clientComputerRegistry.get(m_instanceID);
-            InputDebugLog.log(
-                "CLIENT createComputer result=" + (clientComputer != null)
-                    + ", instanceID=" + m_instanceID
-                    + ", pos=" + getBlockPos()
-            );
             return clientComputer;
         }
 
-        InputDebugLog.log(
-            "CLIENT createComputer FAILED; instanceID=" + m_instanceID
-                + ", pos=" + getBlockPos()
-        );
         return null;
     }
 
@@ -774,23 +745,11 @@ public abstract class TileComputerBase extends TileGeneric
         {
             int previousInstanceID = m_instanceID;
             m_instanceID = tag.getInt("instanceID");
-            InputDebugLog.log(
-                (level != null && level.isClientSide ? "CLIENT" : "SERVER")
-                    + " readDescription instanceID=" + m_instanceID
-                    + " (previous=" + previousInstanceID + ")"
-                    + ", computerID=" + m_computerID
-                    + ", pos=" + getBlockPos()
-            );
         }
         else if (level != null && level.isClientSide && m_instanceID < 0)
         {
             // The initial block-entity update may arrive before the server
             // has assigned an instance. Ask for a fresh update containing it.
-            InputDebugLog.log(
-                "CLIENT readDescription missing instanceID; requesting update"
-                    + ", computerID=" + m_computerID
-                    + ", pos=" + getBlockPos()
-            );
             requestTileEntityUpdate();
         }
     }
