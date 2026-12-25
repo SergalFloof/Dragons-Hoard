@@ -6006,6 +6006,118 @@
     {
       "type": "minecraft:single",
       "resource": "dragons_hoard:items/debugger"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:lasers/marker_default_possible"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:lasers/marker_path_connected"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:lasers/marker_path_possible"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:lasers/marker_volume_connected"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:lasers/marker_volume_possible"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:lasers/marker_volume_signal"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:icons/lock"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_pipecontents_requestsenergy"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_pipecontents_containsitems"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_pipecontents_containsfluids"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_rf_limiter_m0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_rf_limiter_m2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_rf_limiter_m4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_rf_limiter_m8"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_rf_limiter_m16"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_rf_limiter_m32"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_rf_limiter_m64"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_rf_limiter_m128"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/extraction_preset_red"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/extraction_preset_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/extraction_preset_green"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/extraction_preset_yellow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_dir_down"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_dir_up"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_dir_north"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_dir_south"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_dir_east"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_dir_west"
     }
   ]
 }
