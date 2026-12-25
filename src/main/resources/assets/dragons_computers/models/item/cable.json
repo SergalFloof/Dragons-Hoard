@@ -1,11 +1,11 @@
 {
-    "parent": "computercraft:block/cable_item",
+    "parent": "dragons_computers:block/cable_item",
     "overrides": [
         {
             "predicate": {
                 "custom_model_data": 1
             },
-            "model": "computercraft:item/wired_modem"
+            "model": "dragons_computers:item/wired_modem"
         }
     ]
 }
