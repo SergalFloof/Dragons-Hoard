@@ -128,9 +128,6 @@ public final class PipeClientEvents {
             models.put(blockModel, ModelPipe.INSTANCE);
         }
 
-        int found = 0;
-        int registered = 0;
-
         for (var entry : ItemReg.ITEMS.getEntries()) {
             var item = entry.get();
             ResourceLocation itemId = ForgeRegistries.ITEMS.getKey(item);
@@ -147,7 +144,6 @@ public final class PipeClientEvents {
                 continue;
             }
 
-            found++;
             PipeDefinition definition = pipeItem.getDefinition();
 
             if (itemId == null) {
@@ -160,7 +156,6 @@ public final class PipeClientEvents {
 
 
             models.put(inventoryModel, ModelPipeItem.create(definition));
-            registered++;
 
         }
 
