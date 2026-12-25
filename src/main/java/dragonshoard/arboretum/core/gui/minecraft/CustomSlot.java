@@ -11,7 +11,6 @@ import net.minecraft.world.Container;
 import javax.annotation.Nullable;
 
 import dragonshoard.arboretum.api.recipes.RecipeManagers;
-import dragonshoard.arboretum.core.debug.SlotValidationDebug;
 import dragonshoard.arboretum.core.items.ItemFruit;
 import dragonshoard.arboretum.core.machines.Machine;
 import dragonshoard.arboretum.core.machines.inventory.IInventorySlots;
@@ -44,29 +43,6 @@ public class CustomSlot extends Slot {
                         ? "none"
                         : inventorySlot.getValidator().getClass().getName();
 
-                SlotValidationDebug.logRejected(
-                        "container=" + this.container.getClass().getName()
-                                + ", guiSlotIndex=" + this.getSlotIndex()
-                                + ", machineSlotIndex=" + inventorySlot.getIndex()
-                                + ", slotName=" + inventorySlot.getName()
-                                + ", item=" + itemId
-                                + ", count=" + stack.getCount()
-                                + ", itemHasMinecraftLogsTag=" + isLogTag
-                                + ", readOnly=" + readOnly
-                                + ", validator=" + validatorName
-                                + ", validatorAccepts=" + validatorAccepts
-                                + ", result=" + accepted
-                                + (stack.getItem() instanceof ItemFruit
-                                        ? ", fruitVariant=" + ItemFruit.getFruit(stack).getSerializedName()
-                                                + ", fruitTag=" + stack.getTag()
-                                                + ", fruitPressManager="
-                                                + (RecipeManagers.fruitPressManager == null
-                                                        ? "null"
-                                                        : RecipeManagers.fruitPressManager.getClass().getName())
-                                                + ", fruitPressRecipes="
-                                                + FruitPressRecipeManager.describeRecipes()
-                                        : "")
-                );
             }
 
             return accepted;
@@ -76,16 +52,6 @@ public class CustomSlot extends Slot {
                 this.container.canPlaceItem(this.getSlotIndex(), stack);
 
         if (!containerAccepts) {
-            SlotValidationDebug.logRejected(
-                    "container=" + this.container.getClass().getName()
-                            + ", guiSlotIndex=" + this.getSlotIndex()
-                            + ", machineSlot=null"
-                            + ", item=" + itemId
-                            + ", count=" + stack.getCount()
-                            + ", itemHasMinecraftLogsTag=" + isLogTag
-                            + ", containerCanPlaceItem=" + containerAccepts
-                            + ", result=false"
-            );
         }
 
         return containerAccepts;
