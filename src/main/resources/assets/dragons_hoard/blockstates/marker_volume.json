@@ -22,7 +22,8 @@
         "facing": "north"
       },
       "apply": {
-        "model": "dragons_hoard:block/marker_wall"
+        "model": "dragons_hoard:block/marker_wall",
+        "x": 270
       }
     },
     {
@@ -31,6 +32,7 @@
       },
       "apply": {
         "model": "dragons_hoard:block/marker_wall",
+        "x": 270,
         "y": 90
       }
     },
@@ -40,6 +42,7 @@
       },
       "apply": {
         "model": "dragons_hoard:block/marker_wall",
+        "x": 270,
         "y": 180
       }
     },
@@ -49,6 +52,7 @@
       },
       "apply": {
         "model": "dragons_hoard:block/marker_wall",
+        "x": 270,
         "y": 270
       }
     }
