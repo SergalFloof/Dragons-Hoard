@@ -134,11 +134,13 @@ public enum ModelPipeItem implements BakedModel {
                 RenderType renderType,
                 List<BakedQuad> quads
         ) {
-            if (firstRenderRequest.compareAndSet(false, true)) {
+            // Block-model queries are made once per face and legitimately
+            // return no item quads. The inventory/hand item pass uses side=null.
+            if (side == null && firstRenderRequest.compareAndSet(false, true)) {
                 PipeModelPipelineLog.log(trace, "ITEM_RENDER_FINAL",
                         "path=" + path
                                 + "; state=" + state
-                                + "; side=" + side
+                                + "; side=null"
                                 + "; renderType=" + renderType
                                 + "; finalQuadCount=" + (quads == null ? "null" : quads.size())
                                 + "; delegate=" + delegate.getClass().getName());
