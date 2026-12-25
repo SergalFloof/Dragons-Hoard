@@ -101,7 +101,9 @@ public final class BCTransportPipes {
                 .texSuffixes("_clear", "_filled");
         builder.builder.itemTex(0, 0, 1);
         woodItem = builder.idTexPrefix("wood_item").flowItem().define();
+        builder.texSuffixes("_clear", "_filled");
         woodFluid = builder.idTexPrefix("wood_fluid").flowFluid().define();
+        builder.texSuffixes("_clear", "_filled");
         woodRf = builder.idTexPrefix("wood_rf").flowRf().define();
         builder.builder.itemTex(0);
 
@@ -134,6 +136,7 @@ public final class BCTransportPipes {
                 .texSuffixes("_clear", "_filled");
         builder.builder.itemTex(0, 0, 1);
         ironItem = builder.idTexPrefix("iron_item").flowItem().define();
+        builder.texSuffixes("_clear", "_filled");
         ironFluid = builder.idTexPrefix("iron_fluid").flowFluid().define();
         builder.builder.itemTex(0);
 
@@ -159,6 +162,7 @@ public final class BCTransportPipes {
                 PipeBehaviourDiamondFluid::new,
                 PipeBehaviourDiamondFluid::new
         );
+        builder.texSuffixes(diamondTextureSuffixes);
         diamondFluid = builder.idTexPrefix("diamond_fluid")
                 .flowFluid()
                 .define();
@@ -177,6 +181,9 @@ public final class BCTransportPipes {
         );
         builder.builder.itemTex(6);
         ironRf = builder.idTexPrefix("iron_rf").define();
+        builder.texSuffixes(
+                "_m0", "_m4", "_m8", "_m16", "_m32", "_m64", "_m128"
+        );
         diamondRf = builder.idTexPrefix("diamond_rf").define();
         builder.builder.itemTex(0);
 
@@ -188,9 +195,11 @@ public final class BCTransportPipes {
         diaWoodItem = builder.idTexPrefix("diamond_wood_item")
                 .flowItem()
                 .define();
+        builder.texSuffixes("_clear", "_filled");
         diaWoodFluid = builder.idTexPrefix("diamond_wood_fluid")
                 .flowFluid()
                 .define();
+        builder.texSuffixes("_clear", "_filled");
         diaWoodRf = builder.idTexPrefix("diamond_wood_rf")
                 .flowRf()
                 .define();
@@ -291,6 +300,10 @@ public final class BCTransportPipes {
         private PipeDefinition define() {
             PipeDefinition definition = new PipeDefinition(builder);
             PipeRegistry.INSTANCE.registerPipe(definition);
+
+            // Suffixes describe one texture family only. Do not leak them into
+            // the next pipe definition unless that definition opts in again.
+            builder.textureSuffixes = new String[]{""};
             return definition;
         }
     }
