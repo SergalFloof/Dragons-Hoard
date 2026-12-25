@@ -65,20 +65,23 @@ public final class PipeClientEvents {
         boolean pipeTextureExists = resourceManager.getResource(pipeTexture).isPresent();
 
         StringBuilder inspection = new StringBuilder();
+        var prettyJson = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
+
         inspection.append("atlasDefinition=").append(atlasDefinition)
                 .append(", resourceCount=").append(atlasResources.size())
                 .append(", pipeTextureExists=").append(pipeTextureExists)
                 .append(System.lineSeparator());
-
 
         for (int resourceIndex = 0; resourceIndex < atlasResources.size(); resourceIndex++) {
             var resource = atlasResources.get(resourceIndex);
             boolean effectiveResource = resourceIndex == atlasResources.size() - 1;
             boolean pipeSpriteDeclared = false;
             int sourceCount = 0;
+            String resourceJson = "<unreadable>";
 
             try (var reader = resource.openAsReader()) {
                 var json = com.google.gson.JsonParser.parseReader(reader).getAsJsonObject();
+                resourceJson = prettyJson.toJson(json);
                 var sources = json.getAsJsonArray("sources");
                 if (sources != null) {
                     sourceCount = sources.size();
@@ -91,21 +94,22 @@ public final class PipeClientEvents {
                                 && pipeSprite.toString().equals(
                                         source.get("resource").getAsString())) {
                             pipeSpriteDeclared = true;
-                            break;
                         }
                     }
                 }
             } catch (java.io.IOException | RuntimeException exception) {
-                inspection.append("ERROR: could not inspect pack=")
-                        .append(resource.sourcePackId()).append(": ")
-                        .append(exception).append(System.lineSeparator());
-                continue;
+                resourceJson = "<ERROR: " + exception + ">";
             }
 
-            inspection.append("pack=").append(resource.sourcePackId())
+            inspection.append(System.lineSeparator())
+                    .append("===== RESOURCE ").append(resourceIndex).append(" =====")
+                    .append(System.lineSeparator())
+                    .append("pack=").append(resource.sourcePackId())
                     .append(", effectiveResource=").append(effectiveResource)
                     .append(", sourceCount=").append(sourceCount)
                     .append(", pipeSpriteDeclared=").append(pipeSpriteDeclared)
+                    .append(System.lineSeparator())
+                    .append(resourceJson)
                     .append(System.lineSeparator());
         }
 
