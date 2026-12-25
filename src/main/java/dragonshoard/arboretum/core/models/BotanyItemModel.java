@@ -2,14 +2,10 @@ package dragonshoard.arboretum.core.models;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 
 import javax.annotation.Nullable;
 
-import org.slf4j.Logger;
 
-import com.mojang.logging.LogUtils;
 
 import dragonshoard.arboretum.api.botany.gardening.EnumAcidity;
 import dragonshoard.arboretum.api.botany.gardening.EnumMoisture;
@@ -40,11 +36,6 @@ public class BotanyItemModel implements BakedModel {
 
     private final BakedModel baseModel;
     private final Map<ResourceLocation, BakedModel> models;
-    private static final Logger LOGGER = LogUtils.getLogger();
-
-    private static final Set<String> LOGGED_LOOKUPS =
-            ConcurrentHashMap.newKeySet();
-
     private final ItemOverrides overrides = new ItemOverrides() {
     	@Override
     	public BakedModel resolve(
