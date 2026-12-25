@@ -46,9 +46,40 @@ public final class PipeClientEvents {
 
     @SubscribeEvent
     public static void onBlockAtlasStitched(TextureStitchEvent.Post event) {
-        if (!TextureAtlas.LOCATION_BLOCKS.equals(event.getAtlas().location())) {
+        TextureAtlas atlas = event.getAtlas();
+        ResourceLocation atlasLocation = atlas.location();
+
+        if (!TextureAtlas.LOCATION_BLOCKS.equals(atlasLocation)) {
             return;
         }
+
+        // Record the atlas state at the exact point Forge reports stitching complete.
+        // Compare a vanilla sprite with a known pipe sprite, and independently check
+        // whether the pipe PNG is present in the active resource manager.
+        ResourceLocation vanillaId = new ResourceLocation("minecraft", "block/stone");
+        ResourceLocation pipeId = new ResourceLocation(
+                "dragons_hoard", "pipes/iron_rf_m0");
+        ResourceLocation pipeFile = new ResourceLocation(
+                "dragons_hoard", "textures/pipes/iron_rf_m0.png");
+
+        var vanillaSprite = atlas.getSprite(vanillaId);
+        var pipeSprite = atlas.getSprite(pipeId);
+        boolean pipeResourceExists = net.minecraft.client.Minecraft.getInstance()
+                .getResourceManager().getResource(pipeFile).isPresent();
+
+        PipeModelPipelineLog.log(0L, "BLOCK_ATLAS_STITCH_POST",
+                "atlas=" + atlasLocation
+                        + "; atlasObject=" + atlas.getClass().getName()
+                        + "; vanillaId=" + vanillaId
+                        + "; vanillaSprite=" + vanillaSprite.contents().name()
+                        + "; vanillaMissing=" + vanillaSprite.contents().name()
+                                .equals(new ResourceLocation("minecraft", "missingno"))
+                        + "; pipeId=" + pipeId
+                        + "; pipeSprite=" + pipeSprite.contents().name()
+                        + "; pipeMissing=" + pipeSprite.contents().name()
+                                .equals(new ResourceLocation("minecraft", "missingno"))
+                        + "; pipePng=" + pipeFile
+                        + "; pipeResourceExists=" + pipeResourceExists);
 
         // Pipe quads hold TextureAtlasSprite instances. Those instances become
         // stale when the atlas is rebuilt, even though they are not missing sprites.
