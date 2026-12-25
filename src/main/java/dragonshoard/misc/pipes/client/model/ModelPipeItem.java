@@ -3,26 +3,18 @@ package dragonshoard.misc.pipes.client.model;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 import org.joml.Vector3f;
 
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.client.model.data.ModelData;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.core.registries.BuiltInRegistries;
 
 import dragonshoard.api.pipes.core.EnumPipeColourType;
 import dragonshoard.api.pipes.core.IItemPipe;
@@ -58,8 +50,7 @@ public enum ModelPipeItem implements BakedModel {
 
     private static BakedModel createItemModel(
             PipeDefinition definition,
-            int colour,
-            long trace
+            int colour
     ) {
 
         TextureAtlasSprite[] sprites =
@@ -81,60 +72,7 @@ public enum ModelPipeItem implements BakedModel {
                 true
         );
 
-        return new TraceItemModel(model, trace);
-    }
-
-    private static final class TraceItemModel implements BakedModel {
-        private final BakedModel delegate;
-        private final long trace;
-        private final AtomicBoolean firstRenderRequest = new AtomicBoolean();
-
-        private TraceItemModel(BakedModel delegate, long trace) {
-            this.delegate = delegate;
-            this.trace = trace;
-        }
-
-        @Override
-        public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random) {
-            List<BakedQuad> quads = delegate.getQuads(state, side, random);
-            logRenderRequest("vanilla", state, side, null, quads);
-            return quads;
-        }
-
-        @Override
-        public List<BakedQuad> getQuads(
-                BlockState state,
-                Direction side,
-                RandomSource random,
-                ModelData modelData,
-                RenderType renderType
-        ) {
-            List<BakedQuad> quads = delegate.getQuads(
-                    state, side, random, modelData, renderType);
-            logRenderRequest("forge", state, side, renderType, quads);
-            return quads;
-        }
-
-        private void logRenderRequest(
-                String path,
-                BlockState state,
-                Direction side,
-                RenderType renderType,
-                List<BakedQuad> quads
-        ) {
-            // Block-model queries are made once per face and legitimately
-            // return no item quads. The inventory/hand item pass uses side=null.
-            if (side == null && firstRenderRequest.compareAndSet(false, true)) {
-            }
-        }
-
-        @Override public boolean useAmbientOcclusion() { return delegate.useAmbientOcclusion(); }
-        @Override public boolean isGui3d() { return delegate.isGui3d(); }
-        @Override public boolean usesBlockLight() { return delegate.usesBlockLight(); }
-        @Override public boolean isCustomRenderer() { return delegate.isCustomRenderer(); }
-        @Override public TextureAtlasSprite getParticleIcon() { return delegate.getParticleIcon(); }
-        @Override public ItemTransforms getTransforms() { return delegate.getTransforms(); }
-        @Override public ItemOverrides getOverrides() { return ItemOverrides.EMPTY; }
+        return model;
     }
 
     private static final class DefinitionModel implements BakedModel {
@@ -150,19 +88,7 @@ public enum ModelPipeItem implements BakedModel {
                         LivingEntity entity,
                         int seed
                 ) {
-                    ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(stack.getItem());
-
-                    if (trace == 0L) {
-                        return createItemModel(definition, stack.getDamageValue(), 0L);
-                    }
-
-                    try {
-                        BakedModel resolved = createItemModel(
-                                definition, stack.getDamageValue(), trace);
-                        return resolved;
-                    } catch (RuntimeException exception) {
-                        throw exception;
-                    }
+                    return createItemModel(definition, stack.getDamageValue());
                 }
             };
         }
@@ -210,20 +136,6 @@ public enum ModelPipeItem implements BakedModel {
         public ItemOverrides getOverrides() {
             return overrides;
         }
-    }
-
-    private static String describeSprites(TextureAtlasSprite[] sprites) {
-        if (sprites == null) return "null";
-        StringBuilder result = new StringBuilder("[");
-        for (int i = 0; i < sprites.length; i++) {
-            if (i > 0) result.append(", ");
-            result.append(i).append('=').append(spriteName(sprites[i]));
-        }
-        return result.append(']').toString();
-    }
-
-    private static String spriteName(TextureAtlasSprite sprite) {
-        return sprite == null ? "<null>" : sprite.contents().name().toString();
     }
 
     static {
