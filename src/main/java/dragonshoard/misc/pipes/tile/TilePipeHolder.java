@@ -118,10 +118,6 @@ public class TilePipeHolder extends BlockEntity implements IPipeHolder {
                 registerPipeHandlers();
             } catch (Exception exception) {
                 pipe = null;
-                System.err.println(
-                        "Failed to load pipe at " + worldPosition
-                );
-                exception.printStackTrace();
             }
         }
 
