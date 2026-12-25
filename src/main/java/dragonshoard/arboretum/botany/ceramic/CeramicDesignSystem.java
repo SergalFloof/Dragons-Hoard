@@ -21,7 +21,6 @@ import dragonshoard.arboretum.api.design.IDesignSystem;
 import dragonshoard.arboretum.api.design.IPattern;
 import dragonshoard.arboretum.botany.items.CeramicItems;
 import dragonshoard.arboretum.core.config.Constants;
-import dragonshoard.arboretum.core.debug.ModelPathDiagnostics;
 import dragonshoard.arboretum.design.EnumPattern;
 import dragonshoard.arboretum.registration.BlockRegistration;
 
@@ -88,9 +87,6 @@ public class CeramicDesignSystem implements IDesignSystem {
 	@Override
 	@OnlyIn(Dist.CLIENT)
 	public void registerSprites() {
-	    ModelPathDiagnostics.logMessage(
-	            "CERAMIC SPRITE REGISTRATION STARTED"
-	    );
 
 	    for (EnumPattern pattern : EnumPattern.values()) {
 	        String patternName = pattern.toString().toLowerCase();
@@ -105,8 +101,6 @@ public class CeramicDesignSystem implements IDesignSystem {
 	                getTexturePath() + "/" + patternName + ".1"
 	        );
 
-	        ModelPathDiagnostics.logSprite(primaryLocation);
-	        ModelPathDiagnostics.logSprite(secondaryLocation);
 	    }
 	}
 	
@@ -117,27 +111,12 @@ public class CeramicDesignSystem implements IDesignSystem {
 	    TextureAtlas atlas = event.getAtlas();
 	    ResourceLocation atlasLocation = atlas.location();
 
-	    ModelPathDiagnostics.logMessage(
-	            "CERAMIC TEXTURE STITCH POST EVENT FIRED"
-	            + " | ATLAS: " + atlasLocation
-	    );
 
 	    if (!TextureAtlas.LOCATION_BLOCKS.equals(atlasLocation)) {
-	        ModelPathDiagnostics.logMessage(
-	                "CERAMIC TEXTURE STITCH POST IGNORED"
-	                + " | EXPECTED ATLAS: " + TextureAtlas.LOCATION_BLOCKS
-	                + " | RECEIVED ATLAS: " + atlasLocation
-	        );
 	        return;
 	    }
 
-	    ModelPathDiagnostics.logMessage(
-	            "CERAMIC BLOCK ATLAS STITCH POST CONFIRMED"
-	    );
 
-	    ModelPathDiagnostics.logMessage(
-	            "CERAMIC SPRITES RESOLVED AFTER ATLAS STITCH"
-	    );
 
 	    for (EnumPattern pattern : EnumPattern.values()) {
 	        String patternName = pattern.toString().toLowerCase();
@@ -168,15 +147,6 @@ public class CeramicDesignSystem implements IDesignSystem {
 	                secondarySprite
 	        );
 
-	        ModelPathDiagnostics.logMessage(
-	                "CERAMIC SPRITE CHECK: " + patternName
-	                + " | PRIMARY REQUESTED: " + primaryLocation
-	                + " | PRIMARY RETURNED: "
-	                + primarySprite.contents().name()
-	                + " | SECONDARY REQUESTED: " + secondaryLocation
-	                + " | SECONDARY RETURNED: "
-	                + secondarySprite.contents().name()
-	        );
 	    }
 	}
 
