@@ -61,11 +61,25 @@ public final class PipeModelCacheAll {
     }
 
     public static List<BakedQuad> getCutoutModel(TilePipeHolder tile) {
-        return cacheCutout.bake(new PipeAllCutoutKey(tile));
+        List<BakedQuad> quads = cacheCutout.bake(new PipeAllCutoutKey(tile));
+        PipeModelPipelineLog.logOnce(
+                "block-cutout-cache:" + tile.getBlockPos(),
+                "BLOCK_CUTOUT_CACHE_OUTPUT",
+                "position=" + tile.getBlockPos()
+                        + "; pipe=" + tile.getPipe().getClass().getName()
+                        + "; quadCount=" + quads.size());
+        return quads;
     }
 
     public static List<BakedQuad> getTranslucentModel(TilePipeHolder tile) {
-        return cacheTranslucent.bake(new PipeAllTranslucentKey(tile));
+        List<BakedQuad> quads = cacheTranslucent.bake(new PipeAllTranslucentKey(tile));
+        PipeModelPipelineLog.logOnce(
+                "block-translucent-cache:" + tile.getBlockPos(),
+                "BLOCK_TRANSLUCENT_CACHE_OUTPUT",
+                "position=" + tile.getBlockPos()
+                        + "; pipe=" + tile.getPipe().getClass().getName()
+                        + "; quadCount=" + quads.size());
+        return quads;
     }
 
     public static void clearModels() {
@@ -81,6 +95,12 @@ public final class PipeModelCacheAll {
         IPipe pipe = tile.getPipe();
 
         if (!(pipe instanceof Pipe actualPipe)) {
+            PipeModelPipelineLog.logOnce(
+                    "block-key-fallback:" + tile.getBlockPos(),
+                    "BLOCK_MODEL_KEY_FALLBACK",
+                    "position=" + tile.getBlockPos()
+                            + "; pipeClass=" + (pipe == null ? "null" : pipe.getClass().getName())
+                            + "; using DEFAULT_KEY");
             return PipeModelKey.DEFAULT_KEY;
         }
 
@@ -96,6 +116,17 @@ public final class PipeModelCacheAll {
 
         PipeFaceTex center = actualPipe.getBehaviour().getTextureData(null);
 
+        PipeModelPipelineLog.logOnce(
+                "block-key:" + tile.getBlockPos(),
+                "BLOCK_MODEL_KEY_INPUT",
+                "position=" + tile.getBlockPos()
+                        + "; definition=" + actualPipe.getDefinition().identifier
+                        + "; center=" + PipeModelPipelineLog.describe(center)
+                        + "; sides=" + describeFaces(sides)
+                        + "; connections=" + java.util.Arrays.toString(connections)
+                        + "; colour=" + actualPipe.getColour()
+                        + "; colourType=" + actualPipe.getDefinition().getColourType());
+
         return new PipeModelKey(
                 actualPipe.getDefinition(),
                 center,
@@ -103,6 +134,16 @@ public final class PipeModelCacheAll {
                 connections,
                 actualPipe.getColour()
         );
+    }
+
+    private static String describeFaces(PipeFaceTex[] faces) {
+        StringBuilder result = new StringBuilder("[");
+        for (int i = 0; i < faces.length; i++) {
+            if (i > 0) result.append(", ");
+            result.append(Direction.values()[i]).append('=')
+                    .append(PipeModelPipelineLog.describe(faces[i]));
+        }
+        return result.append(']').toString();
     }
 
     public static final class PipeAllCutoutKey {
