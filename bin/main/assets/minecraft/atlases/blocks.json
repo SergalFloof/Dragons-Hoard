@@ -6641,14 +6641,6 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dragons_hoard:item/pipePowerAdapter"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dragons_hoard:item/redstoneCrystal"
-    },
-    {
-      "type": "minecraft:single",
       "resource": "dragons_hoard:item/redstone_chipset/diamond"
     },
     {
