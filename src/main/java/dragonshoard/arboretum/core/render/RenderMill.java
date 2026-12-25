@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import dragonshoard.arboretum.core.tiles.TileMill;
-import dragonshoard.arboretum.core.utils.FactoryDiagnostics;
 
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -135,10 +134,6 @@ public class RenderMill implements BlockEntityRenderer<TileMill> {
 
         String renderPosition = mill.getBlockPos().toString();
         if (LOGGED_RENDER_POSITIONS.add(renderPosition)) {
-            FactoryDiagnostics.log(
-                    "Renderer invoked: renderer=RenderMill, block="
-                            + mill.getBlockState().getBlock()
-                            + ", pos=" + renderPosition);
         }
 
         float progress = mill.progress;
