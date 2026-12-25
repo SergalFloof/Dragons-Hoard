@@ -6,6 +6,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.function.Function;
 
+import dragonshoard.api.pipes.pluggable.IPluggableStaticBaker;
 import dragonshoard.core.client.model.MutableQuad;
 import dragonshoard.core.client.model.MutableVertex;
 import dragonshoard.core.util.VecUtil;
@@ -19,7 +20,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
 
-public enum PlugBakerFacade {
+public enum PlugBakerFacade implements IPluggableStaticBaker<KeyPlugFacade> {
     INSTANCE;
 
     private int getVertexIndex(

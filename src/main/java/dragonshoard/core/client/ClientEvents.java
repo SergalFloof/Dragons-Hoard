@@ -4,6 +4,8 @@ import dragonshoard.DragonsHoard;
 import dragonshoard.api.pipes.core.PipeApiClient;
 import dragonshoard.misc.pipes.client.PipeRegistryClient;
 import dragonshoard.misc.pipes.client.model.key.KeyPlugBlocker;
+import dragonshoard.misc.facades.client.model.key.KeyPlugFacade;
+import dragonshoard.misc.facades.client.model.plug.PlugBakerFacade;
 import dragonshoard.misc.pipes.client.model.plug.PlugBakerSimple;
 import dragonshoard.misc.pipes.client.render.PipeBehaviourRendererStripes;
 import dragonshoard.misc.pipes.client.render.PipeFlowRendererFluids;
@@ -16,6 +18,7 @@ import dragonshoard.misc.pipes.core.flow.PipeFlowItems;
 import dragonshoard.misc.pipes.core.flow.PipeFlowRedstoneFlux;
 import dragonshoard.misc.pipes.tile.TilePipeHolder;
 import dragonshoard.misc.pump.render.RenderPump;
+import dragonshoard.misc.tank.render.RenderTank;
 import dragonshoard.misc.quarry.render.RenderQuarry;
 import dragonshoard.registry.BlockEntityReg;
 import dragonshoard.core.client.model.MutableQuad;
@@ -48,6 +51,10 @@ public final class ClientEvents {
                 RenderPump::new
         );
         event.registerBlockEntityRenderer(
+                BlockEntityReg.TANK.get(),
+                RenderTank::new
+        );
+        event.registerBlockEntityRenderer(
                 BlockEntityReg.QUARRY.get(),
                 RenderQuarry::new
         );
@@ -77,6 +84,11 @@ public final class ClientEvents {
         PipeRegistryClient.INSTANCE.registerRenderer(
                 PipeBehaviourStripes.class,
                 PipeBehaviourRendererStripes.INSTANCE
+        );
+
+        PipeRegistryClient.INSTANCE.registerBaker(
+                KeyPlugFacade.class,
+                PlugBakerFacade.INSTANCE
         );
 
         PipeRegistryClient.INSTANCE.registerBaker(

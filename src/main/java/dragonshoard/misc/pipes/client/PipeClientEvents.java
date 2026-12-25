@@ -1,6 +1,9 @@
 package dragonshoard.misc.pipes.client;
 
 import dragonshoard.api.pipes.core.IItemPipe;
+import dragonshoard.misc.facades.client.model.FacadeBlockerModel;
+import dragonshoard.misc.facades.client.model.plug.ModelFacadeItem;
+import dragonshoard.misc.facades.item.ItemPluggableFacade;
 import dragonshoard.api.pipes.core.PipeDefinition;
 import dragonshoard.misc.pipes.client.model.ModelPipe;
 import dragonshoard.misc.pipes.client.model.ModelPipeItem;
@@ -33,6 +36,12 @@ public final class PipeClientEvents {
             ModelEvent.RegisterAdditional event
     ) {
         event.register(BLOCKER_MODEL);
+        FacadeBlockerModel.registerAdditionalModel(event);
+    }
+
+    @SubscribeEvent
+    public static void onModelsBaked(ModelEvent.BakingCompleted event) {
+        FacadeBlockerModel.onModelsBaked(event);
     }
 
     @SubscribeEvent
@@ -65,13 +74,21 @@ public final class PipeClientEvents {
 
         for (var entry : ItemReg.ITEMS.getEntries()) {
             var item = entry.get();
+            ResourceLocation itemId = ForgeRegistries.ITEMS.getKey(item);
+
+            if (itemId != null && item instanceof ItemPluggableFacade) {
+                models.put(
+                        new ModelResourceLocation(itemId, "inventory"),
+                        ModelFacadeItem.INSTANCE
+                );
+                continue;
+            }
 
             if (!(item instanceof IItemPipe pipeItem)) {
                 continue;
             }
 
             found++;
-            ResourceLocation itemId = ForgeRegistries.ITEMS.getKey(item);
             PipeDefinition definition = pipeItem.getDefinition();
 
             if (itemId == null) {
