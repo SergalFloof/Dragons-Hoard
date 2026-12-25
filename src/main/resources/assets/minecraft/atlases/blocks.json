@@ -5774,6 +5774,190 @@
     {
       "type": "minecraft:single",
       "resource": "dragons_hoard:lasers/stripes_write_direction"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/action_machinecontrol_loop"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/action_machinecontrol_off"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/action_machinecontrol_on"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/action_redstoneoutput"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_0"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_5"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_6"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_7"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_8"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_9"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_10"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_11"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_12"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_13"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_14"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/parameter_redstone_15"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/redstone_gate_side_only"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_machine_active"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_machine_inactive"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_redstoneinput_active"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_redstoneinput_inactive"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_energy_storage_high"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_energy_storage_low"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_inventory_empty"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_inventory_contains"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_inventory_space"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_inventory_full"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_inventory_below25"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_inventory_below50"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_inventory_below75"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_liquidcontainer_empty"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_liquidcontainer_contains"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_liquidcontainer_space"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_liquidcontainer_full"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_liquidcontainer_below25"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_liquidcontainer_below50"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_liquidcontainer_below75"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_engineheat_blue"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_engineheat_green"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_engineheat_yellow"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_engineheat_red"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dragons_hoard:triggers/trigger_engineheat_overheat"
     }
   ]
 }
