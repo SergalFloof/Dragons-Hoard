@@ -3,14 +3,18 @@ package dragonshoard.misc.pipes.client.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import org.joml.Vector3f;
 
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.client.model.data.ModelData;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
@@ -52,7 +56,7 @@ public enum ModelPipeItem implements BakedModel {
         return new DefinitionModel(definition);
     }
 
-    private static ModelItemSimple createItemModel(
+    private static BakedModel createItemModel(
             PipeDefinition definition,
             int colour,
             long trace
@@ -89,7 +93,65 @@ public enum ModelPipeItem implements BakedModel {
                         + "; particleSprite=" + spriteName(model.getParticleIcon())
                         + "; gui3d=" + model.isGui3d()
                         + "; blockLight=" + model.usesBlockLight());
-        return model;
+        return new TraceItemModel(model, trace);
+    }
+
+    private static final class TraceItemModel implements BakedModel {
+        private final BakedModel delegate;
+        private final long trace;
+        private final AtomicBoolean firstRenderRequest = new AtomicBoolean();
+
+        private TraceItemModel(BakedModel delegate, long trace) {
+            this.delegate = delegate;
+            this.trace = trace;
+        }
+
+        @Override
+        public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random) {
+            List<BakedQuad> quads = delegate.getQuads(state, side, random);
+            logRenderRequest("vanilla", state, side, null, quads);
+            return quads;
+        }
+
+        @Override
+        public List<BakedQuad> getQuads(
+                BlockState state,
+                Direction side,
+                RandomSource random,
+                ModelData modelData,
+                RenderType renderType
+        ) {
+            List<BakedQuad> quads = delegate.getQuads(
+                    state, side, random, modelData, renderType);
+            logRenderRequest("forge", state, side, renderType, quads);
+            return quads;
+        }
+
+        private void logRenderRequest(
+                String path,
+                BlockState state,
+                Direction side,
+                RenderType renderType,
+                List<BakedQuad> quads
+        ) {
+            if (firstRenderRequest.compareAndSet(false, true)) {
+                PipeModelPipelineLog.log(trace, "ITEM_RENDER_FINAL",
+                        "path=" + path
+                                + "; state=" + state
+                                + "; side=" + side
+                                + "; renderType=" + renderType
+                                + "; finalQuadCount=" + (quads == null ? "null" : quads.size())
+                                + "; delegate=" + delegate.getClass().getName());
+            }
+        }
+
+        @Override public boolean useAmbientOcclusion() { return delegate.useAmbientOcclusion(); }
+        @Override public boolean isGui3d() { return delegate.isGui3d(); }
+        @Override public boolean usesBlockLight() { return delegate.usesBlockLight(); }
+        @Override public boolean isCustomRenderer() { return delegate.isCustomRenderer(); }
+        @Override public TextureAtlasSprite getParticleIcon() { return delegate.getParticleIcon(); }
+        @Override public ItemTransforms getTransforms() { return delegate.getTransforms(); }
+        @Override public ItemOverrides getOverrides() { return ItemOverrides.EMPTY; }
     }
 
     private static final class DefinitionModel implements BakedModel {
@@ -124,7 +186,7 @@ public enum ModelPipeItem implements BakedModel {
                     }
 
                     try {
-                        ModelItemSimple resolved = createItemModel(
+                        BakedModel resolved = createItemModel(
                                 definition, stack.getDamageValue(), trace);
                         PipeModelPipelineLog.end(trace, "ITEM_OVERRIDE_RESOLVE_END",
                                 "resolvedModel=" + resolved.getClass().getName());
