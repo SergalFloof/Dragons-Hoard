@@ -26,7 +26,7 @@ public class TriggerFluidsTraversing extends BCStatement implements ITriggerInte
 
     @Override
     public ISprite getSprite() {
-        return BCTransportSprites.TRIGGER_FLUIDS_TRAVERSING;
+        return PipeSprites.TRIGGER_FLUIDS_TRAVERSING;
     }
 
     @Override

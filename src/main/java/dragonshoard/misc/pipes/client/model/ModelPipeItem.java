@@ -284,21 +284,21 @@ public enum ModelPipeItem implements BakedModel {
                 addQuadsColoured(
                         QUADS_COLOUR,
                         quads,
-                        BCTransportSprites.PIPE_COLOUR.getSprite(),
+                        PipeSprites.PIPE_COLOUR.getSprite(),
                         rgb
                 );
             } else if (colourType == EnumPipeColourType.BORDER_OUTER) {
                 addQuadsColoured(
                         QUADS_SAME,
                         quads,
-                        BCTransportSprites.PIPE_COLOUR_BORDER_OUTER.getSprite(),
+                        PipeSprites.PIPE_COLOUR_BORDER_OUTER.getSprite(),
                         rgb
                 );
             } else if (colourType == EnumPipeColourType.BORDER_INNER) {
                 addQuadsColoured(
                         QUADS_SAME,
                         quads,
-                        BCTransportSprites.PIPE_COLOUR_BORDER_INNER.getSprite(),
+                        PipeSprites.PIPE_COLOUR_BORDER_INNER.getSprite(),
                         rgb
                 );
             }

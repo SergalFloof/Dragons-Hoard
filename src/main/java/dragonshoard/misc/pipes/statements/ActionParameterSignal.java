@@ -84,7 +84,7 @@ public class ActionParameterSignal implements IStatementParameter {
         if (c == null) {
             return null;
         } else {
-            return BCTransportSprites.getPipeSignal(true, c);
+            return PipeSprites.getPipeSignal(true, c);
         }
     }
 

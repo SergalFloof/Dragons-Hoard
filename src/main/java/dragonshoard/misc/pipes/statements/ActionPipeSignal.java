@@ -71,7 +71,7 @@ public class ActionPipeSignal extends BCStatement implements IActionInternal {
 
     @Override
     public SpriteHolder getSprite() {
-        return BCTransportSprites.getPipeSignal(true, colour);
+        return PipeSprites.getPipeSignal(true, colour);
     }
 
     @Override

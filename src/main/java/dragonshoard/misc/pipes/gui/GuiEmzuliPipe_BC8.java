@@ -103,7 +103,7 @@ public class GuiEmzuliPipe_BC8 extends GuiBC8<ContainerEmzuliPipe_BC8> {
             if (colour == null) {
                 ICON_NO_PAINT.drawAt(px + 2, py + 2);
             } else {
-                ISprite sprite = BCTransportSprites.ACTION_PIPE_COLOUR[colour.ordinal()];
+                ISprite sprite = PipeSprites.ACTION_PIPE_COLOUR[colour.ordinal()];
                 GuiIcon.drawAt(sprite, px + 2, py + 2, 16);
             }
         };

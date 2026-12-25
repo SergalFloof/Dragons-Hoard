@@ -119,7 +119,7 @@ public class TriggerParameterSignal implements IStatementParameter {
         if (colour == null) {
             return null;
         }
-        return BCTransportSprites.getPipeSignal(active, colour);
+        return PipeSprites.getPipeSignal(active, colour);
     }
 
     @Override

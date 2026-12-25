@@ -76,9 +76,9 @@ public abstract class ActionPowerLimit extends BCStatement implements IActionInt
     public ISprite getSprite() {
         SpriteHolder[] sprites;
         if (BCTransportConfig.powerPipeUseOldMjTexture || !isRf()) {
-            sprites = BCTransportSprites.POWER_LIMIT;
+            sprites = PipeSprites.POWER_LIMIT;
         } else {
-            sprites = BCTransportSprites.POWER_LIMIT_RF;
+            sprites = PipeSprites.POWER_LIMIT_RF;
         }
         return sprites[limitShift];
     }

@@ -45,7 +45,7 @@ public class GuiFilteredBuffer extends GuiBC8<ContainerFilteredBuffer_BC8> {
                 this.itemRender.renderItemAndEffectIntoGUI(this.mc.player, stack, (int) currentX, (int) currentY);
             } else {
                 this.mc.getTextureManager().bindTexture(TextureMap.LOCATION_BLOCKS_TEXTURE);
-                this.drawTexturedModalRect((int) currentX, (int) currentY, BCTransportSprites.NOTHING_FILTERED_BUFFER_SLOT.getSprite(), 16, 16);
+                this.drawTexturedModalRect((int) currentX, (int) currentY, PipeSprites.NOTHING_FILTERED_BUFFER_SLOT.getSprite(), 16, 16);
             }
             // GL11.glColor4f(1, 1, 1, 1);
             // GL11.glDisable(GL11.GL_BLEND);

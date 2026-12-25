@@ -51,6 +51,6 @@ public class ActionExtractionPreset extends BCStatement implements IActionIntern
     @Override
     @SideOnly(Side.CLIENT)
     public SpriteHolder getSprite() {
-        return BCTransportSprites.ACTION_EXTRACTION_PRESET.get(index);
+        return PipeSprites.ACTION_EXTRACTION_PRESET.get(index);
     }
 }

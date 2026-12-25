@@ -29,7 +29,7 @@ public class TriggerItemsTraversing extends BCStatement implements ITriggerInter
 
     @Override
     public ISprite getSprite() {
-        return BCTransportSprites.TRIGGER_ITEMS_TRAVERSING;
+        return PipeSprites.TRIGGER_ITEMS_TRAVERSING;
     }
 
     @Override

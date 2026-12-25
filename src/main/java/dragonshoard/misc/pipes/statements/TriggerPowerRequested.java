@@ -45,7 +45,7 @@ public class TriggerPowerRequested extends BCStatement implements ITriggerIntern
     @Nullable
     @Override
     public ISprite getSprite() {
-        return BCTransportSprites.TRIGGER_POWER_REQUESTED;
+        return PipeSprites.TRIGGER_POWER_REQUESTED;
     }
 
 }

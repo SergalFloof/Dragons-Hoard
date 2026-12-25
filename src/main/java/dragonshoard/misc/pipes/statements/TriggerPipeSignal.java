@@ -91,7 +91,7 @@ public class TriggerPipeSignal extends BCStatement implements ITriggerInternal {
 
     @Override
     public SpriteHolder getSprite() {
-        return BCTransportSprites.getPipeSignal(active, colour);
+        return PipeSprites.getPipeSignal(active, colour);
     }
 
     @Override

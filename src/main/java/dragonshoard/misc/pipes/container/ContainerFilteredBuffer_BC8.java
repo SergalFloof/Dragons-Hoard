@@ -24,7 +24,7 @@ public class ContainerFilteredBuffer_BC8 extends ContainerBCTile<TileFilteredBuf
             addSlotToContainer(new SlotPhantom(tile.invFilter, i, 8 + i * 18, 27) {
                 @Override
                 public TextureAtlasSprite getBackgroundSprite() {
-                    return BCTransportSprites.EMPTY_FILTERED_BUFFER_SLOT.getSprite();
+                    return PipeSprites.EMPTY_FILTERED_BUFFER_SLOT.getSprite();
                 }
 
                 @Override
