@@ -1,167 +1,173 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
 
-package buildcraft.transport.pipe;
+package dragonshoard.misc.pipes.core;
 
-import java.io.IOException;
-
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.network.PacketBuffer;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.ResourceLocation;
-
-import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import net.minecraftforge.fml.relauncher.Side;
-
-import dragonshoard.api.core.BCLog;
 import dragonshoard.api.core.InvalidInputDataException;
-import dragonshoard.api.transport.pipe.IPipeHolder.PipeMessageReceiver;
-import dragonshoard.api.transport.pipe.PipeApi;
-import dragonshoard.api.transport.pluggable.PipePluggable;
-import dragonshoard.api.transport.pluggable.PluggableDefinition;
+import dragonshoard.api.pipes.core.IPipeHolder;
+import dragonshoard.api.pipes.core.PipeApi;
+import dragonshoard.api.pipes.pluggable.PipePluggable;
+import dragonshoard.api.pipes.pluggable.PluggableDefinition;
 
-import buildcraft.lib.misc.data.IdAllocator;
-import buildcraft.lib.net.PacketBufferBC;
-
-import buildcraft.transport.tile.TilePipeHolder;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.ResourceLocation;
 
 public final class PluggableHolder {
-    // TODO: Networking is kinda sub-par at the moment for pluggables
-    // perhaps add some sort of interface for allowing pluggables to correctly write data?
-    private static final IdAllocator ID_ALLOC = new IdAllocator("PlugHolder");
-    public static final int ID_REMOVE_PLUG = ID_ALLOC.allocId("REMOVE_PLUG");
-    public static final int ID_UPDATE_PLUG = ID_ALLOC.allocId("UPDATE_PLUG");
-    public static final int ID_CREATE_PLUG = ID_ALLOC.allocId("CREATE_PLUG");
 
-    public final TilePipeHolder holder;
-    public final EnumFacing side;
+    public static final int ID_REMOVE_PLUG = 0;
+    public static final int ID_UPDATE_PLUG = 1;
+    public static final int ID_CREATE_PLUG = 2;
+
+    public final IPipeHolder holder;
+    public final Direction side;
+
     public PipePluggable pluggable;
 
-    public PluggableHolder(TilePipeHolder holder, EnumFacing side) {
+    public PluggableHolder(IPipeHolder holder, Direction side) {
         this.holder = holder;
         this.side = side;
     }
 
-    // Saving + Loading
+    public CompoundTag writeToNbt() {
+        CompoundTag nbt = new CompoundTag();
 
-    public NBTTagCompound writeToNbt() {
-        NBTTagCompound nbt = new NBTTagCompound();
         if (pluggable != null) {
-            nbt.setString("id", pluggable.definition.identifier.toString());
-            nbt.setTag("data", pluggable.writeToNbt());
+            nbt.putString(
+                    "id",
+                    pluggable.definition.identifier.toString()
+            );
+            nbt.put("data", pluggable.writeToNbt());
         }
+
         return nbt;
     }
 
-    public void readFromNbt(NBTTagCompound nbt) {
-        if (nbt.hasNoTags()) {
-            pluggable = null;
+    public void readFromNbt(CompoundTag nbt) {
+        if (nbt == null || nbt.isEmpty()) {
+            removePluggable();
             return;
         }
+
         String id = nbt.getString("id");
-        NBTTagCompound data = nbt.getCompoundTag("data");
-        ResourceLocation identifier = new ResourceLocation(id);
-        PluggableDefinition def = PipeApi.pluggableRegistry.getDefinition(identifier);
-        if (def == null) {
-            BCLog.logger.warn("Unknown pluggable id '" + id + "'");
-            throw new Error("Def was null!");
-        } else {
-            pluggable = def.readFromNbt(holder, side, data);
-            holder.eventBus.registerHandler(pluggable);
+        ResourceLocation identifier = ResourceLocation.tryParse(id);
+
+        if (identifier == null) {
+            throw new IllegalArgumentException(
+                    "Invalid pluggable identifier: " + id
+            );
         }
+
+        PluggableDefinition definition =
+                PipeApi.pluggableRegistry.getDefinition(identifier);
+
+        if (definition == null) {
+            throw new IllegalStateException(
+                    "Unknown pluggable id: " + identifier
+            );
+        }
+
+        removePluggable();
+
+        pluggable = definition.readFromNbt(
+                holder,
+                side,
+                nbt.getCompound("data")
+        );
     }
 
-    // Network
-
-    /** Called by {@link TilePipeHolder#replacePluggable(EnumFacing, PipePluggable)} to inform clients about the new
-     * pluggable. */
-    public void sendNewPluggableData() {
-        holder.sendMessage(PipeMessageReceiver.PLUGGABLES[side.ordinal()], this::writeCreationPayload);
-    }
-
-    public void writeCreationPayload(PacketBuffer buffer) {
+    public void writeCreationPayload(FriendlyByteBuf buffer) {
         if (pluggable == null) {
             buffer.writeByte(ID_REMOVE_PLUG);
-        } else {
-            buffer.writeByte(ID_CREATE_PLUG);
-            buffer.writeString(pluggable.definition.identifier.toString());
-            pluggable.writeCreationPayload(buffer);
+            return;
         }
+
+        buffer.writeByte(ID_CREATE_PLUG);
+        buffer.writeResourceLocation(
+                pluggable.definition.identifier
+        );
+        pluggable.writeCreationPayload(buffer);
     }
 
-    public void readCreationPayload(PacketBuffer buffer) throws InvalidInputDataException {
+    public void readCreationPayload(FriendlyByteBuf buffer)
+            throws InvalidInputDataException {
         int id = buffer.readUnsignedByte();
-        if (id == ID_CREATE_PLUG) {
-            readCreateInternal(buffer);
-        } else if (id == ID_REMOVE_PLUG) {
-            holder.eventBus.unregisterHandler(pluggable);
-            pluggable = null;
-        } else {
-            throw new InvalidInputDataException("Invalid ID for creation! " + ID_ALLOC.getNameFor(id));
+
+        if (id == ID_REMOVE_PLUG) {
+            removePluggable();
+            return;
         }
+
+        if (id != ID_CREATE_PLUG) {
+            throw new InvalidInputDataException(
+                    "Invalid pluggable creation ID: " + id
+            );
+        }
+
+        ResourceLocation identifier = buffer.readResourceLocation();
+
+        PluggableDefinition definition =
+                PipeApi.pluggableRegistry.getDefinition(identifier);
+
+        if (definition == null) {
+            throw new InvalidInputDataException(
+                    "Unknown remote pluggable: " + identifier
+            );
+        }
+
+        removePluggable();
+
+        pluggable = definition.loadFromBuffer(
+                holder,
+                side,
+                buffer
+        );
     }
 
-    private void readCreateInternal(PacketBuffer buffer) throws InvalidInputDataException {
-        ResourceLocation identifier = new ResourceLocation(buffer.readString(256));
-        PluggableDefinition def = PipeApi.pluggableRegistry.getDefinition(identifier);
-        if (def == null) {
-            throw new InvalidInputDataException("Unknown remote pluggable \"" + identifier + "\"");
+    public void writePayload(FriendlyByteBuf buffer) {
+        if (pluggable == null) {
+            buffer.writeByte(ID_REMOVE_PLUG);
+            return;
         }
-        if (pluggable != null) {
-            holder.eventBus.unregisterHandler(pluggable);
-        }
-        pluggable = def.loadFromBuffer(holder, side, buffer);
-        holder.eventBus.registerHandler(pluggable);
+
+        buffer.writeByte(ID_UPDATE_PLUG);
+        pluggable.writePayload(buffer, null);
     }
 
-    public void writePayload(PacketBufferBC buffer, Side netSide) {
-        if (netSide == Side.CLIENT) {
-            buffer.writeByte(ID_UPDATE_PLUG);
-            if (pluggable != null) {
-                pluggable.writePayload(buffer, netSide);
-            }
-        } else {
-            if (pluggable == null) {
-                buffer.writeByte(ID_REMOVE_PLUG);
-            } else {
-                buffer.writeByte(ID_UPDATE_PLUG);
-                pluggable.writePayload(buffer, netSide);
-            }
-        }
-    }
-
-    public void readPayload(PacketBufferBC buffer, Side netSide, MessageContext ctx) throws IOException {
+    public void readPayload(FriendlyByteBuf buffer) throws java.io.IOException {
         int id = buffer.readUnsignedByte();
-        if (netSide == Side.SERVER) {
-            if (id == ID_UPDATE_PLUG) {
-                if (pluggable != null) {
-                    pluggable.readPayload(buffer, netSide, ctx);
-                }
-            } else {
-                throw new InvalidInputDataException("Unknown ID " + ID_ALLOC.getNameFor(id));
-            }
-        } else {
-            if (id == ID_REMOVE_PLUG) {
-                holder.eventBus.unregisterHandler(pluggable);
-                pluggable = null;
-            } else if (id == ID_UPDATE_PLUG) {
-                pluggable.readPayload(buffer, netSide, ctx);
-            } else if (id == ID_CREATE_PLUG) {
-                readCreateInternal(buffer);
-            } else {
-                throw new InvalidInputDataException("Unknown ID " + ID_ALLOC.getNameFor(id));
-            }
-        }
-    }
 
-    // Pluggable overrides
+        if (id == ID_REMOVE_PLUG) {
+            removePluggable();
+            return;
+        }
+
+        if (id != ID_UPDATE_PLUG) {
+            throw new InvalidInputDataException(
+                    "Unknown pluggable update ID: " + id
+            );
+        }
+
+        if (pluggable == null) {
+            throw new InvalidInputDataException(
+                    "Received pluggable update without a pluggable"
+            );
+        }
+
+        throw new UnsupportedOperationException(
+                "Pluggable payload decoding requires a NetworkEvent.Context"
+        );
+    }
 
     public void onTick() {
         if (pluggable != null) {
             pluggable.onTick();
+        }
+    }
+
+    public void removePluggable() {
+        if (pluggable != null) {
+            pluggable.onRemove();
+            pluggable = null;
         }
     }
 }

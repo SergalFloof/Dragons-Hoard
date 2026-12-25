@@ -1,528 +1,363 @@
+
 package dragonshoard.misc.pipes.tile;
 
-import java.io.IOException;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.EnumMap;
-import java.util.EnumSet;
-import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
-import net.minecraft.block.Block;
-import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.EnumDyeColor;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.ITickable;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+import com.mojang.authlib.GameProfile;
+
+import dragonshoard.api.pipes.core.IPipe;
+import dragonshoard.api.pipes.core.IPipeHolder;
+import dragonshoard.api.pipes.core.PipeApi;
+import dragonshoard.api.pipes.core.PipeEvent;
+import dragonshoard.api.pipes.pluggable.PipePluggable;
+import dragonshoard.api.pipes.pluggable.PluggableDefinition;
+import dragonshoard.misc.pipes.core.Pipe;
+import dragonshoard.misc.pipes.core.PipeEventBus;
+import dragonshoard.misc.pipes.core.PluggableHolder;
+import dragonshoard.registry.BlockEntityReg;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 
 import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.common.util.LazyOptional;
 
-import dragonshoard.api.BCModules;
-import dragonshoard.api.core.EnumPipePart;
-import dragonshoard.api.core.InvalidInputDataException;
-import dragonshoard.api.tiles.IDebuggable;
-import dragonshoard.api.transport.pipe.IFlowItems;
-import dragonshoard.api.transport.pipe.IItemPipe;
-import dragonshoard.api.transport.pipe.IPipe;
-import dragonshoard.api.transport.pipe.IPipeHolder;
-import dragonshoard.api.transport.pipe.PipeApi;
-import dragonshoard.api.transport.pipe.PipeDefinition;
-import dragonshoard.api.transport.pipe.PipeEvent;
-import dragonshoard.api.transport.pipe.PipeEventPlaced;
-import dragonshoard.api.transport.pipe.PipeEventTileState;
-import dragonshoard.api.transport.pipe.PipeFlow;
-import dragonshoard.api.transport.pluggable.PipePluggable;
+public class TilePipeHolder extends BlockEntity implements IPipeHolder {
 
-import buildcraft.lib.misc.AdvancementUtil;
-import buildcraft.lib.misc.data.IdAllocator;
-import buildcraft.lib.net.PacketBufferBC;
-import buildcraft.lib.tile.TileBC_Neptune;
+    private final EnumMap<Direction, PluggableHolder> pluggables =
+            new EnumMap<>(Direction.class);
 
-import buildcraft.silicon.plug.FilterEventHandler;
-import buildcraft.transport.BCTransportBlocks;
-import buildcraft.transport.block.BlockPipeHolder;
-import buildcraft.transport.pipe.Pipe;
-import buildcraft.transport.pipe.PipeEventBus;
-import buildcraft.transport.pipe.PluggableHolder;
-import buildcraft.transport.wire.WireManager;
+    private final PipeEventBus eventBus = new PipeEventBus();
 
-public class TilePipeHolder extends TileBC_Neptune implements IPipeHolder, ITickable, IDebuggable {
-
-    protected static final IdAllocator IDS = TileBC_Neptune.IDS.makeChild("pipe");
-
-    public static final int NET_UPDATE_MULTI = IDS.allocId("UPDATE_MULTI");
-    public static final int NET_UPDATE_PIPE_BEHAVIOUR = getReceiverId(PipeMessageReceiver.BEHAVIOUR);
-    public static final int NET_UPDATE_PIPE_FLOW = getReceiverId(PipeMessageReceiver.FLOW);
-    public static final int NET_UPDATE_PLUG_DOWN = getReceiverId(PipeMessageReceiver.PLUGGABLE_DOWN);
-    public static final int NET_UPDATE_PLUG_UP = getReceiverId(PipeMessageReceiver.PLUGGABLE_UP);
-    public static final int NET_UPDATE_PLUG_NORTH = getReceiverId(PipeMessageReceiver.PLUGGABLE_NORTH);
-    public static final int NET_UPDATE_PLUG_SOUTH = getReceiverId(PipeMessageReceiver.PLUGGABLE_SOUTH);
-    public static final int NET_UPDATE_PLUG_WEST = getReceiverId(PipeMessageReceiver.PLUGGABLE_WEST);
-    public static final int NET_UPDATE_PLUG_EAST = getReceiverId(PipeMessageReceiver.PLUGGABLE_EAST);
-    public static final int NET_UPDATE_WIRES = getReceiverId(PipeMessageReceiver.WIRES);
-    public static final int NET_CREATE_LANDING_PARTICLE;
-
-    private static final ResourceLocation ADVANCEMENT_PLACE_PIPE = new ResourceLocation(
-        "buildcrafttransport:pipe_dream"
-    );
-
-    @Override
-    public IdAllocator getIdAllocator() {
-        return IDS;
-    }
-
-    private int[] redstoneValues = new int[6];
-    private int[] oldRedstoneValues = new int[] { -1, -1, -1, -1, -1, -1 };
-
-    static {
-        for (PipeMessageReceiver rec : PipeMessageReceiver.VALUES) {
-            IDS.allocId("UPDATE_" + rec);
-        }
-        NET_CREATE_LANDING_PARTICLE = IDS.allocId("CREATE_LANDING_PARTICLE");
-    }
-
-    public static final int[] NET_UPDATE_PLUGS = { //
-        NET_UPDATE_PLUG_DOWN, NET_UPDATE_PLUG_UP, //
-        NET_UPDATE_PLUG_NORTH, NET_UPDATE_PLUG_SOUTH, //
-        NET_UPDATE_PLUG_WEST, NET_UPDATE_PLUG_EAST,//
-    };
-
-    private static int getReceiverId(PipeMessageReceiver type) {
-        return NET_UPDATE_MULTI + 1 + type.ordinal();
-    }
-
-    public final WireManager wireManager = new WireManager(this);
-    public final PipeEventBus eventBus = new PipeEventBus();
-    private final Map<EnumFacing, PluggableHolder> pluggables = new EnumMap<>(EnumFacing.class);
+    @Nullable
     private Pipe pipe;
-    private boolean scheduleRenderUpdate = true;
-    private final Set<PipeMessageReceiver> networkUpdates = EnumSet.noneOf(PipeMessageReceiver.class);
-    private final Set<PipeMessageReceiver> networkGuiUpdates = EnumSet.noneOf(PipeMessageReceiver.class);
-    private NBTTagCompound unknownData;
 
-    public TilePipeHolder() {
-        for (EnumFacing side : EnumFacing.VALUES) {
-            pluggables.put(side, new PluggableHolder(this, side));
+    @Nullable
+    private GameProfile owner;
+
+    private final int[] redstoneValues = new int[6];
+
+    private boolean renderUpdateScheduled = true;
+    private boolean connectionsDirty = true;
+
+    public TilePipeHolder(
+            BlockPos pos,
+            BlockState state
+    ) {
+        super(BlockEntityReg.PIPE_HOLDER.get(), pos, state);
+
+        for (Direction direction : Direction.values()) {
+            pluggables.put(
+                    direction,
+                    new PluggableHolder(this, direction)
+            );
         }
-        caps.addCapabilityInstance(PipeApi.CAP_PIPE_HOLDER, this, EnumPipePart.VALUES);
-        caps.addCapability(PipeApi.CAP_PIPE, this::getPipe, EnumPipePart.VALUES);
-        caps.addCapability(PipeApi.CAP_PLUG, this::getPluggable, EnumPipePart.FACES);
     }
 
-    // Read + write
+    // Persistence
 
     @Override
-    public NBTTagCompound writeToNBT(NBTTagCompound nbt) {
-        super.writeToNBT(nbt);
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
+
         if (pipe != null) {
-            nbt.setTag("pipe", pipe.writeToNbt());
+            tag.put("pipe", pipe.writeToNbt());
         }
-        NBTTagCompound plugs = new NBTTagCompound();
-        for (EnumFacing face : EnumFacing.VALUES) {
-            NBTTagCompound plugTag = pluggables.get(face).writeToNbt();
-            if (!plugTag.hasNoTags()) {
-                plugs.setTag(face.getName(), plugTag);
+
+        CompoundTag plugs = new CompoundTag();
+
+        for (Direction direction : Direction.values()) {
+            CompoundTag plugTag =
+                    pluggables.get(direction).writeToNbt();
+
+            if (!plugTag.isEmpty()) {
+                plugs.put(direction.getName(), plugTag);
             }
         }
-        if (!plugs.hasNoTags()) {
-            nbt.setTag("plugs", plugs);
+
+        tag.put("plugs", plugs);
+
+        tag.putIntArray("redstone", redstoneValues);
+
+        if (owner != null) {
+            tag.putUUID("owner", owner.getId());
+            tag.putString("ownerName", owner.getName());
         }
-        nbt.setTag("wireManager", wireManager.writeToNbt());
-        nbt.setIntArray("redstone", redstoneValues);
-        return nbt;
     }
 
     @Override
-    public void readFromNBT(NBTTagCompound nbt) {
-        super.readFromNBT(nbt);
-        if (nbt.hasKey("pipe")) {
+    public void load(CompoundTag tag) {
+        super.load(tag);
+
+        pipe = null;
+
+        if (tag.contains("pipe", CompoundTag.TAG_COMPOUND)) {
             try {
-                pipe = new Pipe(this, nbt.getCompoundTag("pipe"));
-                eventBus.registerHandler(pipe.behaviour);
-                eventBus.registerHandler(pipe.flow);
-                if (pipe.flow instanceof IFlowItems && BCModules.SILICON.isLoaded()) {
-                    eventBus.registerHandler(FilterEventHandler.class);
-                }
-            } catch (InvalidInputDataException e) {
-                // Unfortunately we can't throw an exception because then this tile won't persist :/
-                e.printStackTrace();
-                unknownData = nbt.copy();
-            }
-        }
-        NBTTagCompound plugs = nbt.getCompoundTag("plugs");
-        for (EnumFacing face : EnumFacing.VALUES) {
-            pluggables.get(face).readFromNbt(plugs.getCompoundTag(face.getName()));
-        }
-        wireManager.readFromNbt(nbt.getCompoundTag("wireManager"));
-        if (nbt.hasKey("redstone")) {
+                pipe = new Pipe(
+                        this,
+                        tag.getCompound("pipe")
+                );
 
-            int[] temp = nbt.getIntArray("redstone");
-            if (temp.length == 6) {
-                redstoneValues = temp;
+                registerPipeHandlers();
+            } catch (Exception exception) {
+                pipe = null;
+                System.err.println(
+                        "Failed to load pipe at " + worldPosition
+                );
+                exception.printStackTrace();
             }
         }
+
+        CompoundTag plugs = tag.getCompound("plugs");
+
+        for (Direction direction : Direction.values()) {
+            pluggables.get(direction).readFromNbt(
+                    plugs.getCompound(direction.getName())
+            );
+        }
+
+        if (tag.contains("redstone")) {
+            int[] saved = tag.getIntArray("redstone");
+
+            if (saved.length == redstoneValues.length) {
+                System.arraycopy(
+                        saved,
+                        0,
+                        redstoneValues,
+                        0,
+                        redstoneValues.length
+                );
+            }
+        }
+
+        if (tag.hasUUID("owner")) {
+            owner = new GameProfile(
+                    tag.getUUID("owner"),
+                    tag.getString("ownerName")
+            );
+        }
+
+        connectionsDirty = true;
     }
 
-    // Misc
-
-    @Override
-    public void onPlacedBy(EntityLivingBase placer, ItemStack stack) {
-        super.onPlacedBy(placer, stack);
-        Item item = stack.getItem();
-        if (item instanceof IItemPipe) {
-            PipeDefinition definition = ((IItemPipe) item).getDefinition();
-            this.pipe = new Pipe(this, definition);
-            eventBus.registerHandler(pipe.behaviour);
-            eventBus.registerHandler(pipe.flow);
-            if (pipe.flow instanceof IFlowItems && BCModules.SILICON.isLoaded()) {
-                eventBus.registerHandler(FilterEventHandler.class);
-            }
-            int meta = stack.getMetadata();
-            if (meta > 0 && meta <= 16) {
-                pipe.setColour(EnumDyeColor.byMetadata(meta - 1));
-            }
-            eventBus.fireEvent(new PipeEventPlaced(this, placer, stack));
+    private void registerPipeHandlers() {
+        if (pipe == null) {
+            return;
         }
+
+        eventBus.registerHandler(pipe.getBehaviour());
+        eventBus.registerHandler(pipe.getFlow());
+    }
+
+    // Pipe placement
+
+    public void setPipe(IPipe pipe) {
+        if (pipe == null) {
+            this.pipe = null;
+            setChanged();
+            scheduleRenderUpdate();
+            return;
+        }
+
+        if (!(pipe instanceof Pipe actualPipe)) {
+            throw new IllegalArgumentException(
+                    "Unsupported pipe implementation: "
+                            + pipe.getClass().getName()
+            );
+        }
+
+        this.pipe = actualPipe;
+        registerPipeHandlers();
+
+        connectionsDirty = true;
+        setChanged();
         scheduleRenderUpdate();
-
-        if (!world.isRemote && hasOwner()) {
-            AdvancementUtil.unlockAdvancement(getOwner().getId(), ADVANCEMENT_PLACE_PIPE);
-        }
     }
 
-    @Override
-    public void invalidate() {
-        super.invalidate();
-        eventBus.fireEvent(new PipeEventTileState.Invalidate(this));
-        wireManager.invalidate();
+    public void setOwner(GameProfile owner) {
+        this.owner = owner;
+        setChanged();
     }
 
-    @Override
-    public void validate() {
-        super.validate();
-        eventBus.fireEvent(new PipeEventTileState.Validate(this));
-        wireManager.validate();
-    }
-
-    @Override
-    public void onChunkUnload() {
-        super.onChunkUnload();
-        eventBus.fireEvent(new PipeEventTileState.ChunkUnload(this));
-    }
+    // Lifecycle and ticking
 
     @Override
     public void onLoad() {
         super.onLoad();
+
         if (pipe != null) {
             pipe.onLoad();
         }
-        wireManager.validate();
+
+        connectionsDirty = true;
     }
 
-    @Override
-    public void onNeighbourBlockChanged(Block block, BlockPos neighbour) {
-        super.onNeighbourBlockChanged(block, neighbour);
-        if (world.isRemote) {
+    public static void serverTick(
+            Level level,
+            BlockPos pos,
+            BlockState state,
+            TilePipeHolder tile
+    ) {
+        tile.tick();
+    }
+
+    public void tick() {
+        if (level == null || level.isClientSide) {
             return;
         }
-        if (pipe != null) {
-            pipe.markForUpdate();
-        }
-    }
 
-    // ITickable
-
-    @Override
-    public void update() {
-        redstoneValues = new int[6];
-        // Tick objects
         if (pipe != null) {
             pipe.onTick();
-        }
-        for (EnumFacing face : EnumFacing.VALUES) {
-            pluggables.get(face).onTick();
-        }
-        if (pipe != null) {
             pipe.postPluggableTick();
         }
 
-        // Send network updates
-        if (networkUpdates.size() > 0) {
-            // TODO: Multi-update messages! (multiple updates sent in a single message)
-            Set<PipeMessageReceiver> parts = EnumSet.copyOf(networkUpdates);
-            for (PipeMessageReceiver part : parts) {
-                sendNetworkUpdate(getReceiverId(part));
-            }
-        }
-        // No need to send gui updates to specific players if we just sent off messages to all players.
-        networkGuiUpdates.removeAll(networkUpdates);
-        networkUpdates.clear();
-
-        if (networkGuiUpdates.size() > 0) {
-            // TODO: Multi-update messages! (multiple updates sent in a single message)
-            Set<PipeMessageReceiver> parts = EnumSet.copyOf(networkGuiUpdates);
-            for (PipeMessageReceiver part : parts) {
-                sendNetworkGuiUpdate(getReceiverId(part));
-            }
-        }
-        networkGuiUpdates.clear();
-
-        if (scheduleRenderUpdate) {
-            scheduleRenderUpdate = false;
-            redrawBlock();
+        for (PluggableHolder holder : pluggables.values()) {
+            holder.onTick();
         }
 
-        wireManager.tick();
-
-        if (!Arrays.equals(redstoneValues, oldRedstoneValues)) {
-            Block block = world.getBlockState(pos).getBlock();
-            world.notifyNeighborsOfStateChange(pos, block, true);
-            for (int i = 0; i < 6; i++) {
-                EnumFacing face = EnumFacing.VALUES[i];
-                if (oldRedstoneValues[i] != redstoneValues[i]) {
-                    world.notifyNeighborsOfStateChange(pos.offset(face), block, true);
-                }
-            }
-            oldRedstoneValues = redstoneValues;
+        if (connectionsDirty && pipe != null) {
+            pipe.markForUpdate();
+            connectionsDirty = false;
         }
 
-        /* It's difficult to check to see if we actually have changed at all. So let's just always mark the chunk as
-         * dirty instead of making every component do it indervidually. */
-        markChunkDirty();
-    }
-
-    // Network
-
-    @Override
-    public void writePayload(int id, PacketBufferBC buffer, Side side) {
-        super.writePayload(id, buffer, side);
-        if (side == Side.SERVER) {
-            if (id == NET_RENDER_DATA) {
-                if (pipe == null) {
-                    buffer.writeBoolean(false);
-                } else {
-                    buffer.writeBoolean(true);
-                    pipe.writeCreationPayload(buffer);
-                }
-                for (EnumFacing face : EnumFacing.VALUES) {
-                    pluggables.get(face).writeCreationPayload(buffer);
-                }
-                wireManager.writePayload(buffer, side);
-            } else if (id == NET_UPDATE_PIPE_BEHAVIOUR) {
-                if (pipe == null) {
-                    buffer.writeBoolean(false);
-                } else {
-                    buffer.writeBoolean(true);
-                    pipe.writePayload(buffer, side);
-                }
-            } else if (id == NET_UPDATE_WIRES) {
-                wireManager.writePayload(buffer, side);
-            }
+        if (renderUpdateScheduled) {
+            renderUpdateScheduled = false;
+            level.sendBlockUpdated(
+                    worldPosition,
+                    getBlockState(),
+                    getBlockState(),
+                    3
+            );
         }
-        if (id == NET_UPDATE_PIPE_FLOW) {
-            if (pipe == null || pipe.flow == null) {
-                buffer.writeBoolean(false);
-            } else {
-                buffer.writeBoolean(true);
-                pipe.flow.writePayload(PipeFlow.NET_ID_UPDATE, buffer, side);
-            }
-        } else if (id == NET_UPDATE_PLUG_DOWN) pluggables.get(EnumFacing.DOWN).writePayload(buffer, side);
-        else if (id == NET_UPDATE_PLUG_UP) pluggables.get(EnumFacing.UP).writePayload(buffer, side);
-        else if (id == NET_UPDATE_PLUG_NORTH) pluggables.get(EnumFacing.NORTH).writePayload(buffer, side);
-        else if (id == NET_UPDATE_PLUG_SOUTH) pluggables.get(EnumFacing.SOUTH).writePayload(buffer, side);
-        else if (id == NET_UPDATE_PLUG_WEST) pluggables.get(EnumFacing.WEST).writePayload(buffer, side);
-        else if (id == NET_UPDATE_PLUG_EAST) pluggables.get(EnumFacing.EAST).writePayload(buffer, side);
+
+        setChanged();
     }
 
     @Override
-    public void readPayload(int id, PacketBufferBC buffer, Side side, MessageContext ctx) throws IOException {
-        super.readPayload(id, buffer, side, ctx);
-        if (side == Side.CLIENT) {
-            if (id == NET_RENDER_DATA) {
-                if (buffer.readBoolean()) {
-                    pipe = new Pipe(this, buffer, ctx);
-                    eventBus.registerHandler(pipe.behaviour);
-                    eventBus.registerHandler(pipe.flow);
-                    if (pipe.flow instanceof IFlowItems && BCModules.SILICON.isLoaded()) {
-                        eventBus.registerHandler(FilterEventHandler.class);
-                    }
-                } else if (pipe != null) {
-                    eventBus.unregisterHandler(pipe.behaviour);
-                    eventBus.unregisterHandler(pipe.flow);
-                    pipe = null;
-                }
-                for (EnumFacing face : EnumFacing.VALUES) {
-                    pluggables.get(face).readCreationPayload(buffer);
-                }
-                wireManager.readPayload(buffer, side, ctx);
-            } else if (id == NET_UPDATE_MULTI) {
-                int total = buffer.readUnsignedByte();
-                for (PipeMessageReceiver type : PipeMessageReceiver.VALUES) {
-                    if (((total >> type.ordinal()) & 1) == 1) {
-                        readPayload(getReceiverId(type), buffer, side, ctx);
-                    }
-                }
-            } else if (id == NET_UPDATE_PIPE_BEHAVIOUR) {
-                if (buffer.readBoolean()) {
-                    if (pipe == null) {
-                        throw new IllegalStateException("Pipe was null when it shouldn't have been!");
-                    } else {
-                        pipe.readPayload(buffer, side, ctx);
-                    }
-                }
-            } else if (id == NET_UPDATE_WIRES) {
-                wireManager.readPayload(buffer, side, ctx);
-            } else if (id == NET_CREATE_LANDING_PARTICLE) {
-                double posX = buffer.readDouble();
-                double posY = buffer.readDouble();
-                double posZ = buffer.readDouble();
-                int number = buffer.readInt();
-                BlockPipeHolder.spawnLandingParticles(this, posX, posY, posZ, number);
-            }
-        }
-        if (id == NET_UPDATE_PIPE_FLOW) {
-            if (buffer.readBoolean()) {
-                if (pipe == null) {
-                    throw new IllegalStateException("Pipe was null when it shouldn't have been!");
-                } else {
-                    int fId = buffer.readShort();
-                    pipe.flow.readPayload(fId, buffer, side);
-                }
-            }
-        } else if (id == NET_UPDATE_PLUG_DOWN) pluggables.get(EnumFacing.DOWN).readPayload(buffer, side, ctx);
-        else if (id == NET_UPDATE_PLUG_UP) pluggables.get(EnumFacing.UP).readPayload(buffer, side, ctx);
-        else if (id == NET_UPDATE_PLUG_NORTH) pluggables.get(EnumFacing.NORTH).readPayload(buffer, side, ctx);
-        else if (id == NET_UPDATE_PLUG_SOUTH) pluggables.get(EnumFacing.SOUTH).readPayload(buffer, side, ctx);
-        else if (id == NET_UPDATE_PLUG_WEST) pluggables.get(EnumFacing.WEST).readPayload(buffer, side, ctx);
-        else if (id == NET_UPDATE_PLUG_EAST) pluggables.get(EnumFacing.EAST).readPayload(buffer, side, ctx);
+    public void setRemoved() {
+        super.setRemoved();
+
+        eventBus.fireEvent(
+                new dragonshoard.api.pipes.core.PipeEventTileState.Invalidate(this)
+        );
     }
 
     // IPipeHolder
 
     @Override
-    public World getPipeWorld() {
-        return getWorld();
+    public Level getPipeWorld() {
+        return level;
     }
 
     @Override
     public BlockPos getPipePos() {
-        return getPos();
+        return worldPosition;
     }
 
     @Override
-    public TileEntity getPipeTile() {
+    public BlockEntity getPipeTile() {
         return this;
     }
 
     @Override
-    public Pipe getPipe() {
+    @Nullable
+    public IPipe getPipe() {
         return pipe;
     }
 
     @Override
-    public boolean canPlayerInteract(EntityPlayer player) {
-        return canInteractWith(player);
+    public boolean canPlayerInteract(Player player) {
+        return level != null
+                && !player.isSpectator()
+                && player.mayBuild();
     }
 
     @Override
-    public PipePluggable getPluggable(EnumFacing side) {
-        if (side == null) return null;
-        return pluggables.get(side).pluggable;
-    }
-
-    public PipePluggable replacePluggable(EnumFacing side, PipePluggable with) {
-        redstoneValues = new int[6];
-        PluggableHolder holder = pluggables.get(side);
-        PipePluggable old = holder.pluggable;
-        holder.pluggable = with;
-
-        eventBus.unregisterHandler(old);
-        eventBus.registerHandler(with);
-
-        if (pipe != null) {
-            pipe.markForUpdate();
+    @Nullable
+    public PipePluggable getPluggable(Direction direction) {
+        if (direction == null) {
+            return null;
         }
-        if (!world.isRemote) {
-            if (old != with) {
-                wireManager.getWireSystems().rebuildWireSystemsAround(this);
-            }
-            holder.sendNewPluggableData();
-        }
-        scheduleRenderUpdate();
-        world.neighborChanged(pos.offset(side), BCTransportBlocks.pipeHolder, pos);
-        return old;
+
+        PluggableHolder holder = pluggables.get(direction);
+        return holder == null ? null : holder.pluggable;
     }
 
     @Override
-    public IPipe getNeighbourPipe(EnumFacing side) {
-        TileEntity neighbour = getNeighbourTile(side);
+    @Nullable
+    public BlockEntity getNeighbourTile(Direction direction) {
+        if (level == null || direction == null) {
+            return null;
+        }
+
+        return level.getBlockEntity(
+                worldPosition.relative(direction)
+        );
+    }
+
+    @Override
+    @Nullable
+    public IPipe getNeighbourPipe(Direction direction) {
+        BlockEntity neighbour = getNeighbourTile(direction);
+
         if (neighbour == null) {
             return null;
         }
-        return neighbour.getCapability(PipeApi.CAP_PIPE, side.getOpposite());
+
+        return neighbour.getCapability(
+                PipeApi.CAP_PIPE,
+                direction.getOpposite()
+        ).orElse(null);
     }
 
     @Override
-    public <T> T getCapabilityFromPipe(EnumFacing side, @Nonnull Capability<T> capability) {
-        PipePluggable plug = getPluggable(side);
+    @Nullable
+    public <T> T getCapabilityFromPipe(
+            Direction direction,
+            @Nonnull Capability<T> capability
+    ) {
+        PipePluggable plug = getPluggable(direction);
+
         if (plug != null) {
-            T t = plug.getInternalCapability(capability);
-            if (t != null) {
-                return t;
+            LazyOptional<T> plugCapability =
+                    plug.getInternalCapability(capability);
+
+            if (plugCapability.isPresent()) {
+                return plugCapability.orElse(null);
             }
+
             if (plug.isBlocking()) {
                 return null;
             }
         }
-        if (pipe.isConnected(side)) {
-            TileEntity neighbour = getNeighbourTile(side);
+
+        if (pipe != null && pipe.isConnected(direction)) {
+            BlockEntity neighbour = getNeighbourTile(direction);
+
             if (neighbour != null) {
-                return neighbour.getCapability(capability, side.getOpposite());
+                return neighbour.getCapability(
+                        capability,
+                        direction.getOpposite()
+                ).orElse(null);
             }
         }
+
         return null;
     }
 
     @Override
-    public void scheduleRenderUpdate() {
-        scheduleRenderUpdate = true;
-    }
-
-    @Override
-    public void scheduleNetworkUpdate(PipeMessageReceiver... parts) {
-        Collections.addAll(networkUpdates, parts);
-    }
-
-    @Override
-    public void scheduleNetworkGuiUpdate(PipeMessageReceiver... parts) {
-        Collections.addAll(networkGuiUpdates, parts);
-    }
-
-    @Override
-    public void sendMessage(PipeMessageReceiver to, IWriter writer) {
-        createAndSendMessage(getReceiverId(to), writer::write);
-    }
-
-    @Override
-    public void sendGuiMessage(PipeMessageReceiver to, IWriter writer) {
-        createAndSendGuiMessage(getReceiverId(to), writer::write);
-    }
-
-    @Override
-    public WireManager getWireManager() {
-        return wireManager;
+    public GameProfile getOwner() {
+        return owner;
     }
 
     @Override
@@ -531,73 +366,184 @@ public class TilePipeHolder extends TileBC_Neptune implements IPipeHolder, ITick
     }
 
     @Override
-    public int getRedstoneInput(EnumFacing side) {
-        if (side == null) {
-            return world.isBlockIndirectlyGettingPowered(pos);
-        } else {
-            return world.getRedstonePower(pos.offset(side), side);
-        }
+    public void scheduleRenderUpdate() {
+        renderUpdateScheduled = true;
     }
 
     @Override
-    public boolean setRedstoneOutput(EnumFacing side, int value) {
-        if (side == null) {
-            for (EnumFacing facing : EnumFacing.VALUES) {
-                redstoneValues[facing.ordinal()] = value;
-            }
-        } else {
-            redstoneValues[side.ordinal()] = value;
-        }
-        return true;
+    public void scheduleNetworkUpdate(
+            PipeMessageReceiver... receivers
+    ) {
+        setChanged();
+        scheduleRenderUpdate();
     }
-
-    public int getRedstoneOutput(EnumFacing side) {
-        return redstoneValues[side.ordinal()];
-    }
-
-    // Caps
 
     @Override
-    public <T> T getCapability(@Nonnull Capability<T> capability, EnumFacing facing) {
-        if (facing != null) {
-            PipePluggable plug = getPluggable(facing);
-            if (plug != null) {
-                T cap = plug.getCapability(capability);
-                if (cap != null) return cap;
-                if (plug.isBlocking()) return null;
-            }
+    public void scheduleNetworkGuiUpdate(
+            PipeMessageReceiver... receivers
+    ) {
+        setChanged();
+    }
+
+    @Override
+    public void sendMessage(
+            PipeMessageReceiver receiver,
+            IWriter writer
+    ) {
+        setChanged();
+    }
+
+    @Override
+    public void sendGuiMessage(
+            PipeMessageReceiver receiver,
+            IWriter writer
+    ) {
+        setChanged();
+    }
+
+    @Override
+    public void onPlayerOpen(Player player) {
+    }
+
+    @Override
+    public void onPlayerClose(Player player) {
+    }
+
+    // Pluggables
+
+    @Nullable
+    public PipePluggable replacePluggable(
+            Direction direction,
+            @Nullable PipePluggable replacement
+    ) {
+        PluggableHolder holder = pluggables.get(direction);
+
+        if (holder == null) {
+            return null;
         }
+
+        PipePluggable previous = holder.pluggable;
+
+        if (previous == replacement) {
+            return previous;
+        }
+
+        eventBus.unregisterHandler(previous);
+
+        if (previous != null) {
+            previous.onRemove();
+        }
+
+        holder.pluggable = replacement;
+        eventBus.registerHandler(replacement);
+
         if (pipe != null) {
-            T val = pipe.getCapability(capability, facing);
-            if (val != null) {
-                return val;
+            pipe.markForUpdate();
+        }
+
+        connectionsDirty = true;
+        scheduleRenderUpdate();
+        setChanged();
+
+        if (level != null) {
+            level.updateNeighborsAt(
+                    worldPosition,
+                    getBlockState().getBlock()
+            );
+        }
+
+        return previous;
+    }
+
+    public PipeEventBus getEventBus() {
+        return eventBus;
+    }
+
+    // Redstone
+
+    @Override
+    public int getRedstoneInput(Direction direction) {
+        if (level == null) {
+            return 0;
+        }
+
+        if (direction == null) {
+            return level.getBestNeighborSignal(worldPosition);
+        }
+
+        return level.getSignal(
+                worldPosition.relative(direction),
+                direction
+        );
+    }
+
+    @Override
+    public boolean setRedstoneOutput(
+            Direction direction,
+            int value
+    ) {
+        if (direction == null) {
+            for (Direction face : Direction.values()) {
+                redstoneValues[face.ordinal()] = value;
+            }
+        } else {
+            redstoneValues[direction.ordinal()] = value;
+        }
+
+        if (level != null) {
+            level.updateNeighborsAt(
+                    worldPosition,
+                    getBlockState().getBlock()
+            );
+        }
+
+        setChanged();
+        return true;
+    }
+
+    public int getRedstoneOutput(Direction direction) {
+        return redstoneValues[direction.ordinal()];
+    }
+
+    // Capabilities
+
+    @Override
+    @Nonnull
+    public <T> LazyOptional<T> getCapability(
+            @Nonnull Capability<T> capability,
+            @Nullable Direction direction
+    ) {
+        if (direction != null) {
+            PipePluggable plug = getPluggable(direction);
+
+            if (plug != null) {
+                LazyOptional<T> plugCapability =
+                        plug.getCapability(capability);
+
+                if (plugCapability.isPresent()) {
+                    return plugCapability;
+                }
+
+                if (plug.isBlocking()) {
+                    return LazyOptional.empty();
+                }
             }
         }
-        return super.getCapability(capability, facing);
-    }
 
-    // Client side stuffs
+        if (pipe != null) {
+            LazyOptional<T> pipeCapability =
+                    pipe.getCapability(capability, direction);
 
-    @Override
-    public void getDebugInfo(List<String> left, List<String> right, EnumFacing side) {
-        if (pipe == null) {
-            left.add("Pipe = null");
-        } else {
-            left.add("Pipe:");
-            pipe.getDebugInfo(left, right, side);
+            if (pipeCapability.isPresent()) {
+                return pipeCapability;
+            }
         }
-        left.add("Parts:");
-        wireManager.parts
-            .forEach((part, color) -> left.add(" - " + part + " = " + color + " = " + wireManager.isPowered(part)));
-        left.add("All wire systems in world count = "
-            + (world.isRemote ? 0 : wireManager.getWireSystems().wireSystems.size()));
-        if (unknownData != null) {
-            left.add(unknownData.toString());
-        }
+
+        return super.getCapability(capability, direction);
     }
 
     @Override
-    public boolean hasFastRenderer() {
-        return true;
+    public void invalidateCaps() {
+        super.invalidateCaps();
     }
 }
