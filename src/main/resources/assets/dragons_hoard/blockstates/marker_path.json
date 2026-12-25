@@ -19,11 +19,18 @@
     },
     {
       "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "dragons_hoard:block/marker_path_wall"
+      }
+    },
+    {
+      "when": {
         "facing": "east"
       },
       "apply": {
-        "model": "dragons_hoard:block/marker_path",
-        "x": 90,
+        "model": "dragons_hoard:block/marker_path_wall",
         "y": 90
       }
     },
@@ -32,8 +39,7 @@
         "facing": "south"
       },
       "apply": {
-        "model": "dragons_hoard:block/marker_path",
-        "x": 90,
+        "model": "dragons_hoard:block/marker_path_wall",
         "y": 180
       }
     },
@@ -42,18 +48,8 @@
         "facing": "west"
       },
       "apply": {
-        "model": "dragons_hoard:block/marker_path",
-        "x": 90,
+        "model": "dragons_hoard:block/marker_path_wall",
         "y": 270
-      }
-    },
-    {
-      "when": {
-        "facing": "north"
-      },
-      "apply": {
-        "model": "dragons_hoard:block/marker_path",
-        "x": 90
       }
     }
   ]
