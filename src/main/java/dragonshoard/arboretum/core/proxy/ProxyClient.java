@@ -41,7 +41,6 @@ import dragonshoard.arboretum.core.tiles.TileEscritoire;
 import dragonshoard.arboretum.core.tiles.TileForestry;
 import dragonshoard.arboretum.core.tiles.TileMill;
 import dragonshoard.arboretum.core.tiles.TileNaturalistChest;
-import dragonshoard.arboretum.core.utils.FactoryDiagnostics;
 import dragonshoard.arboretum.decor.BlockHedge;
 import dragonshoard.arboretum.decor.BlockHedgeRegistration;
 import dragonshoard.arboretum.factory.ModuleFactory;
@@ -893,9 +892,6 @@ public class ProxyClient extends ProxyCommon {
 						)
 				);
 
-		FactoryDiagnostics.log(
-				"Registering factory renderer: bottler"
-				);
 		event.registerBlockEntityRenderer(
 				BlockEntityRegistration.BOTTLER.get(),
 				context -> new RenderMachine(
@@ -904,9 +900,6 @@ public class ProxyClient extends ProxyCommon {
 						)
 				);
 
-		FactoryDiagnostics.log(
-				"Registering factory renderer: carpenter"
-				);
 		event.registerBlockEntityRenderer(
 				BlockEntityRegistration.CARPENTER.get(),
 				context -> new RenderMachine(
@@ -915,9 +908,6 @@ public class ProxyClient extends ProxyCommon {
 						)
 				);
 
-		FactoryDiagnostics.log(
-				"Registering factory renderer: centrifuge"
-				);
 		event.registerBlockEntityRenderer(
 				BlockEntityRegistration.CENTRIFUGE.get(),
 				context -> new RenderMachine(
@@ -926,9 +916,6 @@ public class ProxyClient extends ProxyCommon {
 						)
 				);
 
-		FactoryDiagnostics.log(
-				"Registering factory renderer: fermenter"
-				);
 		event.registerBlockEntityRenderer(
 				BlockEntityRegistration.FERMENTER.get(),
 				context -> new RenderMachine(
@@ -937,9 +924,6 @@ public class ProxyClient extends ProxyCommon {
 						)
 				);
 
-		FactoryDiagnostics.log(
-				"Registering factory renderer: moistener"
-				);
 		event.registerBlockEntityRenderer(
 				BlockEntityRegistration.MOISTENER.get(),
 				context -> new RenderMachine(
@@ -948,9 +932,6 @@ public class ProxyClient extends ProxyCommon {
 						)
 				);
 
-		FactoryDiagnostics.log(
-				"Registering factory renderer: squeezer"
-				);
 		event.registerBlockEntityRenderer(
 				BlockEntityRegistration.SQUEEZER.get(),
 				context -> new RenderMachine(
@@ -959,9 +940,6 @@ public class ProxyClient extends ProxyCommon {
 						)
 				);
 
-		FactoryDiagnostics.log(
-				"Registering factory renderer: still"
-				);
 		event.registerBlockEntityRenderer(
 				BlockEntityRegistration.STILL.get(),
 				context -> new RenderMachine(
@@ -970,9 +948,6 @@ public class ProxyClient extends ProxyCommon {
 						)
 				);
 
-		FactoryDiagnostics.log(
-				"Registering factory renderer: rainmaker"
-				);
 		event.registerBlockEntityRenderer(
 				BlockEntityRegistration.RAINMAKER.get(),
 				context -> new RenderMill(
