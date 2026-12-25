@@ -42,19 +42,20 @@ public final class RenderMarkerPath implements IDetachedRenderer {
 
     @SubscribeEvent
     public static void clientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() ->
-                DetachedRenderer.INSTANCE.addRenderer(
-                        DetachedRenderer.RenderMatrixType.FROM_WORLD_ORIGIN,
-                        INSTANCE
-                );
-                DetachedRenderer.INSTANCE.addRenderer(
-                        DetachedRenderer.RenderMatrixType.FROM_WORLD_ORIGIN,
-                        RenderMarkerVolume.INSTANCE
-                );
-                DetachedRenderer.INSTANCE.addRenderer(
-                        DetachedRenderer.RenderMatrixType.FROM_WORLD_ORIGIN,
-                        RenderVolumeBoxes.INSTANCE
-                );
+        event.enqueueWork(() -> {
+            DetachedRenderer.INSTANCE.addRenderer(
+                    DetachedRenderer.RenderMatrixType.FROM_WORLD_ORIGIN,
+                    INSTANCE
+            );
+            DetachedRenderer.INSTANCE.addRenderer(
+                    DetachedRenderer.RenderMatrixType.FROM_WORLD_ORIGIN,
+                    RenderMarkerVolume.INSTANCE
+            );
+            DetachedRenderer.INSTANCE.addRenderer(
+                    DetachedRenderer.RenderMatrixType.FROM_WORLD_ORIGIN,
+                    RenderVolumeBoxes.INSTANCE
+            );
+        });
     }
 
     @Override
