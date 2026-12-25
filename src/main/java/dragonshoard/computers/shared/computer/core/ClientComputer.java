@@ -5,7 +5,6 @@ import dragonshoard.computers.shared.common.ClientTerminal;
 import dragonshoard.computers.shared.network.ComputerCraftPacket;
 import dragonshoard.computers.shared.network.INetworkedThing;
 import dragonshoard.computers.shared.util.NBTUtil;
-import dragonshoard.computers.shared.util.InputDebugLog;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 
@@ -139,9 +138,6 @@ public class ClientComputer extends ClientTerminal
     @Override
     public void queueEvent(String event, Object[] arguments)
     {
-        InputDebugLog.log("CLIENT sending event='" + event + "' computer="
-            + m_instanceID + ", argumentCount="
-            + (arguments == null ? 0 : arguments.length));
 
         ComputerCraftPacket packet = new ComputerCraftPacket();
         packet.m_packetType = ComputerCraftPacket.QueueEvent;
