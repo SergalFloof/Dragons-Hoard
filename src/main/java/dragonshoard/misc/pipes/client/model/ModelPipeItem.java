@@ -523,6 +523,8 @@ public enum ModelPipeItem implements BakedModel {
             TextureAtlasSprite sprite = getSprite(sprites, spriteIndex);
             PipeModelPipelineLog.logCurrent("ITEM_GEOMETRY_SPRITE_USE",
                     "faceTextureIndex=" + spriteIndex
+                            + "; spriteArrayLength=" + (sprites == null ? "null" : sprites.length)
+                            + "; indexInRange=" + (sprites != null && spriteIndex >= 0 && spriteIndex < sprites.length)
                             + "; resolvedSprite=" + spriteName(sprite)
                             + "; sourceQuadCount=" + from.length
                             + "; vertexColour=" + colour);
