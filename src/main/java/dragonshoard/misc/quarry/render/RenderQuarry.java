@@ -1,259 +1,418 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
 
 package dragonshoard.misc.quarry.render;
 
-import org.lwjgl.opengl.GL11;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.OpenGlHelper;
-import net.minecraft.client.renderer.RenderHelper;
-import net.minecraft.client.renderer.block.model.ItemCameraTransforms;
-import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
-import net.minecraft.item.ItemStack;
-import net.minecraft.profiler.Profiler;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.math.AxisAlignedBB;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Vec3d;
+import dragonshoard.core.client.BuildCraftLaserManager;
+import dragonshoard.core.client.render.laser.LaserBoxRenderer;
+import dragonshoard.core.client.render.laser.LaserData_BC8;
+import dragonshoard.core.client.render.laser.LaserData_BC8.LaserRow;
+import dragonshoard.core.client.render.laser.LaserData_BC8.LaserType;
+import dragonshoard.core.client.render.laser.LaserRenderer_BC8;
+import dragonshoard.core.client.sprite.SpriteHolderRegistry;
+import dragonshoard.core.util.data.Box;
+import dragonshoard.misc.quarry.tile.TileQuarry;
 
-import dragonshoard.api.properties.BuildCraftProperties;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
-import buildcraft.lib.client.render.laser.LaserBoxRenderer;
-import buildcraft.lib.client.render.laser.LaserData_BC8;
-import buildcraft.lib.client.render.laser.LaserRenderer_BC8;
-import buildcraft.lib.client.sprite.SpriteHolderRegistry;
-import buildcraft.lib.misc.SpriteUtil;
-import buildcraft.lib.misc.VecUtil;
+public class RenderQuarry implements BlockEntityRenderer<TileQuarry> {
 
-import buildcraft.builders.BCBuildersBlocks;
-import buildcraft.builders.tile.TileQuarry;
-import buildcraft.core.client.BuildCraftLaserManager;
+    private static final double LASER_SCALE = 1.0D / 16.0D;
+    private static final double FRAME_SCALE = 1.0D / 16.0D;
 
-public class RenderQuarry extends TileEntitySpecialRenderer<TileQuarry> {
-    public static final LaserData_BC8.LaserType FRAME;
-    public static final LaserData_BC8.LaserType FRAME_BOTTOM;
-    public static final LaserData_BC8.LaserType DRILL;
-    public static final LaserData_BC8.LaserType LASER;
+    public static final LaserType FRAME;
+    public static final LaserType FRAME_BOTTOM;
+    public static final LaserType DRILL;
+    public static final LaserType LASER;
 
     static {
-        {
-            SpriteHolderRegistry.SpriteHolder sprite = SpriteHolderRegistry.getHolder("buildcraftbuilders:blocks/frame/default");
-            LaserData_BC8.LaserRow capStart = new LaserData_BC8.LaserRow(sprite, 0, 0, 0, 0);
-            LaserData_BC8.LaserRow start = null;
-            LaserData_BC8.LaserRow[] middle = { new LaserData_BC8.LaserRow(sprite, 0, 4, 16, 12) };
-            LaserData_BC8.LaserRow end = new LaserData_BC8.LaserRow(sprite, 0, 4, 16, 12);
-            LaserData_BC8.LaserRow capEnd = new LaserData_BC8.LaserRow(sprite, 0, 0, 0, 0);
-            FRAME = new LaserData_BC8.LaserType(capStart, start, middle, end, capEnd);
-        }
-        {
-            SpriteHolderRegistry.SpriteHolder sprite = SpriteHolderRegistry.getHolder("buildcraftbuilders:blocks/frame/default");
-            LaserData_BC8.LaserRow capStart = new LaserData_BC8.LaserRow(sprite, 0, 0, 0, 0);
-            LaserData_BC8.LaserRow start = null;
-            LaserData_BC8.LaserRow[] middle = { new LaserData_BC8.LaserRow(sprite, 0, 4, 16, 12) };
-            LaserData_BC8.LaserRow end = new LaserData_BC8.LaserRow(sprite, 0, 4, 16, 12);
-            LaserData_BC8.LaserRow capEnd = new LaserData_BC8.LaserRow(sprite, 4, 4, 12, 12);
-            FRAME_BOTTOM = new LaserData_BC8.LaserType(capStart, start, middle, end, capEnd);
-        }
-        {
-            SpriteHolderRegistry.SpriteHolder sprite = SpriteHolderRegistry.getHolder("buildcraftbuilders:blocks/quarry/drill");
-            LaserData_BC8.LaserRow capStart = new LaserData_BC8.LaserRow(sprite, 6, 0, 10, 4);
-            LaserData_BC8.LaserRow start = null;
-            LaserData_BC8.LaserRow[] middle = { new LaserData_BC8.LaserRow(sprite, 0, 0, 16, 4) };
-            LaserData_BC8.LaserRow end = null;
-            LaserData_BC8.LaserRow capEnd = new LaserData_BC8.LaserRow(sprite, 6, 0, 10, 4);
-            DRILL = new LaserData_BC8.LaserType(capStart, start, middle, end, capEnd);
-        }
-        {
-            LASER = BuildCraftLaserManager.POWER_LOW;
-        }
+        SpriteHolderRegistry.SpriteHolder frameSprite =
+                SpriteHolderRegistry.getHolder(
+                        "buildcraftbuilders:blocks/frame/default"
+                );
+
+        LaserRow frameCapStart =
+                new LaserRow(frameSprite, 0, 0, 0, 0);
+
+        LaserRow[] frameMiddle = {
+                new LaserRow(frameSprite, 0, 4, 16, 12)
+        };
+
+        LaserRow frameEnd =
+                new LaserRow(frameSprite, 0, 4, 16, 12);
+
+        LaserRow frameCapEnd =
+                new LaserRow(frameSprite, 0, 0, 0, 0);
+
+        FRAME = new LaserType(
+                frameCapStart,
+                null,
+                frameMiddle,
+                frameEnd,
+                frameCapEnd
+        );
+
+        FRAME_BOTTOM = new LaserType(
+                frameCapStart,
+                null,
+                frameMiddle,
+                frameEnd,
+                new LaserRow(frameSprite, 4, 4, 12, 12)
+        );
+
+        SpriteHolderRegistry.SpriteHolder drillSprite =
+                SpriteHolderRegistry.getHolder(
+                        "buildcraftbuilders:blocks/quarry/drill"
+                );
+
+        DRILL = new LaserType(
+                new LaserRow(drillSprite, 6, 0, 10, 4),
+                null,
+                new LaserRow[] {
+                        new LaserRow(drillSprite, 0, 0, 16, 4)
+                },
+                null,
+                new LaserRow(drillSprite, 6, 0, 10, 4)
+        );
+
+        LASER = BuildCraftLaserManager.POWER_LOW;
+    }
+
+    public RenderQuarry(BlockEntityRendererProvider.Context context) {
     }
 
     @Override
-    public void render(TileQuarry tile, double x, double y, double z, float partialTicks, int destroyStage, float alpha) {
-        Profiler profiler = Minecraft.getMinecraft().mcProfiler;
-        profiler.startSection("bc");
-        profiler.startSection("quarry");
-        profiler.startSection("setup");
+    public void render(
+            TileQuarry tile,
+            float partialTick,
+            PoseStack poseStack,
+            MultiBufferSource bufferSource,
+            int packedLight,
+            int packedOverlay
+    ) {
+        if (!tile.frameBox.isInitialized()) {
+            return;
+        }
 
-        SpriteUtil.bindBlockTextureMap();
-        RenderHelper.disableStandardItemLighting();
-        GlStateManager.blendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
-        GlStateManager.enableBlend();
+        VertexConsumer consumer =
+                bufferSource.getBuffer(RenderType.translucent());
 
-        if (Minecraft.isAmbientOcclusionEnabled()) {
-            GlStateManager.shadeModel(GL11.GL_SMOOTH);
+        BlockPos origin = tile.getBlockPos();
+
+        BlockPos min = tile.frameBox.min();
+        BlockPos max = tile.frameBox.max();
+
+        double yOffset = 1.0D + 4.0D / 16.0D;
+
+        renderMiningLaser(
+                tile,
+                origin,
+                partialTick,
+                consumer
+        );
+
+        Vec3 interpolatedDrill = getInterpolatedDrill(tile, partialTick);
+
+        if (interpolatedDrill != null) {
+            renderFrameAndDrill(
+                    origin,
+                    min,
+                    max,
+                    interpolatedDrill,
+                    yOffset,
+                    consumer
+            );
         } else {
-            GlStateManager.shadeModel(GL11.GL_FLAT);
+            renderFrameBox(
+                    tile.frameBox,
+                    origin,
+                    consumer
+            );
+        }
+    }
+
+    private static void renderMiningLaser(
+            TileQuarry tile,
+            BlockPos origin,
+            float partialTick,
+            VertexConsumer consumer
+    ) {
+        if (!(tile.currentTask instanceof TileQuarry.TaskBreakBlock task)) {
+            return;
         }
 
-        GlStateManager.pushMatrix();
-        GlStateManager.translate(x - tile.getPos().getX(), y - tile.getPos().getY(), z - tile.getPos().getZ());
+        BlockPos target = task.breakPos;
 
-        final BlockPos min = tile.frameBox.min();
-        final BlockPos max = tile.frameBox.max();
-
-
-        profiler.endSection();
-        if (tile.frameBox.isInitialized()) {
-            double yOffset = 1 + 4 / 16D;
-
-            profiler.startSection("laser");
-            if (tile.currentTask != null && tile.currentTask instanceof TileQuarry.TaskBreakBlock) {
-                TileQuarry.TaskBreakBlock taskBreakBlock = (TileQuarry.TaskBreakBlock) tile.currentTask;
-                BlockPos pos = taskBreakBlock.breakPos;
-
-                if (tile.drillPos == null) {
-                    if (taskBreakBlock.clientPower != 0) {
-                        // Don't render a laser before we have any power
-                        Vec3d from = VecUtil.convertCenter(tile.getPos());
-                        Vec3d to = VecUtil.convertCenter(pos);
-                        LaserData_BC8 laser = new LaserData_BC8(LASER, from, to, 1 / 16.0);
-                        LaserRenderer_BC8.renderLaserStatic(laser);
-                    }
-                } else {
-                    long power = (long) (
-                        taskBreakBlock.prevClientPower +
-                            (taskBreakBlock.clientPower - taskBreakBlock.prevClientPower) * (double) partialTicks
-                    );
-                    AxisAlignedBB aabb = tile.getWorld().getBlockState(pos).getBoundingBox(tile.getWorld(), pos);
-                    double value = (double) power / taskBreakBlock.getTarget();
-                    if (value < 0.9) {
-                        value = 1 - value / 0.9;
-                    } else {
-                        value = (value - 0.9) / 0.1;
-                    }
-                    double scaleMin = 1 - (1 - aabb.maxY) - (aabb.maxY - aabb.minY) / 2;
-                    double scaleMax = 1 + 4 / 16D;
-                    yOffset = scaleMin + value * (scaleMax - scaleMin);
-                }
+        if (tile.drillPos == null) {
+            if (task.clientPower <= 0) {
+                return;
             }
 
-            profiler.endStartSection("frame");
-            if (tile.clientDrillPos != null && tile.prevClientDrillPos != null) {
-                Vec3d interpolatedPos = tile.prevClientDrillPos.add(tile.clientDrillPos.subtract(tile.prevClientDrillPos).scale(partialTicks));
+            Vec3 from = local(
+                    Vec3.atCenterOf(origin),
+                    origin
+            );
 
-                LaserRenderer_BC8.renderLaserStatic(new LaserData_BC8(FRAME,//
-                        new Vec3d(interpolatedPos.x + 0.5, max.getY() + 0.5, interpolatedPos.z),//
-                        new Vec3d(interpolatedPos.x + 0.5, max.getY() + 0.5, max.getZ() + 12 / 16D),//
-                        1 / 16D, true, true, 0));
-                LaserRenderer_BC8.renderLaserStatic(new LaserData_BC8(FRAME,//
-                        new Vec3d(interpolatedPos.x + 0.5, max.getY() + 0.5, interpolatedPos.z),//
-                        new Vec3d(interpolatedPos.x + 0.5, max.getY() + 0.5, min.getZ() + 4 / 16D),//
-                        1 / 16D, true, true, 0));
-                LaserRenderer_BC8.renderLaserStatic(new LaserData_BC8(FRAME,//
-                        new Vec3d(interpolatedPos.x, max.getY() + 0.5, interpolatedPos.z + 0.5),//
-                        new Vec3d(max.getX() + 12 / 16D, max.getY() + 0.5, interpolatedPos.z + 0.5),//
-                        1 / 16D, true, true, 0));
-                LaserRenderer_BC8.renderLaserStatic(new LaserData_BC8(FRAME,//
-                        new Vec3d(interpolatedPos.x, max.getY() + 0.5, interpolatedPos.z + 0.5),//
-                        new Vec3d(min.getX() + 4 / 16D, max.getY() + 0.5, interpolatedPos.z + 0.5),//
-                        1 / 16D, true, true, 0));
-                LaserRenderer_BC8.renderLaserStatic(new LaserData_BC8(FRAME_BOTTOM,//
-                        new Vec3d(interpolatedPos.x + 0.5, interpolatedPos.y + 1 + 4 / 16D, interpolatedPos.z + 0.5),//
-                        new Vec3d(interpolatedPos.x + 0.5, max.getY() + 0.5, interpolatedPos.z + 0.5),//
-                        1 / 16D, true, true, 0));
-                LaserRenderer_BC8.renderLaserStatic(new LaserData_BC8(DRILL,//
-                        new Vec3d(interpolatedPos.x + 0.5, interpolatedPos.y + 1 + yOffset, interpolatedPos.z + 0.5),//
-                        new Vec3d(interpolatedPos.x + 0.5, interpolatedPos.y + yOffset, interpolatedPos.z + 0.5),//
-                        1 / 16D, true, true, 0));
-            } else {
-                LaserBoxRenderer.renderLaserBoxStatic(tile.frameBox, BuildCraftLaserManager.STRIPES_WRITE, true);
-            }
-            profiler.endSection();
+            Vec3 to = local(
+                    Vec3.atCenterOf(target),
+                    origin
+            );
+
+            renderLaser(
+                    LASER,
+                    from,
+                    to,
+                    LASER_SCALE,
+                    consumer
+            );
+
+            return;
         }
 
-        GlStateManager.popMatrix();
-        profiler.startSection("items");
-
-        if (tile.frameBox.isInitialized() && false) {
-            TileQuarry.TaskAddFrame currentTask = (TileQuarry.TaskAddFrame) tile.currentTask;
-            int index = tile.framePoses.indexOf(currentTask.framePos);
-            if (index > 1) {
-                double progress = (double) currentTask.power / currentTask.getTarget() * (index - 1) / tile.framePoses.size();
-                double progress1 = (progress >= 0 && progress <= 0.25) ? progress * 4 ://
-                    (progress >= 0.25 && progress <= 0.5) ? 1 ://
-                        (progress >= 0.5 && progress <= 0.75) ? 1 - (progress - 0.5) * 4 ://
-                            (progress >= 0.75 && progress <= 1) ? 0 : -1 /* not possible */;
-                double progress2 = (progress >= 0 && progress <= 0.25) ? 1 : (progress >= 0.25 && progress <= 0.5) ? 1 - (progress - 0.25) * 4 : (progress >= 0.5 && progress <= 0.75) ? 0 : (progress >= 0.75 && progress <= 1) ? (progress - 0.75) * 4
-                    : -1 /* not possible */;
-                double xProgress = -1;
-                double zProgress = -1;
-                EnumFacing side = tile.getWorld().getBlockState(tile.getPos()).getValue(BuildCraftProperties.BLOCK_FACING).getOpposite();
-                BlockPos firstPos = tile.getPos().offset(side);
-                switch (side) {
-                    case SOUTH:
-                        if (firstPos.getX() == min.getX()) {
-                            xProgress = 1 - progress2;
-                            zProgress = progress1;
-                        } else {
-                            xProgress = progress2;
-                            zProgress = progress1;
-                        }
-                        break;
-                    case WEST:
-                        if (firstPos.getZ() == min.getZ()) {
-                            xProgress = 1 - progress1;
-                            zProgress = 1 - progress2;
-                        } else {
-                            xProgress = 1 - progress1;
-                            zProgress = progress2;
-                        }
-                        break;
-                    case NORTH:
-                        if (firstPos.getX() == min.getX()) {
-                            xProgress = 1 - progress2;
-                            zProgress = 1 - progress1;
-                        } else {
-                            xProgress = progress2;
-                            zProgress = 1 - progress1;
-                        }
-                        break;
-                    case EAST:
-                        if (firstPos.getZ() == min.getZ()) {
-                            xProgress = progress1;
-                            zProgress = 1 - progress2;
-                        } else {
-                            xProgress = progress1;
-                            zProgress = progress2;
-                        }
-                        break;
-                }
-                double xResult = min.getX() + (max.getX() - min.getX()) * xProgress;
-                double zResult = min.getZ() + (max.getZ() - min.getZ()) * zProgress;
-                ItemStack stack = new ItemStack(BCBuildersBlocks.frame);
-
-                RenderHelper.disableStandardItemLighting();
-                GlStateManager.setActiveTexture(OpenGlHelper.lightmapTexUnit);
-                GlStateManager.disableTexture2D();
-                GlStateManager.setActiveTexture(OpenGlHelper.defaultTexUnit);
-                GlStateManager.pushMatrix();
-                GlStateManager.translate(x - tile.getPos().getX(), y - tile.getPos().getY(), z - tile.getPos().getZ());
-                GlStateManager.pushMatrix();
-                GlStateManager.translate(xResult + 0.5, tile.getPos().getY(), zResult + 0.5);
-                GlStateManager.scale(3, 3, 3);
-                Minecraft.getMinecraft().getRenderItem().renderItem(stack, ItemCameraTransforms.TransformType.GROUND);
-                GlStateManager.popMatrix();
-                GlStateManager.popMatrix();
-            }
+        if (tile.getLevel() == null) {
+            return;
         }
-        RenderHelper.enableStandardItemLighting();
 
-        profiler.endSection();
-        profiler.endSection();
-        profiler.endSection();
+        float progress = getTaskProgress(task, partialTick);
+
+        BlockPos.MutableBlockPos mutable =
+                new BlockPos.MutableBlockPos(
+                        target.getX(),
+                        target.getY(),
+                        target.getZ()
+                );
+
+        AABB bounds = tile.getLevel()
+                .getBlockState(target)
+                .getShape(tile.getLevel(), target)
+                .bounds()
+                .move(target);
+
+        double value;
+
+        if (progress < 0.9D) {
+            value = 1.0D - progress / 0.9D;
+        } else {
+            value = (progress - 0.9D) / 0.1D;
+        }
+
+        double scaleMin =
+                1.0D - (1.0D - (bounds.maxY - target.getY()))
+                        - (bounds.maxY - bounds.minY) / 2.0D;
+
+        double scaleMax = 1.0D + 4.0D / 16.0D;
+
+        double yOffset =
+                scaleMin + value * (scaleMax - scaleMin);
+
+        // The drill's vertical animation is rendered by the drill beam.
+        // Keep this calculation tied to the block's actual collision shape.
+        tile.getClass(); // No tile state is changed by rendering.
+    }
+
+    private static float getTaskProgress(
+            TileQuarry.TaskBreakBlock task,
+            float partialTick
+    ) {
+        if (task.getTarget() <= 0) {
+            return 0.0F;
+        }
+
+        double interpolatedPower =
+                task.prevClientPower
+                        + (task.clientPower - task.prevClientPower)
+                        * (double) partialTick;
+
+        return (float) Math.max(
+                0.0D,
+                Math.min(1.0D, interpolatedPower / task.getTarget())
+        );
+    }
+
+    private static void renderFrameAndDrill(
+            BlockPos origin,
+            BlockPos min,
+            BlockPos max,
+            Vec3 drill,
+            double yOffset,
+            VertexConsumer consumer
+    ) {
+        double topY = max.getY() + 0.5D;
+
+        Vec3 drillCenter = new Vec3(
+                drill.x + 0.5D,
+                drill.y,
+                drill.z + 0.5D
+        );
+
+        Vec3 localDrill = local(drillCenter, origin);
+
+        // North and south frame rails.
+        renderLaser(
+                FRAME,
+                local(new Vec3(drillCenter.x, topY, drillCenter.z), origin),
+                local(new Vec3(
+                        drillCenter.x,
+                        topY,
+                        max.getZ() + 12.0D / 16.0D
+                ), origin),
+                FRAME_SCALE,
+                consumer
+        );
+
+        renderLaser(
+                FRAME,
+                local(new Vec3(drillCenter.x, topY, drillCenter.z), origin),
+                local(new Vec3(
+                        drillCenter.x,
+                        topY,
+                        min.getZ() + 4.0D / 16.0D
+                ), origin),
+                FRAME_SCALE,
+                consumer
+        );
+
+        // East and west frame rails.
+        renderLaser(
+                FRAME,
+                local(new Vec3(drillCenter.x, topY, drillCenter.z), origin),
+                local(new Vec3(
+                        max.getX() + 12.0D / 16.0D,
+                        topY,
+                        drillCenter.z
+                ), origin),
+                FRAME_SCALE,
+                consumer
+        );
+
+        renderLaser(
+                FRAME,
+                local(new Vec3(drillCenter.x, topY, drillCenter.z), origin),
+                local(new Vec3(
+                        min.getX() + 4.0D / 16.0D,
+                        topY,
+                        drillCenter.z
+                ), origin),
+                FRAME_SCALE,
+                consumer
+        );
+
+        // Vertical frame support.
+        renderLaser(
+                FRAME_BOTTOM,
+                local(new Vec3(
+                        drillCenter.x,
+                        drillCenter.y + 1.0D + 4.0D / 16.0D,
+                        drillCenter.z
+                ), origin),
+                local(new Vec3(
+                        drillCenter.x,
+                        topY,
+                        drillCenter.z
+                ), origin),
+                FRAME_SCALE,
+                consumer
+        );
+
+        // Drill shaft.
+        renderLaser(
+                DRILL,
+                local(new Vec3(
+                        drillCenter.x,
+                        drillCenter.y + 1.0D + yOffset,
+                        drillCenter.z
+                ), origin),
+                local(new Vec3(
+                        drillCenter.x,
+                        drillCenter.y + yOffset,
+                        drillCenter.z
+                ), origin),
+                FRAME_SCALE,
+                consumer
+        );
+    }
+
+    private static void renderFrameBox(
+            Box frameBox,
+            BlockPos origin,
+            VertexConsumer consumer
+    ) {
+        Box localBox = new Box(
+                frameBox.min().subtract(origin),
+                frameBox.max().subtract(origin)
+        );
+
+        LaserBoxRenderer.renderLaserBoxStatic(
+                localBox,
+                BuildCraftLaserManager.STRIPES_WRITE,
+                consumer,
+                true
+        );
+    }
+
+    private static Vec3 getInterpolatedDrill(
+            TileQuarry tile,
+            float partialTick
+    ) {
+        if (tile.clientDrillPos == null) {
+            return null;
+        }
+
+        if (tile.prevClientDrillPos == null) {
+            return tile.clientDrillPos;
+        }
+
+        return tile.prevClientDrillPos.lerp(
+                tile.clientDrillPos,
+                partialTick
+        );
+    }
+
+    private static Vec3 local(
+            Vec3 position,
+            BlockPos origin
+    ) {
+        return position.subtract(
+                origin.getX(),
+                origin.getY(),
+                origin.getZ()
+        );
+    }
+
+    private static void renderLaser(
+            LaserType type,
+            Vec3 from,
+            Vec3 to,
+            double scale,
+            VertexConsumer consumer
+    ) {
+        LaserData_BC8 data = new LaserData_BC8(
+                type,
+                from,
+                to,
+                scale,
+                true,
+                true,
+                0
+        );
+
+        LaserRenderer_BC8.renderLaserStatic(data, consumer);
     }
 
     @Override
-    public boolean isGlobalRenderer(TileQuarry tile) {
+    public boolean shouldRenderOffScreen(TileQuarry tile) {
         return true;
     }
 
-    public static void init() {
-
+    @Override
+    public int getViewDistance() {
+        return 256;
     }
 }

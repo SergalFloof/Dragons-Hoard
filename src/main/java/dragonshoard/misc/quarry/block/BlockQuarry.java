@@ -1,108 +1,136 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
 
-package buildcraft.builders.block;
+package dragonshoard.misc.quarry.block;
 
-import java.util.Arrays;
 import java.util.List;
 
 import javax.annotation.Nullable;
 
-import net.minecraft.block.SoundType;
-import net.minecraft.block.material.Material;
-import net.minecraft.block.properties.IProperty;
-import net.minecraft.block.state.IBlockState;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.IBlockAccess;
-import net.minecraft.world.World;
-
 import dragonshoard.api.properties.BuildCraftProperties;
+import dragonshoard.core.block.BlockBCTile_Neptune;
+import dragonshoard.core.block.IBlockWithFacing;
+import dragonshoard.core.util.AdvancementUtil;
+import dragonshoard.misc.quarry.tile.TileQuarry;
+import dragonshoard.registry.BlockEntityReg;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.Property;
 
-import buildcraft.lib.block.BlockBCTile_Neptune;
-import buildcraft.lib.block.IBlockWithFacing;
-import buildcraft.lib.misc.AdvancementUtil;
-import buildcraft.lib.misc.CapUtil;
-import buildcraft.lib.tile.TileBC_Neptune;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
 
-import buildcraft.builders.BCBuildersBlocks;
-import buildcraft.builders.tile.TileQuarry;
+public class BlockQuarry extends BlockBCTile_Neptune
+        implements IBlockWithFacing {
 
-public class BlockQuarry extends BlockBCTile_Neptune implements IBlockWithFacing {
-    private static final ResourceLocation ADVANCEMENT = new ResourceLocation("buildcraftbuilders:shaping_the_world");
+	private static final ResourceLocation ADVANCEMENT =
+	        new ResourceLocation("buildcraftbuilders", "shaping_the_world");
 
-    public BlockQuarry(Material material, String id) {
-        super(material, id);
+    public BlockQuarry(Properties properties, String id) {
+        super(properties, id);
     }
 
     @Override
-    protected void addProperties(List<IProperty<?>> properties) {
+    protected void addProperties(List<Property<?>> properties) {
         super.addProperties(properties);
         properties.addAll(BuildCraftProperties.CONNECTED_MAP.values());
     }
 
-    private boolean isConnected(IBlockAccess world, BlockPos pos, IBlockState state, EnumFacing side) {
-        EnumFacing facing = side;
-        if (Arrays.asList(EnumFacing.HORIZONTALS).contains(facing)) {
-            facing = EnumFacing.getHorizontal(
-                side.getHorizontalIndex() + 2 + state.getValue(getFacingProperty()).getHorizontalIndex());
+    private boolean isConnected(
+            LevelReader level,
+            BlockPos pos,
+            BlockState state,
+            Direction side
+    ) {
+        Direction direction = side;
+
+        if (side.getAxis().isHorizontal()) {
+            Direction facing = state.getValue(getFacingProperty());
+
+            int horizontalIndex =
+                    (side.get2DDataValue()
+                            + 2
+                            + facing.get2DDataValue()) & 3;
+
+            direction = Direction.from2DDataValue(horizontalIndex);
         }
-        TileEntity tile = world.getTileEntity(pos.offset(facing));
-        return tile != null && tile.hasCapability(CapUtil.CAP_ITEMS, facing.getOpposite());
+
+        var neighbour = level.getBlockEntity(pos.relative(direction));
+
+        return neighbour != null
+                && neighbour.getCapability(
+                        ForgeCapabilities.ITEM_HANDLER,
+                        direction.getOpposite()
+                ).isPresent();
     }
 
     @Override
-    public IBlockState getActualState(IBlockState state, IBlockAccess world, BlockPos pos) {
-        for (EnumFacing face : EnumFacing.VALUES) {
-            state =
-                state.withProperty(BuildCraftProperties.CONNECTED_MAP.get(face), isConnected(world, pos, state, face));
+    public BlockState getStateForPlacement(
+            net.minecraft.world.item.context.BlockPlaceContext context
+    ) {
+        return super.getStateForPlacement(context);
+    }
+
+    @Override
+    public void createBlockStateDefinition(
+            StateDefinition.Builder<Block, BlockState> builder
+    ) {
+        super.createBlockStateDefinition(builder);
+
+        for (Property<Boolean> property :
+                BuildCraftProperties.CONNECTED_MAP.values()) {
+            builder.add(property);
         }
-        return state;
+    }
+
+    @Nullable
+    @Override
+    protected TileQuarry createTileEntity(BlockPos pos, BlockState state) {
+        return new TileQuarry(
+                BlockEntityReg.QUARRY.get(),
+                pos,
+                state
+        );
     }
 
     @Override
-    public TileBC_Neptune createTileEntity(World world, IBlockState state) {
-        return new TileQuarry();
-    }
-
-    @Override
-    public boolean canBeRotated(World world, BlockPos pos, IBlockState state) {
+    public boolean canBeRotated(
+            Level level,
+            BlockPos pos,
+            BlockState state
+    ) {
         return false;
     }
 
     @Override
-    public void breakBlock(World world, BlockPos pos, IBlockState state) {
-        TileEntity tile = world.getTileEntity(pos);
-        if (tile instanceof TileQuarry) {
-            for (BlockPos blockPos : ((TileQuarry) tile).framePoses) {
-                if (world.getBlockState(blockPos).getBlock() == BCBuildersBlocks.frame) {
-                    world.setBlockToAir(blockPos);
-                }
-            }
-        }
-        super.breakBlock(world, pos, state);
-    }
-
-    @Override
-    public SoundType getSoundType(IBlockState state, World world, BlockPos pos, @Nullable Entity entity) {
+    public SoundType getSoundType(
+            BlockState state,
+            LevelReader level,
+            BlockPos pos,
+            @Nullable Entity entity
+    ) {
         return SoundType.ANVIL;
     }
 
     @Override
-    public void onBlockPlacedBy(World world, BlockPos pos, IBlockState state, EntityLivingBase placer,
-        ItemStack stack) {
-        super.onBlockPlacedBy(world, pos, state, placer, stack);
-        if (placer instanceof EntityPlayer) {
-            AdvancementUtil.unlockAdvancement((EntityPlayer) placer, ADVANCEMENT);
+    public void setPlacedBy(
+            Level level,
+            BlockPos pos,
+            BlockState state,
+            @Nullable LivingEntity placer,
+            net.minecraft.world.item.ItemStack stack
+    ) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+
+        if (!level.isClientSide && placer instanceof ServerPlayer player) {
+            AdvancementUtil.unlockAdvancement(player, ADVANCEMENT);
         }
     }
 }

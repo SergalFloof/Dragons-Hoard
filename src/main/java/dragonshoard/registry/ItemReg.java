@@ -276,6 +276,12 @@ public final class ItemReg {
 					"marker_path",
 					BlockReg.MARKER_PATH
 					);
+	
+	public static final RegistryObject<Item> QUARRY_FRAME =
+	        registerBlockItem("quarry_frame", BlockReg.QUARRY_FRAME);
+
+	public static final RegistryObject<Item> QUARRY =
+	        registerBlockItem("quarry", BlockReg.QUARRY);
 
 	private static RegistryObject<Item> registerPipeItem(
 			String name,

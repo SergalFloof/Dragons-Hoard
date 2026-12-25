@@ -7,6 +7,7 @@ import dragonshoard.core.tile.TileMarkerVolume;
 import dragonshoard.misc.chunkloader.tile.TileChunkLoader;
 import dragonshoard.misc.pipes.tile.TilePipeHolder;
 import dragonshoard.misc.pump.tile.TilePump;
+import dragonshoard.misc.quarry.tile.TileQuarry;
 import dragonshoard.misc.tank.tile.TileTank;
 import dragonshoard.pistons.util.MultiPistonBlockEntity;
 import net.minecraft.world.level.block.Block;
@@ -71,6 +72,19 @@ public final class BlockEntityReg {
 	                                state
 	                        ),
 	                        BlockReg.PUMP.get()
+	                )
+	        );
+	
+	public static final RegistryObject<BlockEntityType<TileQuarry>> QUARRY =
+	        BLOCK_ENTITIES.register(
+	                "quarry",
+	                () -> createType(
+	                        (pos, state) -> new TileQuarry(
+	                                BlockEntityReg.QUARRY.get(),
+	                                pos,
+	                                state
+	                        ),
+	                        BlockReg.QUARRY.get()
 	                )
 	        );
 	

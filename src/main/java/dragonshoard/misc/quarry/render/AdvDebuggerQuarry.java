@@ -1,8 +1,3 @@
-/*
- * Copyright (c) 2017 SpaceToad and the BuildCraft team
- * This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not
- * distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/
- */
 
 package dragonshoard.misc.quarry.render;
 
@@ -11,25 +6,29 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-import org.lwjgl.opengl.GL11;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 
-import net.minecraft.client.renderer.BufferBuilder;
-import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.util.math.AxisAlignedBB;
-import net.minecraft.util.math.ChunkPos;
-import net.minecraft.util.math.Vec3d;
+import dragonshoard.core.client.render.DetachedRenderer;
+import dragonshoard.core.debug.DebugRenderHelper;
+import dragonshoard.misc.quarry.tile.TileQuarry;
 
-import buildcraft.lib.chunkload.ChunkLoaderManager;
-import buildcraft.lib.client.render.DetachedRenderer;
-import buildcraft.lib.debug.DebugRenderHelper;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
-import buildcraft.builders.tile.TileQuarry;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
-public class AdvDebuggerQuarry implements DetachedRenderer.IDetachedRenderer {
-    private static final int COLOUR_CHUNK = 0x55_99_FF_99;
+@OnlyIn(Dist.CLIENT)
+public class AdvDebuggerQuarry
+        implements DetachedRenderer.IDetachedRenderer {
+
+    private static final int COLOUR_CHUNK = 0x5599FF99;
 
     private final WeakReference<TileQuarry> tileReference;
 
@@ -38,41 +37,72 @@ public class AdvDebuggerQuarry implements DetachedRenderer.IDetachedRenderer {
     }
 
     @Override
-    public void render(EntityPlayer player, float partialTicks) {
+    public void render(
+            Player player,
+            float partialTicks,
+            PoseStack poseStack,
+            MultiBufferSource bufferSource
+    ) {
         TileQuarry tile = tileReference.get();
-        if (tile == null || !tile.frameBox.isInitialized()) {
+
+        if (tile == null
+                || !tile.frameBox.isInitialized()
+                || tile.getLevel() == null
+                || tile.getLevel() != Minecraft.getInstance().level) {
             return;
         }
-        List<ChunkPos> chunkPoses = new ArrayList<>(ChunkLoaderManager.getChunksToLoad(tile));
-        chunkPoses.sort(
-            Comparator.comparingDouble(chunkPos ->
-                -player.getPositionEyes(partialTicks).distanceTo(
-                    new Vec3d(
-                        chunkPos.getXStart() + 0.5 + (chunkPos.getXEnd() - chunkPos.getXStart()) / 2,
-                        player.getPositionEyes(partialTicks).y,
-                        chunkPos.getZStart() + 0.5 + (chunkPos.getZEnd() - chunkPos.getZStart()) / 2
-                    )
-                )
-            )
+
+        Vec3 eyePosition = player.getEyePosition(partialTicks);
+
+        List<ChunkPos> chunks = new ArrayList<>(
+                dragonshoard.core.chunkload.ChunkLoaderManager
+                        .getChunksToLoad(tile)
         );
-        GlStateManager.enableBlend();
-        BufferBuilder bb = Tessellator.getInstance().getBuffer();
-        bb.begin(GL11.GL_QUADS, DefaultVertexFormats.BLOCK);
-        for (ChunkPos chunkPos : chunkPoses) {
-            DebugRenderHelper.renderAABB(
-                bb,
-                new AxisAlignedBB(
-                    chunkPos.getXStart() + 0.5D,
+
+        chunks.sort(
+                Comparator.comparingDouble(
+                        chunk -> -getChunkCenter(chunk, eyePosition)
+                                .distanceToSqr(eyePosition)
+                )
+        );
+
+        VertexConsumer consumer = bufferSource.getBuffer(
+                RenderType.translucent()
+        );
+
+        for (ChunkPos chunk : chunks) {
+            AABB bounds = new AABB(
+                    chunk.getMinBlockX() + 0.5D,
                     tile.frameBox.min().getY() + 0.5D,
-                    chunkPos.getZStart() + 0.5D,
-                    chunkPos.getXEnd() + 0.5D,
+                    chunk.getMinBlockZ() + 0.5D,
+                    chunk.getMaxBlockX() + 0.5D,
                     tile.frameBox.max().getY() + 0.5D,
-                    chunkPos.getZEnd() + 0.5D
-                ),
-                COLOUR_CHUNK
+                    chunk.getMaxBlockZ() + 0.5D
+            );
+
+            DebugRenderHelper.renderAABB(
+                    poseStack,
+                    consumer,
+                    bounds,
+                    COLOUR_CHUNK
             );
         }
-        Tessellator.getInstance().draw();
-        GlStateManager.disableBlend();
+    }
+
+    private static Vec3 getChunkCenter(
+            ChunkPos chunk,
+            Vec3 eyePosition
+    ) {
+        return new Vec3(
+                chunk.getMinBlockX()
+                        + 0.5D
+                        + (chunk.getMaxBlockX()
+                        - chunk.getMinBlockX()) / 2.0D,
+                eyePosition.y,
+                chunk.getMinBlockZ()
+                        + 0.5D
+                        + (chunk.getMaxBlockZ()
+                        - chunk.getMinBlockZ()) / 2.0D
+        );
     }
 }
