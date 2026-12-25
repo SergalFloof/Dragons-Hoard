@@ -1,7 +1,7 @@
 {
-    "parent": "computercraft:block/modem",
+    "parent": "dragons_computers:block/modem",
     "textures": {
-        "front": "computercraft:block/adv_modem_face_on",
-        "back": "computercraft:block/modem_back"
+        "front": "dragons_computers:block/adv_modem_face_on",
+        "back": "dragons_computers:block/modem_back"
     }
 }
