@@ -8,6 +8,7 @@ import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.level.Level;
@@ -158,9 +159,10 @@ public class LaserRenderer_BC8 {
 
     public static void renderLaserDynamic(
             LaserData_BC8 data,
-            VertexConsumer consumer
+            VertexConsumer consumer,
+            PoseStack.Pose pose
     ) {
         LaserCompiledBuffer compiled = COMPILED_DYNAMIC_LASERS.getUnchecked(data);
-        compiled.render(consumer);
+        compiled.render(consumer, pose);
     }
 }
