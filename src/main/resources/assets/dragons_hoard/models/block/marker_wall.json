@@ -1,6 +1,6 @@
 {
-    "parent": "block/torch_wall",
-    "textures": {
-        "torch": "dragons_hoard:block/marker/volume"
-    }
+  "parent": "block/torch_wall",
+  "textures": {
+    "torch": "dragons_hoard:block/marker_volume"
+  }
 }
