@@ -162,7 +162,16 @@ public class TileTank extends TileBC_Neptune
     public boolean tryEmptyContainer(Player player, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
 
+        TankDebug.log("HAND interaction at " + getBlockPos()
+                + ", player=" + player.getName().getString()
+                + ", hand=" + hand
+                + ", side=" + (level == null ? "unknown" : level.isClientSide ? "CLIENT" : "SERVER")
+                + ", held=" + held
+                + ", heldCount=" + held.getCount()
+                + ", tank=" + tank.getContentsString());
+
         if (held.isEmpty()) {
+            TankDebug.log("HAND interaction stopped: empty hand at " + getBlockPos());
             return false;
         }
 
@@ -173,6 +182,15 @@ public class TileTank extends TileBC_Neptune
 
         net.minecraftforge.fluids.capability.IFluidHandlerItem containerHandler =
                 FluidUtil.getFluidHandler(singleContainer).orElse(null);
+
+        TankDebug.log("HAND handler lookup at " + getBlockPos()
+                + ", originalItem=" + held.getItem()
+                + ", singleItem=" + singleContainer
+                + ", handler=" + (containerHandler == null
+                        ? "NONE" : containerHandler.getClass().getName())
+                + ", capabilityPresent=" + singleContainer.getCapability(
+                        ForgeCapabilities.FLUID_HANDLER_ITEM
+                ).isPresent());
 
         if (containerHandler == null) {
             TankDebug.log("HAND transfer skipped at " + getBlockPos()
@@ -581,7 +599,16 @@ public class TileTank extends TileBC_Neptune
             FluidStack toFill = resource.copy();
             toFill.setAmount(remaining);
 
+            boolean validForLocalTank = tile.tank.isFluidValid(0, toFill);
             int accepted = tile.tank.fill(toFill, action);
+
+            TankDebug.log("FILL local tank at " + tile.getBlockPos()
+                    + ", action=" + action
+                    + ", valid=" + validForLocalTank
+                    + ", incoming=" + toFill.getFluid()
+                    + " " + toFill.getAmount() + "mB"
+                    + ", localBefore=" + tile.tank.getContentsString()
+                    + ", accepted=" + accepted + "mB");
 
             if (accepted <= 0) {
                 continue;
