@@ -80,7 +80,9 @@ public class FluidSmoother implements IDebuggable {
     }
 
     public FluidStack getFluidForRender() {
-        if (!(data instanceof _Client client) || client.link == null) {
+        if (!(data instanceof _Client client)
+                || client.link == null
+                || !client.link.hasBeenReceived()) {
             return null;
         }
 
@@ -96,7 +98,9 @@ public class FluidSmoother implements IDebuggable {
     }
 
     public FluidStackInterp getFluidForRender(double partialTicks) {
-        if (!(data instanceof _Client client) || client.link == null) {
+        if (!(data instanceof _Client client)
+                || client.link == null
+                || !client.link.hasBeenReceived()) {
             return null;
         }
 
