@@ -11,12 +11,10 @@ import dragonshoard.core.fluid.FluidSmoother.FluidStackInterp;
 import dragonshoard.misc.tank.debug.TankDebug;
 import dragonshoard.misc.tank.tile.TileTank;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
@@ -118,18 +116,6 @@ public class RenderTank implements BlockEntityRenderer<TileTank> {
         Vec3 min = connectedDown ? MIN_CONNECTED : MIN;
         Vec3 max = connectedUp ? MAX_CONNECTED : MAX;
 
-        Minecraft minecraft = Minecraft.getInstance();
-        Vec3 cameraPosition =
-                minecraft.gameRenderer.getMainCamera().getPosition();
-
-        BlockPos blockPos = tile.getBlockPos();
-
-        double offsetX = blockPos.getX() - cameraPosition.x;
-        double offsetY = blockPos.getY() - cameraPosition.y;
-        double offsetZ = blockPos.getZ() - cameraPosition.z;
-
-        Vec3 renderMin = min.add(offsetX, offsetY, offsetZ);
-        Vec3 renderMax = max.add(offsetX, offsetY, offsetZ);
 
         VertexConsumer builder =
                 bufferSource.getBuffer(RenderType.cutout());
@@ -139,10 +125,11 @@ public class RenderTank implements BlockEntityRenderer<TileTank> {
                 fluid,
                 amount,
                 capacity,
-                renderMin,
-                renderMax,
+                min,
+                max,
                 builder,
-                sideRender
+                sideRender,
+                poseStack.last()
         );
     }
 
