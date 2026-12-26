@@ -24,6 +24,8 @@ import dragonshoard.core.util.data.IdAllocator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -31,6 +33,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidActionResult;
+import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.fml.LogicalSide;
@@ -145,6 +149,53 @@ public class TileTank extends TileBC_Neptune
 
         try {
             balanceTankFluids();
+        } finally {
+            isPlayerInteracting = false;
+        }
+    }
+
+
+    /**
+     * Empties a held fluid container into this tank column.
+     * The tile itself is passed to FluidUtil so connected tanks share capacity.
+     */
+    public boolean tryEmptyContainer(Player player, InteractionHand hand) {
+        ItemStack held = player.getItemInHand(hand);
+
+        if (held.isEmpty()) {
+            return false;
+        }
+
+        TankDebug.log("HAND container transfer attempt at " + getBlockPos()
+                + ", player=" + player.getName().getString()
+                + ", item=" + held
+                + ", tankBefore=" + tank.getContentsString());
+
+        isPlayerInteracting = true;
+
+        try {
+            FluidActionResult transfer = FluidUtil.tryEmptyContainer(
+                    held,
+                    this,
+                    Integer.MAX_VALUE,
+                    player,
+                    true
+            );
+
+            TankDebug.log("HAND container transfer result at " + getBlockPos()
+                    + ", success=" + transfer.isSuccess()
+                    + ", tankAfter=" + tank.getContentsString()
+                    + ", connectedTotal=" + getFluidInTank(0).getAmount()
+                    + "mB, returnedItem=" + transfer.getResult());
+
+            if (!transfer.isSuccess()) {
+                return false;
+            }
+
+            player.setItemInHand(hand, transfer.getResult());
+            balanceTankFluids();
+            setChanged();
+            return true;
         } finally {
             isPlayerInteracting = false;
         }
