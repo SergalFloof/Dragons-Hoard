@@ -1,5 +1,6 @@
 package dragonshoard.misc.quarry.tile;
 
+import dragonshoard.api.core.BCLog;
 import dragonshoard.api.core.EnumPipePart;
 import dragonshoard.api.core.BCDebugging;
 import dragonshoard.api.tiles.IDebuggable;
@@ -301,6 +302,14 @@ public class TileQuarry extends TileBC_Neptune
         BlockPos min = requestedMin;
         BlockPos max = requestedMax;
 
+        BCLog.logger.info(
+                "[quarry.init] initializeFrame at {}: requestedMin={}, requestedMax={}, facing={}.",
+                worldPosition,
+                requestedMin,
+                requestedMax,
+                facing
+        );
+
         if (min == null || max == null) {
             switch (facing.getOpposite()) {
                 case EAST -> {
@@ -365,6 +374,15 @@ public class TileQuarry extends TileBC_Neptune
                         max.getY() - 1,
                         max.getZ() - 1
                 )
+        );
+
+        BCLog.logger.info(
+                "[quarry.init] Final bounds at {}: frameMin={}, frameMax={}, miningMin={}, miningMax={}.",
+                worldPosition,
+                frameBox.min(),
+                frameBox.max(),
+                miningBox.min(),
+                miningBox.max()
         );
 
         boxIterator = null;
