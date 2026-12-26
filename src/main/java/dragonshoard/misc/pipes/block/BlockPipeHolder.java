@@ -81,11 +81,11 @@ public class BlockPipeHolder extends BaseEntityBlock {
         BlockEntity blockEntity = level.getBlockEntity(pos);
 
         if (!(blockEntity instanceof TilePipeHolder pipeHolder)) {
-            return Shapes.block();
+            return CENTER;
         }
 
         if (pipeHolder.getPipe() == null) {
-            return Shapes.block();
+            return CENTER;
         }
 
         VoxelShape result = CENTER;
