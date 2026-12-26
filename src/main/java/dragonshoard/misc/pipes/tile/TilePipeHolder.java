@@ -151,6 +151,10 @@ public class TilePipeHolder extends BlockEntity implements IPipeHolder {
         }
 
         connectionsDirty = true;
+
+        // Pipe data arrives from the server through this NBT load on the client.
+        // Refresh Forge model data so the chunk model can see the newly loaded pipe.
+        requestModelDataUpdate();
     }
 
     private void registerPipeHandlers() {
