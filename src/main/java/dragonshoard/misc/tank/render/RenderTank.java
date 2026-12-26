@@ -1,11 +1,14 @@
-
 package dragonshoard.misc.tank.render;
+
+import java.util.HashMap;
+import java.util.Map;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import dragonshoard.core.client.render.fluid.FluidRenderer;
 import dragonshoard.core.client.render.fluid.FluidSpriteType;
 import dragonshoard.core.fluid.FluidSmoother.FluidStackInterp;
+import dragonshoard.misc.tank.debug.TankDebug;
 import dragonshoard.misc.tank.tile.TileTank;
 
 import net.minecraft.client.Minecraft;
@@ -34,6 +37,9 @@ public class RenderTank implements BlockEntityRenderer<TileTank> {
     private static final Vec3 MAX_CONNECTED =
             new Vec3(0.86D, 1.0D - 1.0E-5D, 0.86D);
 
+    private static final Map<String, String> LAST_RENDER_STATE =
+            new HashMap<>();
+
     public RenderTank(BlockEntityRendererProvider.Context context) {
     }
 
@@ -54,8 +60,7 @@ public class RenderTank implements BlockEntityRenderer<TileTank> {
                 tile.getFluidForRender(partialTicks);
 
         // The smoother can still be at zero on the first frame after a
-        // server update. The client Tank is synchronized with the exact
-        // server contents, so use it until the animated value catches up.
+        // server update. The client Tank mirrors the exact server contents.
         if (fluidForRender == null
                 || fluidForRender.fluid == null
                 || fluidForRender.fluid.isEmpty()
@@ -63,6 +68,9 @@ public class RenderTank implements BlockEntityRenderer<TileTank> {
             FluidStack storedFluid = tile.tank.getFluid();
 
             if (storedFluid.isEmpty()) {
+                logRenderState(tile, "EMPTY; smoother="
+                        + describe(fluidForRender)
+                        + "; clientTank=empty");
                 return;
             }
 
@@ -72,11 +80,30 @@ public class RenderTank implements BlockEntityRenderer<TileTank> {
             );
         }
 
-        Direction[] directions = Direction.values();
+        FluidStack fluid = fluidForRender.fluid;
+        double amount = fluidForRender.amount;
+        double capacity = tile.tank.getCapacity();
 
-        boolean[] sideRender = {
-                true, true, true, true, true, true
-        };
+        var sprite = FluidRenderer.getFluidSprite(
+                FluidSpriteType.STILL,
+                fluid
+        );
+
+        logRenderState(tile,
+                "fluid=" + fluid.getFluid()
+                        + "; amount=" + amount
+                        + "; capacity=" + capacity
+                        + "; sprite=" + (sprite == null ? "NULL" : "OK")
+                        + "; tint=0x" + Integer.toHexString(
+                                net.minecraftforge.client.extensions.common
+                                        .IClientFluidTypeExtensions.of(fluid.getFluid())
+                                        .getTintColor(fluid))
+                        + "; smoother=" + describe(tile.getFluidForRender(partialTicks))
+                        + "; clientTank=" + tile.tank.getContentsString());
+
+        if (sprite == null) {
+            return;
+        }
 
         boolean connectedUp =
                 isFullyConnected(tile, Direction.UP, partialTicks);
@@ -84,8 +111,9 @@ public class RenderTank implements BlockEntityRenderer<TileTank> {
         boolean connectedDown =
                 isFullyConnected(tile, Direction.DOWN, partialTicks);
 
-        sideRender[Direction.DOWN.ordinal()] = !connectedDown;
-        sideRender[Direction.UP.ordinal()] = !connectedUp;
+        boolean[] sideRender = {
+                !connectedDown, true, !connectedUp, true, true, true
+        };
 
         Vec3 min = connectedDown ? MIN_CONNECTED : MIN;
         Vec3 max = connectedUp ? MAX_CONNECTED : MAX;
@@ -108,14 +136,32 @@ public class RenderTank implements BlockEntityRenderer<TileTank> {
 
         FluidRenderer.renderFluid(
                 FluidSpriteType.STILL,
-                fluidForRender.fluid,
-                fluidForRender.amount,
-                tile.tank.getCapacity(),
+                fluid,
+                amount,
+                capacity,
                 renderMin,
                 renderMax,
                 builder,
                 sideRender
         );
+    }
+
+    private static String describe(FluidStackInterp fluid) {
+        if (fluid == null || fluid.fluid == null || fluid.fluid.isEmpty()) {
+            return "empty";
+        }
+
+        return fluid.fluid.getFluid() + "@" + fluid.amount;
+    }
+
+    private static void logRenderState(TileTank tile, String state) {
+        String key = tile.getLevel().dimension().location()
+                + "@" + tile.getBlockPos();
+        String previous = LAST_RENDER_STATE.put(key, state);
+
+        if (!state.equals(previous)) {
+            TankDebug.log("WORLD RENDER " + key + ": " + state);
+        }
     }
 
     private static boolean isFullyConnected(
