@@ -599,6 +599,7 @@ public class TileTank extends TileBC_Neptune
             FluidStack toFill = resource.copy();
             toFill.setAmount(remaining);
 
+            String localBefore = tile.tank.getContentsString();
             boolean validForLocalTank = tile.tank.isFluidValid(0, toFill);
             int accepted = tile.tank.fill(toFill, action);
 
@@ -607,8 +608,9 @@ public class TileTank extends TileBC_Neptune
                     + ", valid=" + validForLocalTank
                     + ", incoming=" + toFill.getFluid()
                     + " " + toFill.getAmount() + "mB"
-                    + ", localBefore=" + tile.tank.getContentsString()
-                    + ", accepted=" + accepted + "mB");
+                    + ", localBefore=" + localBefore
+                    + ", accepted=" + accepted + "mB"
+                    + ", localAfter=" + tile.tank.getContentsString());
 
             if (accepted <= 0) {
                 continue;
