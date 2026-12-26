@@ -33,7 +33,7 @@ public final class BCCoreConfig {
     public static boolean hideFluid;
     public static boolean pumpsConsumeWater;
 
-    public static int markerMaxDistance;
+    public static int markerMaxDistance = 64;
     public static int pumpMaxDistance;
     public static int networkUpdateRate = 10;
 
