@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.common.world.ForgeChunkManager;
 
 public final class ChunkLoaderManager {
-    private static final String MOD_ID = "buildcraft";
+    private static final String MOD_ID = "dragons_hoard";
 
     private static final Map<ServerLevel, Map<BlockPos, Set<ChunkPos>>> LOADED_CHUNKS =
             new HashMap<>();
