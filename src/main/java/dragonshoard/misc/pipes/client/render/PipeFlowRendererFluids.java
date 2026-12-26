@@ -128,6 +128,12 @@ public enum PipeFlowRendererFluids
                     case NORTH -> max = VecUtil.replaceValue(
                             max, Direction.Axis.Z, 0.26D
                     );
+                    case UP -> min = VecUtil.replaceValue(
+                            min, Direction.Axis.Y, 0.26D
+                    );
+                    case DOWN -> max = VecUtil.replaceValue(
+                            max, Direction.Axis.Y, 0.74D
+                    );
                     default -> {
                     }
                 }
