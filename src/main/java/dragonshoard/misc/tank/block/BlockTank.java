@@ -121,8 +121,9 @@ public class BlockTank extends BaseEntityBlock
             return InteractionResult.SUCCESS;
         }
 
-        if (player.isShiftKeyDown()
-                && tank.tryEmptyContainer(player, hand)) {
+        // A fluid container takes priority over opening the GUI.
+        // Ordinary right-clicking with a filled can/bucket should fill the tank.
+        if (tank.tryEmptyContainer(player, hand)) {
             return InteractionResult.CONSUME;
         }
 
