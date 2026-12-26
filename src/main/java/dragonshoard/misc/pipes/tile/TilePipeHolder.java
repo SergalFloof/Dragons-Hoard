@@ -549,6 +549,16 @@ public class TilePipeHolder extends BlockEntity implements IPipeHolder {
             PipePluggable plug = getPluggable(direction);
 
             if (plug != null) {
+                LazyOptional<T> plugHolderCapability =
+                        PipeApi.CAP_PLUG.orEmpty(
+                                capability,
+                                LazyOptional.of(() -> plug)
+                        );
+
+                if (plugHolderCapability.isPresent()) {
+                    return plugHolderCapability;
+                }
+
                 LazyOptional<T> plugCapability =
                         plug.getCapability(capability);
 
@@ -563,12 +573,32 @@ public class TilePipeHolder extends BlockEntity implements IPipeHolder {
         }
 
         if (pipe != null) {
+            LazyOptional<T> pipeHolderCapability =
+                    PipeApi.CAP_PIPE.orEmpty(
+                            capability,
+                            LazyOptional.of(() -> pipe)
+                    );
+
+            if (pipeHolderCapability.isPresent()) {
+                return pipeHolderCapability;
+            }
+
             LazyOptional<T> pipeCapability =
                     pipe.getCapability(capability, direction);
 
             if (pipeCapability.isPresent()) {
                 return pipeCapability;
             }
+        }
+
+        LazyOptional<T> holderCapability =
+                PipeApi.CAP_PIPE_HOLDER.orEmpty(
+                        capability,
+                        LazyOptional.of(() -> this)
+                );
+
+        if (holderCapability.isPresent()) {
+            return holderCapability;
         }
 
         return super.getCapability(capability, direction);
