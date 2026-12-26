@@ -367,7 +367,8 @@ public final class FluidRenderer {
                         face.getStepX(),
                         face.getStepY(),
                         face.getStepZ()
-                );
+                )
+                .endVertex();
     }
 
     public static TextureAtlasSprite getFluidSprite(
