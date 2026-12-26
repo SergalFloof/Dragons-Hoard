@@ -9,6 +9,10 @@ import dragonshoard.api.properties.BuildCraftProperties;
 import dragonshoard.core.block.BlockBCTile_Neptune;
 import dragonshoard.core.block.IBlockWithFacing;
 import dragonshoard.core.util.AdvancementUtil;
+import dragonshoard.core.util.data.Box;
+import dragonshoard.core.marker.VolumeCache;
+import dragonshoard.core.marker.VolumeConnection;
+import dragonshoard.core.marker.VolumeSubCache;
 import dragonshoard.misc.quarry.tile.TileQuarry;
 import dragonshoard.registry.BlockEntityReg;
 
@@ -216,6 +220,28 @@ public class BlockQuarry extends BlockBCTile_Neptune
 
             if (updated != state) {
                 level.setBlock(pos, updated, 3);
+            }
+        }
+
+        if (!level.isClientSide
+                && level.getBlockEntity(pos) instanceof TileQuarry quarry) {
+            VolumeSubCache volumeCache =
+                    VolumeCache.INSTANCE.getSubCache(level);
+
+            for (VolumeConnection connection : volumeCache.getConnections()) {
+                Box area = connection.getBox();
+
+                // The quarry occupies one corner of the marked volume.
+                // Replacing that corner marker does not invalidate the
+                // remaining volume connection.
+                if (area.isInitialized() && area.isCorner(pos)) {
+                    quarry.initializeFrame(
+                            area.min(),
+                            area.max(),
+                            state.getValue(getFacingProperty())
+                    );
+                    break;
+                }
             }
         }
 
