@@ -9,6 +9,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
@@ -147,6 +148,36 @@ public class BlockPipeHolder extends BaseEntityBlock {
             Entity entity
     ) {
         super.entityInside(state, level, pos, entity);
+    }
+
+    @Override
+    public void neighborChanged(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            Block block,
+            BlockPos fromPos,
+            boolean moving
+    ) {
+        super.neighborChanged(
+                state,
+                level,
+                pos,
+                block,
+                fromPos,
+                moving
+        );
+
+        if (level.isClientSide) {
+            return;
+        }
+
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+
+        if (blockEntity instanceof TilePipeHolder pipeHolder
+                && pipeHolder.getPipe() != null) {
+            pipeHolder.getPipe().markForUpdate();
+        }
     }
 
     @Override
