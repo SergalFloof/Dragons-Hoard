@@ -3,6 +3,7 @@ package dragonshoard.core.gui;
 
 import dragonshoard.core.tile.TileBC_Neptune;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.MenuType;
 
 public abstract class ContainerBCTile<T extends TileBC_Neptune>
         extends ContainerBC_Neptune {
@@ -23,7 +24,16 @@ public abstract class ContainerBCTile<T extends TileBC_Neptune>
             int containerId,
             T tile
     ) {
-        super(player, containerId);
+        this(null, player, containerId, tile);
+    }
+
+    protected ContainerBCTile(
+            MenuType<?> menuType,
+            Player player,
+            int containerId,
+            T tile
+    ) {
+        super(menuType, player, containerId);
         this.tile = tile;
 
         if (tile.getLevel() != null && !tile.getLevel().isClientSide) {
