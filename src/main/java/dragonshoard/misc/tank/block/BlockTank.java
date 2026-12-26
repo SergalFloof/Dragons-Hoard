@@ -121,6 +121,11 @@ public class BlockTank extends BaseEntityBlock
             return InteractionResult.SUCCESS;
         }
 
+        if (player.isShiftKeyDown()
+                && tank.tryEmptyContainer(player, hand)) {
+            return InteractionResult.CONSUME;
+        }
+
         if (player instanceof ServerPlayer serverPlayer) {
             TankDebug.log("GUI open requested by " + player.getName().getString()
                     + " at " + pos
