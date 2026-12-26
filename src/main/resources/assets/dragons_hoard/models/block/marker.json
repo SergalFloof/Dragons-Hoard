@@ -1,0 +1,6 @@
+{
+    "parent": "dragons_hoard:block/centeredTorch",
+    "textures": {
+        "torch": "dragons_hoard:block/marker/volume"
+    }
+}

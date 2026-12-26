@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:block/torch_wall",
-  "textures": {
-    "torch": "dragons_hoard:block/marker_path"
-  }
+    "parent": "block/torch_wall",
+    "textures": {
+        "torch": "dragons_hoard:block/marker/path_off"
+    }
 }

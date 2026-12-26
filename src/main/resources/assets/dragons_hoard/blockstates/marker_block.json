@@ -1,0 +1,10 @@
+{
+    "variants": {
+        "facing=up":  { "model": "dragons_hoard:marker" },
+        "facing=down":  { "model": "dragons_hoard:marker", "x": 180 },
+        "facing=east":  { "model": "dragons_hoard:marker", "y": 90, "x": 90 },
+        "facing=south":  { "model": "dragons_hoard:marker", "y": 180, "x": 90 },
+        "facing=west":  { "model": "dragons_hoard:marker", "y": 270, "x": 90 },
+        "facing=north":  { "model": "dragons_hoard:marker", "x": 90 }
+    }
+}
