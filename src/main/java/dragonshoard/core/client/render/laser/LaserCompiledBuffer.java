@@ -4,6 +4,7 @@ package dragonshoard.core.client.render.laser;
 import java.util.Arrays;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -32,7 +33,7 @@ public class LaserCompiledBuffer {
         this.normalData = normalData;
     }
 
-    public void render(VertexConsumer consumer) {
+    public void render(VertexConsumer consumer, PoseStack.Pose pose) {
         for (int i = 0; i < vertices; i++) {
             int doubleIndex = DOUBLE_STRIDE * i;
             int intIndex = INT_STRIDE * i;
@@ -42,9 +43,10 @@ public class LaserCompiledBuffer {
             int lightmap = intData[intIndex + 1];
 
             consumer.vertex(
-                    doubleData[doubleIndex],
-                    doubleData[doubleIndex + 1],
-                    doubleData[doubleIndex + 2]
+                    pose.pose(),
+                    (float) doubleData[doubleIndex],
+                    (float) doubleData[doubleIndex + 1],
+                    (float) doubleData[doubleIndex + 2]
             );
 
             consumer.color(
@@ -65,6 +67,7 @@ public class LaserCompiledBuffer {
             );
 
             consumer.normal(
+                    pose.normal(),
                     normalData[normalIndex],
                     normalData[normalIndex + 1],
                     normalData[normalIndex + 2]
