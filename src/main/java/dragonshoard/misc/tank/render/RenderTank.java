@@ -46,15 +46,30 @@ public class RenderTank implements BlockEntityRenderer<TileTank> {
             int packedLight,
             int packedOverlay
     ) {
+        if (tile.getLevel() == null) {
+            return;
+        }
+
         FluidStackInterp fluidForRender =
                 tile.getFluidForRender(partialTicks);
 
+        // The smoother can still be at zero on the first frame after a
+        // server update. The client Tank is synchronized with the exact
+        // server contents, so use it until the animated value catches up.
         if (fluidForRender == null
                 || fluidForRender.fluid == null
                 || fluidForRender.fluid.isEmpty()
-                || fluidForRender.amount <= 0.0D
-                || tile.getLevel() == null) {
-            return;
+                || fluidForRender.amount <= 0.0D) {
+            FluidStack storedFluid = tile.tank.getFluid();
+
+            if (storedFluid.isEmpty()) {
+                return;
+            }
+
+            fluidForRender = new FluidStackInterp(
+                    storedFluid,
+                    storedFluid.getAmount()
+            );
         }
 
         Direction[] directions = Direction.values();
@@ -133,7 +148,16 @@ public class RenderTank implements BlockEntityRenderer<TileTank> {
                 || otherRender.fluid == null
                 || otherRender.fluid.isEmpty()
                 || otherRender.amount <= 0.0D) {
-            return false;
+            FluidStack storedFluid = otherTank.tank.getFluid();
+
+            if (storedFluid.isEmpty()) {
+                return false;
+            }
+
+            otherRender = new FluidStackInterp(
+                    storedFluid,
+                    storedFluid.getAmount()
+            );
         }
 
         FluidStack otherFluid = otherRender.fluid;
@@ -144,7 +168,20 @@ public class RenderTank implements BlockEntityRenderer<TileTank> {
         if (thisRender == null
                 || thisRender.fluid == null
                 || thisRender.fluid.isEmpty()
-                || !otherFluid.isFluidEqual(thisRender.fluid)) {
+                || thisRender.amount <= 0.0D) {
+            FluidStack storedFluid = thisTank.tank.getFluid();
+
+            if (storedFluid.isEmpty()) {
+                return false;
+            }
+
+            thisRender = new FluidStackInterp(
+                    storedFluid,
+                    storedFluid.getAmount()
+            );
+        }
+
+        if (!otherFluid.isFluidEqual(thisRender.fluid)) {
             return false;
         }
 
