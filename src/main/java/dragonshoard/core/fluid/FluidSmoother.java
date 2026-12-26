@@ -7,11 +7,12 @@ import dragonshoard.api.tiles.IDebuggable;
 import dragonshoard.core.config.BCCoreConfig;
 import dragonshoard.core.network.IPayloadWriter;
 import dragonshoard.core.network.PacketBufferBC;
-import dragonshoard.core.network.cache.BuildCraftObjectCaches;
-import dragonshoard.core.network.cache.NetworkedObjectCache;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.nbt.CompoundTag;
 
 public class FluidSmoother implements IDebuggable {
 
@@ -81,12 +82,12 @@ public class FluidSmoother implements IDebuggable {
 
     public FluidStack getFluidForRender() {
         if (!(data instanceof _Client client)
-                || client.link == null
-                || !client.link.hasBeenReceived()) {
+                || client.fluid == null
+                || client.fluid.isEmpty()) {
             return null;
         }
 
-        FluidStack fluid = client.link.get();
+        FluidStack fluid = client.fluid;
 
         if (fluid == null || fluid.isEmpty()) {
             return null;
@@ -99,12 +100,12 @@ public class FluidSmoother implements IDebuggable {
 
     public FluidStackInterp getFluidForRender(double partialTicks) {
         if (!(data instanceof _Client client)
-                || client.link == null
-                || !client.link.hasBeenReceived()) {
+                || client.fluid == null
+                || client.fluid.isEmpty()) {
             return null;
         }
 
-        FluidStack fluid = client.link.get();
+        FluidStack fluid = client.fluid;
 
         if (fluid == null || fluid.isEmpty()) {
             return null;
@@ -188,12 +189,18 @@ public class FluidSmoother implements IDebuggable {
             buffer.writeInt(sentAmount);
 
             if (hasFluid) {
-                int fluidId = BuildCraftObjectCaches.CACHE_FLUIDS
-                        .server()
-                        .store(fluid);
+                ResourceLocation fluidId =
+                        ForgeRegistries.FLUIDS.getKey(fluid.getFluid());
+
+                if (fluidId == null) {
+                    throw new IllegalStateException(
+                            "Tank contains an unregistered fluid: " + fluid
+                    );
+                }
 
                 buffer.writeBoolean(true);
-                buffer.writeInt(fluidId);
+                buffer.writeResourceLocation(fluidId);
+                buffer.writeNbt(fluid.getTag());
             } else {
                 buffer.writeBoolean(false);
             }
@@ -232,7 +239,7 @@ public class FluidSmoother implements IDebuggable {
         private long lastMessage;
         private long lastMessageMinus1;
 
-        private NetworkedObjectCache<FluidStack>.Link link;
+        private FluidStack fluid = FluidStack.EMPTY;
 
         @Override
         void tick(Level level) {
@@ -260,11 +267,19 @@ public class FluidSmoother implements IDebuggable {
             target = buffer.readInt();
 
             if (buffer.readBoolean()) {
-                link = BuildCraftObjectCaches.CACHE_FLUIDS
-                        .client()
-                        .retrieve(buffer.readInt());
+                ResourceLocation fluidId = buffer.readResourceLocation();
+                var fluidType = ForgeRegistries.FLUIDS.getValue(fluidId);
+
+                if (fluidType == null) {
+                    throw new IllegalStateException(
+                            "Received unknown tank fluid: " + fluidId
+                    );
+                }
+
+                CompoundTag tag = buffer.readNbt();
+                fluid = new FluidStack(fluidType, 1, tag);
             } else {
-                link = null;
+                fluid = FluidStack.EMPTY;
             }
 
             lastMessageMinus1 = lastMessage;
