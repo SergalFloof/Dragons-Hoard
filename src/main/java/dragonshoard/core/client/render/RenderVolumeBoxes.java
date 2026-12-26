@@ -49,7 +49,8 @@ public final class RenderVolumeBoxes implements IDetachedRenderer {
                         connection.getBox(),
                         BuildCraftLaserManager.MARKER_VOLUME_CONNECTED,
                         consumer,
-                        true
+                        true,
+                        poseStack.last()
                 );
             }
         }
@@ -69,7 +70,8 @@ public final class RenderVolumeBoxes implements IDetachedRenderer {
                     volumeBox.box,
                     type,
                     consumer,
-                    false
+                    false,
+                    poseStack.last()
             );
 
             for (Addon addon : volumeBox.addons.values()) {
