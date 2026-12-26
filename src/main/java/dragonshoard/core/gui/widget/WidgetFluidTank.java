@@ -152,9 +152,31 @@ public class WidgetFluidTank
 
         @Override
         public void addToolTips(List<ToolTip> tooltips) {
-            if (contains(gui.mouse)) {
-                tooltips.add(new ToolTip(tank.getContentsString()));
+            if (!contains(gui.mouse)) {
+                return;
             }
+
+            // The client-side Tank instance is not the authoritative fluid
+            // store. Use the amount received by FluidSmoother for the tooltip,
+            // just as the gauge renderer does.
+            FluidStack fluid = smoother.getFluidForRender();
+
+            if (fluid == null || fluid.isEmpty()) {
+                fluid = tank.getFluid();
+            }
+
+            String contents;
+
+            if (fluid == null || fluid.isEmpty()) {
+                contents = "0 / " + tank.getCapacity() + " mB";
+            } else {
+                contents = fluid.getFluid().getFluidType()
+                        .getDescription(fluid).getString()
+                        + " (" + fluid.getAmount()
+                        + " / " + tank.getCapacity() + " mB)";
+            }
+
+            tooltips.add(new ToolTip(contents));
         }
 
         @Override
