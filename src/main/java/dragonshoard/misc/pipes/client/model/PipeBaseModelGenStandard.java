@@ -465,6 +465,13 @@ public enum PipeBaseModelGenStandard implements IPipeBaseModelGen {
     @Override
     public List<BakedQuad> generateCutout(PipeBaseCutoutKey key) {
 
+        // The pipe holder can be tessellated before its tile has a pipe
+        // (for example during chunk rebuilds). DEFAULT_KEY has no definition,
+        // so there is no pipe texture or body to generate yet.
+        if (key.definition == null) {
+            return List.of();
+        }
+
         List<MutableQuad> quads = new ArrayList<>();
 
         TextureAtlasSprite[] spriteArray = getItemSprites(key.definition);
