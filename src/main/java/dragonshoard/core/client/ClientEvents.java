@@ -27,6 +27,8 @@ import dragonshoard.registry.BlockEntityReg;
 import dragonshoard.core.client.model.MutableQuad;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.util.RandomSource;
@@ -36,6 +38,7 @@ import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
 @Mod.EventBusSubscriber(
         modid = DragonsHoard.MOD_ID,
@@ -45,6 +48,16 @@ import net.minecraftforge.fml.common.Mod;
 public final class ClientEvents {
 
     private ClientEvents() {
+    }
+
+    @SubscribeEvent
+    public static void clientSetup(FMLClientSetupEvent event) {
+        // Tank textures contain transparent pixels. Without the cutout layer,
+        // those pixels are rendered as black in the solid block pass.
+        event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(
+                BlockReg.TANK.get(),
+                RenderType.cutout()
+        ));
     }
 
     @SubscribeEvent
