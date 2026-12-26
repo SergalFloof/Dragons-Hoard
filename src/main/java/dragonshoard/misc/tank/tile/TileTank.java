@@ -341,6 +341,15 @@ public class TileTank extends TileBC_Neptune
 
             previous = tile;
         }
+
+        // Balancing can move the newly inserted fluid into a different
+        // block entity. Synchronize every tank in the column so each
+        // renderer receives the fluid and amount it now stores.
+        if (isPlayerInteracting) {
+            for (TileTank tile : tanks) {
+                tile.sendNetworkUpdate(NET_RENDER_DATA);
+            }
+        }
     }
 
     /**
