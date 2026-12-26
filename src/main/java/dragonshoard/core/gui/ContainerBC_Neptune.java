@@ -59,7 +59,15 @@ public abstract class ContainerBC_Neptune extends AbstractContainerMenu {
     }
 
     protected ContainerBC_Neptune(Player player, int containerId) {
-        super((MenuType<?>) null, containerId);
+        this(null, player, containerId);
+    }
+
+    protected ContainerBC_Neptune(
+            MenuType<?> menuType,
+            Player player,
+            int containerId
+    ) {
+        super(menuType, containerId);
         this.player = player;
     }
 
