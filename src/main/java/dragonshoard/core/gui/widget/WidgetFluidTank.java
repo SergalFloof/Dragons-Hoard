@@ -6,6 +6,7 @@ import java.util.List;
 
 import dragonshoard.core.client.render.fluid.FluidGuiRenderer;
 import dragonshoard.core.fluid.Tank;
+import dragonshoard.core.fluid.FluidSmoother;
 import dragonshoard.misc.tank.debug.TankDebug;
 import dragonshoard.core.gui.BuildCraftGui;
 import dragonshoard.core.gui.ContainerBC_Neptune;
@@ -31,13 +32,16 @@ public class WidgetFluidTank
     private static final byte NET_CLICK = 0;
 
     private final Tank tank;
+    private final FluidSmoother smoother;
 
     public WidgetFluidTank(
             ContainerBC_Neptune container,
-            Tank tank
+            Tank tank,
+            FluidSmoother smoother
     ) {
         super(container);
         this.tank = tank;
+        this.smoother = smoother;
     }
 
     @Override
@@ -91,7 +95,7 @@ public class WidgetFluidTank
                 GuiGraphics graphics,
                 float partialTicks
         ) {
-            FluidStack smoothedFluid = tank.getFluidForRender();
+            FluidStack smoothedFluid = smoother.getFluidForRender();
             FluidStack fluid = smoothedFluid;
 
             if (fluid == null || fluid.isEmpty()) {
