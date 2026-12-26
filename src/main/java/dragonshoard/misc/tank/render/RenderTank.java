@@ -132,7 +132,7 @@ public class RenderTank implements BlockEntityRenderer<TileTank> {
         Vec3 renderMax = max.add(offsetX, offsetY, offsetZ);
 
         VertexConsumer builder =
-                bufferSource.getBuffer(RenderType.translucent());
+                bufferSource.getBuffer(RenderType.cutout());
 
         FluidRenderer.renderFluid(
                 FluidSpriteType.STILL,
