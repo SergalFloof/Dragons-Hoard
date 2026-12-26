@@ -5,9 +5,14 @@ import java.util.function.Supplier;
 
 import javax.annotation.Nullable;
 
+import dragonshoard.DragonsHoard;
+import dragonshoard.api.IBuildCraftMod;
 import dragonshoard.api.core.BCLog;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.LogicalSide;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.network.NetworkEvent;
 
@@ -77,21 +82,34 @@ public class MessageUpdateTile {
 
         context.enqueueWork(() -> {
             try {
-                @Nullable ServerPlayer player = context.getSender();
+                Level level;
+                String recipient;
 
-                if (player == null || player.level() == null) {
+                if (context.getDirection().getReceptionSide() == LogicalSide.SERVER) {
+                    @Nullable ServerPlayer player = context.getSender();
+                    if (player == null) {
+                        return;
+                    }
+                    level = player.level();
+                    recipient = player.getGameProfile().getName();
+                } else {
+                    level = Minecraft.getInstance().level;
+                    recipient = "client";
+                }
+
+                if (level == null) {
                     return;
                 }
 
-                BlockEntity tile = player.level().getBlockEntity(message.pos);
+                BlockEntity tile = level.getBlockEntity(message.pos);
 
                 if (tile instanceof IPayloadReceiver receiver) {
                     receiver.receivePayload(context, message.payload);
                 } else {
                     BCLog.logger.warn(
-                            "Dropped message for player "
-                                    + player.getGameProfile().getName()
-                                    + " for tile at "
+                            "Dropped tile update for "
+                                    + recipient
+                                    + " at "
                                     + message.pos
                                     + " (found "
                                     + tile
@@ -106,5 +124,25 @@ public class MessageUpdateTile {
         });
 
         context.setPacketHandled(true);
+    }
+
+    private enum NetworkModule implements IBuildCraftMod {
+        INSTANCE;
+
+        @Override
+        public String getModId() {
+            return DragonsHoard.MOD_ID;
+        }
+    }
+
+    public static void register() {
+        MessageManager.registerMessageClass(
+                NetworkModule.INSTANCE,
+                MessageUpdateTile.class,
+                MessageUpdateTile::encode,
+                MessageUpdateTile::decode,
+                MessageUpdateTile::handle,
+                null
+        );
     }
 }
