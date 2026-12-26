@@ -9,6 +9,7 @@ import dragonshoard.misc.tank.container.ContainerTank;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Inventory;
 
 public class GuiTank extends GuiBC8<ContainerTank> {
 
@@ -39,7 +40,11 @@ public class GuiTank extends GuiBC8<ContainerTank> {
                     64
             );
 
-    public GuiTank(ContainerTank container) {
+    public GuiTank(
+            ContainerTank container,
+            Inventory playerInventory,
+            Component title
+    ) {
         super(container);
 
         xSize = SIZE_X;
