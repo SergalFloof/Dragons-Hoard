@@ -12,6 +12,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 
 import net.minecraftforge.client.model.data.ModelData;
+import net.minecraftforge.client.ChunkRenderTypeSet;
 import dragonshoard.misc.pipes.client.PipeRenderDebug;
 import dragonshoard.misc.pipes.client.PipeSprites;
 import dragonshoard.misc.pipes.client.model.key.PipeModelKey;
@@ -62,6 +63,7 @@ public enum ModelPipe implements BakedModel {
         }
 
         boolean translucent = renderType == RenderType.translucent();
+        boolean allLayers = renderType == null;
 
         List<BakedQuad> quads;
 
@@ -87,6 +89,11 @@ public enum ModelPipe implements BakedModel {
 
         if (translucent) {
             quads = PipeModelCacheAll.getTranslucentModel(tile);
+        } else if (allLayers) {
+            quads = ImmutableList.<BakedQuad>builder()
+                    .addAll(PipeModelCacheAll.getCutoutModel(tile))
+                    .addAll(PipeModelCacheAll.getTranslucentModel(tile))
+                    .build();
         } else {
             quads = PipeModelCacheAll.getCutoutModel(tile);
         }
@@ -98,6 +105,21 @@ public enum ModelPipe implements BakedModel {
             );
         }
         return quads;
+    }
+
+    @Override
+    public ChunkRenderTypeSet getRenderTypes(
+            BlockState state,
+            RandomSource random,
+            ModelData modelData
+    ) {
+        // Pipe textures contain transparent pixels, and coloured pipes also
+        // render a separate translucent overlay. Solid rendering turns the
+        // transparent texture areas black.
+        return ChunkRenderTypeSet.of(
+                RenderType.cutout(),
+                RenderType.translucent()
+        );
     }
 
     @Override
