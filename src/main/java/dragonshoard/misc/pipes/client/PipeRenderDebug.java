@@ -16,7 +16,20 @@ public final class PipeRenderDebug {
 
     public static synchronized void reset() {
         modelCalls = 0;
-        write("=== Pipe render diagnostic ===");
+        try {
+            Path logFile = Minecraft.getInstance().gameDirectory.toPath()
+                    .resolve("logs").resolve("pipe-render-debug.log");
+            Files.createDirectories(logFile.getParent());
+            Files.writeString(
+                    logFile,
+                    "=== Pipe render diagnostic ===" + System.lineSeparator(),
+                    StandardOpenOption.CREATE,
+                    StandardOpenOption.TRUNCATE_EXISTING,
+                    StandardOpenOption.WRITE
+            );
+        } catch (IOException exception) {
+            // Diagnostics must never interrupt rendering.
+        }
     }
 
     public static synchronized boolean shouldLogModelCall() {
