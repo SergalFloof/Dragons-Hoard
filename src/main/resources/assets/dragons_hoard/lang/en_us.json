@@ -369,5 +369,6 @@
   "item.dragons_hoard.pipe_stripes_item": "Stripes Transport Pipe",
   "tooltip.dragons_hoard.pipe_stripes_item": "Moves items according to its stripe configuration.",
   "item.dragons_hoard.pipe_structure": "Structure Pipe",
-  "tooltip.dragons_hoard.pipe_structure": "Supports and connects BuildCraft structures."
+  "tooltip.dragons_hoard.pipe_structure": "Supports and connects BuildCraft structures.",
+  "item.dragons_hoard.pipe_quartz": "Quartz Pipe"
 }
