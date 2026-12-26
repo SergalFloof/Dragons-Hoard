@@ -444,7 +444,7 @@ public final class FluidRegistration {
 
 						@Override
 						public int getTintColor() {
-							return 0xFFFFFFFF;
+							return FluidEntry.this.getColor() | 0xFF000000;
 						}
 					});
 				}
