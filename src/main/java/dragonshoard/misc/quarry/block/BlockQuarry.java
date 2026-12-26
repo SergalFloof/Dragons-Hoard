@@ -5,6 +5,7 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
+import dragonshoard.api.core.BCLog;
 import dragonshoard.api.properties.BuildCraftProperties;
 import dragonshoard.core.block.BlockBCTile_Neptune;
 import dragonshoard.core.block.IBlockWithFacing;
@@ -228,13 +229,40 @@ public class BlockQuarry extends BlockBCTile_Neptune
             VolumeSubCache volumeCache =
                     VolumeCache.INSTANCE.getSubCache(level);
 
+            int connectionCount = 0;
+            boolean matched = false;
+
+            BCLog.logger.info(
+                    "[quarry.init] Placement detected at {}. Checking volume connections.",
+                    pos
+            );
+
             for (VolumeConnection connection : volumeCache.getConnections()) {
+                connectionCount++;
                 Box area = connection.getBox();
+
+                BCLog.logger.info(
+                        "[quarry.init] Connection {}: initialized={}, min={}, max={}, isCorner={}",
+                        connectionCount,
+                        area.isInitialized(),
+                        area.isInitialized() ? area.min() : "uninitialized",
+                        area.isInitialized() ? area.max() : "uninitialized",
+                        area.isInitialized() && area.isCorner(pos)
+                );
 
                 // The quarry occupies one corner of the marked volume.
                 // Replacing that corner marker does not invalidate the
                 // remaining volume connection.
                 if (area.isInitialized() && area.isCorner(pos)) {
+                    matched = true;
+                    BCLog.logger.info(
+                            "[quarry.init] Matched connection {}. Initializing frame with min={} max={} facing={}.",
+                            connectionCount,
+                            area.min(),
+                            area.max(),
+                            state.getValue(getFacingProperty())
+                    );
+
                     quarry.initializeFrame(
                             area.min(),
                             area.max(),
@@ -243,6 +271,12 @@ public class BlockQuarry extends BlockBCTile_Neptune
                     break;
                 }
             }
+
+            BCLog.logger.info(
+                    "[quarry.init] Checked {} volume connection(s). Match found={}.",
+                    connectionCount,
+                    matched
+            );
         }
 
         if (!level.isClientSide && placer instanceof ServerPlayer player) {
