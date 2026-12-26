@@ -1,7 +1,9 @@
 
 package dragonshoard.misc.pipes.core.behaviour;
 
+import dragonshoard.api.pipes.core.IFlowFluid;
 import dragonshoard.api.pipes.core.IPipe;
+import dragonshoard.api.pipes.core.PipeApi;
 import dragonshoard.api.pipes.core.IPipe.ConnectedType;
 import dragonshoard.api.pipes.core.PipeBehaviour;
 import dragonshoard.api.pipes.core.PipeEventFluid;
@@ -29,6 +31,35 @@ public class PipeBehaviourWood extends PipeBehaviourDirectional {
         return face != null && face == getCurrentDir()
                 ? TEX_FILLED
                 : TEX_CLEAR;
+    }
+
+    @Override
+    public void onTick() {
+        super.onTick();
+
+        if (pipe.getHolder().getPipeWorld().isClientSide
+                || !(pipe.getFlow() instanceof IFlowFluid fluidFlow)) {
+            return;
+        }
+
+        Direction extractionSide = getCurrentDir();
+
+        if (extractionSide == null) {
+            return;
+        }
+
+        int transferPerTick = PipeApi.getFluidTransferInfo(
+                pipe.getDefinition()
+        ).transferPerTick;
+
+        if (transferPerTick > 0) {
+            fluidFlow.tryExtractFluid(
+                    transferPerTick,
+                    extractionSide,
+                    null,
+                    false
+            );
+        }
     }
 
     @Override
