@@ -80,6 +80,23 @@ public class FluidSmoother implements IDebuggable {
         }
     }
 
+    /**
+     * Returns the exact fluid amount most recently received from the server.
+     * Unlike getFluidForRender(), this is not interpolated for animation.
+     */
+    public FluidStack getSyncedFluid() {
+        if (!(data instanceof _Client client)
+                || client.fluid == null
+                || client.fluid.isEmpty()
+                || client.target <= 0) {
+            return FluidStack.EMPTY;
+        }
+
+        FluidStack result = client.fluid.copy();
+        result.setAmount(client.target);
+        return result;
+    }
+
     public FluidStack getFluidForRender() {
         if (!(data instanceof _Client client)
                 || client.fluid == null
