@@ -166,35 +166,111 @@ public class TileTank extends TileBC_Neptune
             return false;
         }
 
-        TankDebug.log("HAND container transfer attempt at " + getBlockPos()
+        // Forestry cans are consumable fluid containers. Always operate on a
+        // one-item copy so Forge cannot process the entire held stack at once.
+        ItemStack singleContainer = held.copy();
+        singleContainer.setCount(1);
+
+        net.minecraftforge.fluids.capability.IFluidHandlerItem containerHandler =
+                FluidUtil.getFluidHandler(singleContainer).orElse(null);
+
+        if (containerHandler == null) {
+            TankDebug.log("HAND transfer skipped at " + getBlockPos()
+                    + ": item has no fluid handler, item=" + held);
+            return false;
+        }
+
+        FluidStack contained = containerHandler.drain(
+                Integer.MAX_VALUE,
+                IFluidHandler.FluidAction.SIMULATE
+        );
+
+        if (contained.isEmpty()) {
+            TankDebug.log("HAND transfer skipped at " + getBlockPos()
+                    + ": container is empty, item=" + held);
+            return false;
+        }
+
+        int simulatedFill = fill(
+                contained,
+                IFluidHandler.FluidAction.SIMULATE
+        );
+
+        TankDebug.log("HAND transfer simulation at " + getBlockPos()
                 + ", player=" + player.getName().getString()
                 + ", item=" + held
+                + ", fluid=" + contained.getFluid()
+                + ", containerAmount=" + contained.getAmount() + "mB"
+                + ", tankCanAccept=" + simulatedFill + "mB"
                 + ", tankBefore=" + tank.getContentsString());
+
+        // Do not consume a can unless the tank accepts all of its contents.
+        if (simulatedFill != contained.getAmount()) {
+            TankDebug.log("HAND transfer rejected at " + getBlockPos()
+                    + ": tank cannot accept the complete can.");
+            return false;
+        }
 
         isPlayerInteracting = true;
 
         try {
-            FluidActionResult transfer = FluidUtil.tryEmptyContainer(
-                    held,
-                    this,
-                    Integer.MAX_VALUE,
-                    player,
-                    true
+            int accepted = fill(
+                    contained,
+                    IFluidHandler.FluidAction.EXECUTE
             );
 
-            TankDebug.log("HAND container transfer result at " + getBlockPos()
-                    + ", success=" + transfer.isSuccess()
-                    + ", tankAfter=" + tank.getContentsString()
-                    + ", connectedTotal=" + getFluidInTank(0).getAmount()
-                    + "mB, returnedItem=" + transfer.getResult());
-
-            if (!transfer.isSuccess()) {
+            if (accepted != contained.getAmount()) {
+                TankDebug.log("HAND transfer failed at " + getBlockPos()
+                        + ": execute accepted " + accepted + "mB of "
+                        + contained.getAmount() + "mB.");
                 return false;
             }
 
-            player.setItemInHand(hand, transfer.getResult());
+            FluidStack drained = containerHandler.drain(
+                    accepted,
+                    IFluidHandler.FluidAction.EXECUTE
+            );
+
+            if (drained.getAmount() != accepted) {
+                TankDebug.log("HAND transfer mismatch at " + getBlockPos()
+                        + ": tank accepted " + accepted + "mB but can drained "
+                        + drained.getAmount() + "mB.");
+                return false;
+            }
+
+            ItemStack returnedContainer = containerHandler.getContainer();
+            ItemStack remainingHeld = held.copy();
+
+            if (player.getAbilities().instabuild) {
+                // Creative players keep their original can.
+                player.setItemInHand(hand, held);
+            } else {
+                remainingHeld.shrink(1);
+
+                if (!returnedContainer.isEmpty()) {
+                    returnedContainer.setCount(1);
+
+                    if (remainingHeld.isEmpty()) {
+                        player.setItemInHand(hand, returnedContainer);
+                    } else {
+                        player.setItemInHand(hand, remainingHeld);
+                        if (!player.getInventory().add(returnedContainer)) {
+                            player.drop(returnedContainer, false);
+                        }
+                    }
+                } else {
+                    player.setItemInHand(hand, remainingHeld);
+                }
+            }
+
             balanceTankFluids();
             setChanged();
+
+            TankDebug.log("HAND transfer success at " + getBlockPos()
+                    + ", transferred=" + accepted + "mB"
+                    + ", tankAfter=" + tank.getContentsString()
+                    + ", connectedTotal=" + getFluidInTank(0).getAmount()
+                    + "mB, returnedItem=" + returnedContainer);
             return true;
         } finally {
             isPlayerInteracting = false;
