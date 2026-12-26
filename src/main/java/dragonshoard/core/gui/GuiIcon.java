@@ -359,25 +359,21 @@ public class GuiIcon implements ISimpleDrawable {
 
         var pose = graphics.pose().last().pose();
         VertexConsumer buffer = graphics.bufferSource()
-                .getBuffer(RenderType.text(raw.location));
+                .getBuffer(RenderType.guiTextured(raw.location));
 
         buffer.vertex(pose, (float) x1, (float) y1, 0)
-                .color(255, 255, 255, 255)
                 .uv((float) u1, (float) v1)
                 .endVertex();
 
         buffer.vertex(pose, (float) x2, (float) y2, 0)
-                .color(255, 255, 255, 255)
                 .uv((float) u2, (float) v2)
                 .endVertex();
 
         buffer.vertex(pose, (float) x3, (float) y3, 0)
-                .color(255, 255, 255, 255)
                 .uv((float) u3, (float) v3)
                 .endVertex();
 
         buffer.vertex(pose, (float) x4, (float) y4, 0)
-                .color(255, 255, 255, 255)
                 .uv((float) u4, (float) v4)
                 .endVertex();
 
