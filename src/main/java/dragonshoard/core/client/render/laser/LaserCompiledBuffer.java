@@ -33,6 +33,48 @@ public class LaserCompiledBuffer {
         this.normalData = normalData;
     }
 
+    public void render(VertexConsumer consumer) {
+        for (int i = 0; i < vertices; i++) {
+            int doubleIndex = DOUBLE_STRIDE * i;
+            int intIndex = INT_STRIDE * i;
+            int normalIndex = NORMAL_STRIDE * i;
+
+            int color = intData[intIndex];
+            int lightmap = intData[intIndex + 1];
+
+            consumer.vertex(
+                    doubleData[doubleIndex],
+                    doubleData[doubleIndex + 1],
+                    doubleData[doubleIndex + 2]
+            );
+
+            consumer.color(
+                    color & 0xFF,
+                    color >> 8 & 0xFF,
+                    color >> 16 & 0xFF,
+                    color >> 24 & 0xFF
+            );
+
+            consumer.uv(
+                    (float) doubleData[doubleIndex + 3],
+                    (float) doubleData[doubleIndex + 4]
+            );
+
+            consumer.uv2(
+                    lightmap >> 16 & 0xFFFF,
+                    lightmap & 0xFFFF
+            );
+
+            consumer.normal(
+                    normalData[normalIndex],
+                    normalData[normalIndex + 1],
+                    normalData[normalIndex + 2]
+            );
+
+            consumer.endVertex();
+        }
+    }
+
     public void render(VertexConsumer consumer, PoseStack.Pose pose) {
         for (int i = 0; i < vertices; i++) {
             int doubleIndex = DOUBLE_STRIDE * i;
