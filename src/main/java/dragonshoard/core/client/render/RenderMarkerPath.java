@@ -78,13 +78,14 @@ public final class RenderMarkerPath implements IDetachedRenderer {
                 bufferSource.getBuffer(RenderType.translucent());
 
         for (PathConnection connection : cache.getConnections()) {
-            renderConnection(connection, consumer);
+            renderConnection(connection, consumer, poseStack.last());
         }
     }
 
     private static void renderConnection(
             PathConnection connection,
-            VertexConsumer consumer
+            VertexConsumer consumer,
+            com.mojang.blaze3d.vertex.PoseStack.Pose pose
     ) {
         var positions = connection.getMarkerPositions();
 
@@ -96,14 +97,15 @@ public final class RenderMarkerPath implements IDetachedRenderer {
             Vec3 from = Vec3.atCenterOf(positions.get(i));
             Vec3 to = Vec3.atCenterOf(positions.get(i + 1));
 
-            renderLaser(from, to, consumer);
+            renderLaser(from, to, consumer, pose);
         }
     }
 
     private static void renderLaser(
             Vec3 from,
             Vec3 to,
-            VertexConsumer consumer
+            VertexConsumer consumer,
+            com.mojang.blaze3d.vertex.PoseStack.Pose pose
     ) {
         Vec3 direction = to.subtract(from).normalize();
 
@@ -122,6 +124,6 @@ public final class RenderMarkerPath implements IDetachedRenderer {
                 RENDER_SCALE
         );
 
-        LaserRenderer_BC8.renderLaserStatic(data, consumer);
+        LaserRenderer_BC8.renderLaserDynamic(data, consumer, pose);
     }
 }
