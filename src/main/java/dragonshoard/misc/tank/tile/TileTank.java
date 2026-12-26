@@ -429,6 +429,10 @@ public class TileTank extends TileBC_Neptune
 
             if (!current.isEmpty()
                     && !current.isFluidEqual(resource)) {
+                TankDebug.log("FILL rejected: fluid mismatch at "
+                        + tile.getBlockPos()
+                        + ", existing=" + current.getFluid()
+                        + ", incoming=" + resource.getFluid());
                 return 0;
             }
         }
