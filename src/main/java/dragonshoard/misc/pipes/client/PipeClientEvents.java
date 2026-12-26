@@ -6,7 +6,6 @@ import dragonshoard.misc.facades.client.model.plug.ModelFacadeItem;
 import dragonshoard.misc.facades.item.ItemPluggableFacade;
 import dragonshoard.api.pipes.core.PipeDefinition;
 import dragonshoard.misc.pipes.client.model.ModelPipe;
-import dragonshoard.misc.pipes.client.PipeRenderDebug;
 import dragonshoard.misc.pipes.client.model.PipeBaseModelGenStandard;
 import dragonshoard.misc.pipes.client.model.PipeModelCacheAll;
 import dragonshoard.misc.pipes.client.model.ModelPipeItem;
