@@ -6,6 +6,7 @@ import dragonshoard.misc.facades.client.model.plug.ModelFacadeItem;
 import dragonshoard.misc.facades.item.ItemPluggableFacade;
 import dragonshoard.api.pipes.core.PipeDefinition;
 import dragonshoard.misc.pipes.client.model.ModelPipe;
+import dragonshoard.misc.pipes.client.PipeRenderDebug;
 import dragonshoard.misc.pipes.client.model.PipeBaseModelGenStandard;
 import dragonshoard.misc.pipes.client.model.PipeModelCacheAll;
 import dragonshoard.misc.pipes.client.model.ModelPipeItem;
@@ -142,6 +143,7 @@ public final class PipeClientEvents {
     public static void onModifyBakingResult(
             ModelEvent.ModifyBakingResult event
     ) {
+        PipeRenderDebug.reset();
         var models = event.getModels();
 
         ResourceLocation blockId =
@@ -153,7 +155,19 @@ public final class PipeClientEvents {
                             .stateToModelLocation(
                                     BlockReg.PIPE_HOLDER.get().defaultBlockState()
                             );
+            var previousModel = models.get(blockModel);
+            PipeRenderDebug.log(
+                    "BAKE blockKey=" + blockModel
+                            + ", presentBefore=" + (previousModel != null)
+                            + ", previousClass=" + (previousModel == null
+                                    ? "<null>" : previousModel.getClass().getName())
+            );
             models.put(blockModel, ModelPipe.INSTANCE);
+            PipeRenderDebug.log(
+                    "BAKE blockKeyAfter=" + blockModel
+                            + ", presentAfter=" + (models.get(blockModel) == ModelPipe.INSTANCE)
+                            + ", totalModels=" + models.size()
+            );
         }
 
         for (var entry : ItemReg.ITEMS.getEntries()) {
