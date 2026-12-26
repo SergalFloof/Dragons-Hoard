@@ -24,7 +24,7 @@ public class ContainerTank extends ContainerBCTile<TileTank> {
         addFullPlayerInventory(8, 99);
 
         widgetTank = addWidget(
-                new WidgetFluidTank(this, tank.tank)
+                new WidgetFluidTank(this, tank.tank, tank.smoothedTank)
         );
     }
 
