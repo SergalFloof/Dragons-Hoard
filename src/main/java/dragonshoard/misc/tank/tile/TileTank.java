@@ -12,6 +12,7 @@ import dragonshoard.api.core.EnumPipePart;
 import dragonshoard.api.core.IFluidFilter;
 import dragonshoard.api.core.IFluidHandlerAdv;
 import dragonshoard.api.tiles.IDebuggable;
+import dragonshoard.misc.tank.debug.TankDebug;
 
 import dragonshoard.core.fluid.FluidSmoother;
 import dragonshoard.core.fluid.FluidSmoother.FluidStackInterp;
@@ -404,10 +405,24 @@ public class TileTank extends TileBC_Neptune
             IFluidHandler.FluidAction action
     ) {
         if (resource == null || resource.isEmpty()) {
+            TankDebug.log("FILL rejected: empty resource at " + getBlockPos()
+                    + ", action=" + action);
             return 0;
         }
 
+        int beforeAmount = tank.getFluidAmount();
+        String beforeFluid = tank.getFluid().isEmpty()
+                ? "empty"
+                : tank.getFluid().getFluid().toString();
         List<TileTank> tanks = getConnectedTanks();
+
+        TankDebug.log("FILL request at " + getBlockPos()
+                + ", side=" + (level == null ? "unknown" : level.isClientSide ? "CLIENT" : "SERVER")
+                + ", action=" + action
+                + ", incoming=" + resource.getFluid()
+                + ", requested=" + resource.getAmount() + "mB"
+                + ", localBefore=" + beforeFluid + " " + beforeAmount + "mB"
+                + ", connectedTanks=" + tanks.size());
 
         for (TileTank tile : tanks) {
             FluidStack current = tile.tank.getFluid();
@@ -450,6 +465,13 @@ public class TileTank extends TileBC_Neptune
             }
         }
 
+        TankDebug.log("FILL result at " + getBlockPos()
+                + ", action=" + action
+                + ", accepted=" + filled + "mB"
+                + ", localAfter=" + (tank.getFluid().isEmpty()
+                        ? "empty" : tank.getFluid().getFluid().toString())
+                + " " + tank.getFluidAmount() + "mB"
+                + ", connectedTotal=" + getFluidInTank(0).getAmount() + "mB");
         return filled;
     }
 
@@ -592,6 +614,12 @@ public class TileTank extends TileBC_Neptune
                 smoothedTank.resetSmoothing(getLevel());
             } else if (id == NET_FLUID_DELTA) {
                 smoothedTank.handleMessage(getLevel(), buffer);
+                FluidStack renderFluid = smoothedTank.getFluidForRender();
+                TankDebug.log("CLIENT received fluid sync at " + getBlockPos()
+                        + ", fluid=" + (renderFluid == null || renderFluid.isEmpty()
+                                ? "empty" : renderFluid.getFluid().toString())
+                        + ", amount=" + (renderFluid == null ? 0 : renderFluid.getAmount())
+                        + "mB, localTank=" + tank.getFluidAmount() + "mB");
             }
         }
     }
