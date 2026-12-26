@@ -1,7 +1,5 @@
 package dragonshoard.core.marker;
 
-import dragonshoard.core.marker.MarkerCache;
-
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 
