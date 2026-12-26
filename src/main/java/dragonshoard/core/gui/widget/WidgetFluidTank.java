@@ -156,14 +156,9 @@ public class WidgetFluidTank
                 return;
             }
 
-            // The client-side Tank instance is not the authoritative fluid
-            // store. Use the amount received by FluidSmoother for the tooltip,
-            // just as the gauge renderer does.
-            FluidStack fluid = smoother.getFluidForRender();
-
-            if (fluid == null || fluid.isEmpty()) {
-                fluid = tank.getFluid();
-            }
+            // The client Tank is kept synchronized with the exact server
+            // contents. Use it for values; the smoother is only for animation.
+            FluidStack fluid = tank.getFluid();
 
             String contents;
 
