@@ -7,6 +7,7 @@ import dragonshoard.api.pipes.core.PipeApi;
 import dragonshoard.api.pipes.core.PipeDefinition;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -44,6 +45,11 @@ public class ItemPipeHolder extends BlockItem implements IItemPipe {
     }
 
     @Override
+    public String getDescriptionId() {
+        return "item." + BuiltInRegistries.ITEM.getKey(this);
+    }
+
+    @Override
     public PipeDefinition getDefinition() {
         return definition;
     }
@@ -56,6 +62,10 @@ public class ItemPipeHolder extends BlockItem implements IItemPipe {
             TooltipFlag flag
     ) {
         super.appendHoverText(stack, level, tooltip, flag);
+
+        tooltip.add(Component.translatable(
+                "tooltip.dragons_hoard." + definition.identifier.getPath()
+        ).withStyle(ChatFormatting.GRAY));
 
         if (definition.flowType == PipeApi.flowFluids) {
             PipeApi.FluidTransferInfo info =
