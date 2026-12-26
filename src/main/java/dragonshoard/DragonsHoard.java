@@ -21,6 +21,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import dragonshoard.core.network.MessageContainer;
 import dragonshoard.core.network.MessageManager;
 import dragonshoard.core.network.MessageMarker;
+import dragonshoard.core.network.MessageUpdateTile;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.common.MinecraftForge;
