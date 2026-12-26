@@ -113,13 +113,22 @@ public class BlockTank extends BaseEntityBlock
             InteractionHand hand,
             BlockHitResult hit
     ) {
-        if (!(level.getBlockEntity(pos) instanceof TileTank tank)) {
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+        if (!(blockEntity instanceof TileTank tank)) {
+            TankDebug.log("BLOCK use found no TileTank at " + pos
+                    + ", blockEntity=" + blockEntity);
             return InteractionResult.PASS;
         }
 
         if (level.isClientSide) {
             return InteractionResult.SUCCESS;
         }
+
+        TankDebug.log("BLOCK use at " + pos
+                + ", player=" + player.getName().getString()
+                + ", hand=" + hand
+                + ", held=" + player.getItemInHand(hand)
+                + ", tank=" + tank.tank.getContentsString());
 
         // A fluid container takes priority over opening the GUI.
         // Ordinary right-clicking with a filled can/bucket should fill the tank.
