@@ -18,6 +18,10 @@ import dragonshoard.registry.CreativeTabs;
 import dragonshoard.registry.FacadeItems;
 import net.minecraft.core.registries.BuiltInRegistries;
 //import dragonshoard.registry.Particles;
+import dragonshoard.core.network.MessageContainer;
+import dragonshoard.core.network.MessageManager;
+import dragonshoard.core.network.MessageMarker;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -32,6 +36,10 @@ import net.minecraftforge.fml.config.ModConfig;
 public class DragonsHoard {
 
     public static final String MOD_ID = "dragons_hoard";
+    
+    private void commonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(MessageManager::fmlPostInit);
+    }
 
    
 
@@ -59,6 +67,14 @@ public class DragonsHoard {
         MarkerCache.registerCache(VolumeCache.INSTANCE);
         MarkerCache.registerCache(PathCache.INSTANCE);
         MarkerCache.postInit();
+        
+     // Register BuildCraft network messages.
+        MessageMarker.register();
+        MessageContainer.register();
+
+        // Finalize network channels during common setup.
+        modEventBus.addListener(this::commonSetup);
+        
         
      // Initialize BuildCraft pipe APIs and definitions.
         PipeSystem.initialize();

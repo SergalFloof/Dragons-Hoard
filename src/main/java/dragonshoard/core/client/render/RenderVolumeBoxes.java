@@ -9,6 +9,8 @@ import dragonshoard.core.marker.volume.Addon;
 import dragonshoard.core.marker.volume.ClientVolumeBoxes;
 import dragonshoard.core.marker.volume.IFastAddonRenderer;
 import dragonshoard.core.marker.volume.Lock;
+import dragonshoard.core.marker.VolumeCache;
+import dragonshoard.core.marker.VolumeConnection;
 
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -36,6 +38,21 @@ public final class RenderVolumeBoxes implements IDetachedRenderer {
     ) {
         VertexConsumer consumer =
                 bufferSource.getBuffer(RenderType.translucent());
+        
+        if (net.minecraft.client.Minecraft.getInstance().level != null) {
+            var level = net.minecraft.client.Minecraft.getInstance().level;
+
+            for (VolumeConnection connection :
+                    VolumeCache.INSTANCE.getSubCache(level).getConnections()) {
+
+                LaserBoxRenderer.renderLaserBoxDynamic(
+                        connection.getBox(),
+                        BuildCraftLaserManager.MARKER_VOLUME_CONNECTED,
+                        consumer,
+                        true
+                );
+            }
+        }
 
         ClientVolumeBoxes.INSTANCE.volumeBoxes.forEach(volumeBox -> {
             var type = volumeBox.isEditingBy(player)

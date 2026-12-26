@@ -5,10 +5,13 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.function.Supplier;
 
+import dragonshoard.DragonsHoard;
+import dragonshoard.api.IBuildCraftMod;
 import dragonshoard.api.core.BCLog;
 import dragonshoard.core.marker.MarkerCache;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.NetworkEvent;
 
 public class MessageMarker {
@@ -130,5 +133,25 @@ public class MessageMarker {
         });
 
         context.setPacketHandled(true);
+    }
+    
+    private enum NetworkModule implements IBuildCraftMod {
+        INSTANCE;
+
+        @Override
+        public String getModId() {
+            return DragonsHoard.MOD_ID;
+        }
+    }
+
+    public static void register() {
+        MessageManager.registerMessageClass(
+                NetworkModule.INSTANCE,
+                MessageMarker.class,
+                MessageMarker::encode,
+                MessageMarker::decode,
+                MessageMarker::handle,
+                NetworkDirection.PLAY_TO_CLIENT
+        );
     }
 }

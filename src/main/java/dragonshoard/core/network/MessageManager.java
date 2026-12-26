@@ -60,7 +60,7 @@ public final class MessageManager {
             this.module = module;
 
             ResourceLocation channelId =
-                    new ResourceLocation(module.getModId(), "main");
+                    new ResourceLocation(module.getModId(), "second");
 
             this.channel = NetworkRegistry.newSimpleChannel(
                     channelId,
