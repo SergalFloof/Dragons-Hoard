@@ -4,6 +4,7 @@ package dragonshoard.misc.tank.container;
 import dragonshoard.core.gui.ContainerBCTile;
 import dragonshoard.core.gui.widget.WidgetFluidTank;
 import dragonshoard.misc.tank.tile.TileTank;
+import dragonshoard.misc.tank.menu.TankMenus;
 
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
@@ -27,7 +28,7 @@ public class ContainerTank extends ContainerBCTile<TileTank> {
     }
 
     public ContainerTank(int containerId, Player player, TileTank tank) {
-        super(player, containerId, tank);
+        super(TankMenus.TANK.get(), player, containerId, tank);
 
         addFullPlayerInventory(8, 99);
 
