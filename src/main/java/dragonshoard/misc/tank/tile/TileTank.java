@@ -783,6 +783,12 @@ public class TileTank extends TileBC_Neptune
                 smoothedTank.resetSmoothing(getLevel());
             } else if (id == NET_FLUID_DELTA) {
                 smoothedTank.handleMessage(getLevel(), buffer);
+
+                // Keep the client FluidTank mirror authoritative as well.
+                // The smoother's render amount is interpolated, so copy its
+                // exact server target rather than the animated amount.
+                tank.setFluid(smoothedTank.getSyncedFluid());
+
                 FluidStack renderFluid = smoothedTank.getFluidForRender();
                 TankDebug.log("CLIENT received fluid sync at " + getBlockPos()
                         + ", fluid=" + (renderFluid == null || renderFluid.isEmpty()
