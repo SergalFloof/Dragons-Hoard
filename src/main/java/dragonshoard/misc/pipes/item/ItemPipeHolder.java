@@ -61,7 +61,7 @@ public class ItemPipeHolder extends BlockItem implements IItemPipe {
         }
 
         Level level = context.getLevel();
-        BlockPos pos = context.getClickedPos();
+        BlockPos pos = context.getPlacementPos();
         BlockEntity blockEntity = level.getBlockEntity(pos);
 
         if (!(blockEntity instanceof TilePipeHolder holder)
