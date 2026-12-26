@@ -241,23 +241,35 @@ public class BlockQuarry extends BlockBCTile_Neptune
                 connectionCount++;
                 Box area = connection.getBox();
 
+                Direction adjacentCorner = null;
+
+                if (area.isInitialized()) {
+                    for (Direction direction : Direction.values()) {
+                        if (area.isCorner(pos.relative(direction))) {
+                            adjacentCorner = direction;
+                            break;
+                        }
+                    }
+                }
+
                 BCLog.logger.info(
-                        "[quarry.init] Connection {}: initialized={}, min={}, max={}, isCorner={}",
+                        "[quarry.init] Connection {}: initialized={}, min={}, max={}, quarryAdjacentToCorner={}",
                         connectionCount,
                         area.isInitialized(),
                         area.isInitialized() ? area.min() : "uninitialized",
                         area.isInitialized() ? area.max() : "uninitialized",
-                        area.isInitialized() && area.isCorner(pos)
+                        adjacentCorner
                 );
 
-                // The quarry occupies one corner of the marked volume.
-                // Replacing that corner marker does not invalidate the
-                // remaining volume connection.
-                if (area.isInitialized() && area.isCorner(pos)) {
+                // The quarry is placed directly beside a corner of the
+                // volume, not on the marker's exact block position.
+                if (adjacentCorner != null) {
                     matched = true;
                     BCLog.logger.info(
-                            "[quarry.init] Matched connection {}. Initializing frame with min={} max={} facing={}.",
+                            "[quarry.init] Matched connection {} beside corner {} (direction {}). Initializing frame with min={} max={} facing={}.",
                             connectionCount,
+                            pos.relative(adjacentCorner),
+                            adjacentCorner,
                             area.min(),
                             area.max(),
                             state.getValue(getFacingProperty())
