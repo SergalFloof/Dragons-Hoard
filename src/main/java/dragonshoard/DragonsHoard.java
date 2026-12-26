@@ -4,6 +4,7 @@ import dragonshoard.arboretum.Arboretum;
 import dragonshoard.computers.DragonsComputers;
 import dragonshoard.config.Configurations;
 import dragonshoard.core.marker.MarkerCache;
+import dragonshoard.core.marker.MarkerCacheEvents;
 import dragonshoard.core.marker.PathCache;
 import dragonshoard.core.marker.VolumeCache;
 import dragonshoard.misc.chunkloader.event.ChunkLoaderEvents;
@@ -68,6 +69,7 @@ public class DragonsHoard {
         MarkerCache.registerCache(VolumeCache.INSTANCE);
         MarkerCache.registerCache(PathCache.INSTANCE);
         MarkerCache.postInit();
+        MinecraftForge.EVENT_BUS.register(new MarkerCacheEvents());
         
      // Register BuildCraft network messages.
         MessageMarker.register();
