@@ -80,7 +80,7 @@ public final class RenderMarkerVolume implements IDetachedRenderer {
                         continue;
                     }
 
-                    renderMarker(marker, consumer);
+                    renderMarker(marker, consumer, poseStack.last());
                 }
             }
         }
@@ -88,7 +88,8 @@ public final class RenderMarkerVolume implements IDetachedRenderer {
 
     private static void renderMarker(
             TileMarkerVolume marker,
-            com.mojang.blaze3d.vertex.VertexConsumer consumer
+            com.mojang.blaze3d.vertex.VertexConsumer consumer,
+            PoseStack.Pose pose
     ) {
         var volume = marker.getCurrentConnection();
 
@@ -109,7 +110,7 @@ public final class RenderMarkerVolume implements IDetachedRenderer {
                     face.getStepZ() * dragonshoard.core.config.BCCoreConfig.markerMaxDistance
             );
 
-            renderLaser(start, end, face, consumer);
+            renderLaser(start, end, face, consumer, pose);
         }
     }
 
@@ -117,7 +118,8 @@ public final class RenderMarkerVolume implements IDetachedRenderer {
             Vec3 start,
             Vec3 end,
             Direction face,
-            com.mojang.blaze3d.vertex.VertexConsumer consumer
+            com.mojang.blaze3d.vertex.VertexConsumer consumer,
+            PoseStack.Pose pose
     ) {
         Direction positive = switch (face.getAxis()) {
             case X -> Direction.EAST;
@@ -145,7 +147,7 @@ public final class RenderMarkerVolume implements IDetachedRenderer {
                 SCALE
         );
 
-        LaserRenderer_BC8.renderLaserStatic(data, consumer);
+        LaserRenderer_BC8.renderLaserDynamic(data, consumer, pose);
     }
 
     private static Vec3 offset(Vec3 vec, Direction face) {
