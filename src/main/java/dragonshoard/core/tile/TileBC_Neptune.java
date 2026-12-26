@@ -648,7 +648,9 @@ public abstract class TileBC_Neptune extends BlockEntity
 
     @Override
     public CompoundTag getUpdateTag() {
-        return super.getUpdateTag();
+        CompoundTag tag = super.getUpdateTag();
+        writeUpdateData(tag);
+        return tag;
     }
 
     @Override
