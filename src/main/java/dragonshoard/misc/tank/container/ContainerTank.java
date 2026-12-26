@@ -5,6 +5,7 @@ import dragonshoard.core.gui.ContainerBCTile;
 import dragonshoard.core.gui.widget.WidgetFluidTank;
 import dragonshoard.misc.tank.tile.TileTank;
 import dragonshoard.misc.tank.menu.TankMenus;
+import dragonshoard.misc.tank.debug.TankDebug;
 
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
@@ -61,6 +62,10 @@ public class ContainerTank extends ContainerBCTile<TileTank> {
         ItemStack singleContainer = original.copy();
         singleContainer.setCount(1);
 
+        TankDebug.log("GUI container transfer attempt at " + tile.getBlockPos()
+                + ", item=" + singleContainer
+                + ", tankBefore=" + tile.tank.getContentsString());
+
         FluidActionResult transfer = FluidUtil.tryEmptyContainer(
                 singleContainer,
                 tile.tank,
@@ -68,6 +73,11 @@ public class ContainerTank extends ContainerBCTile<TileTank> {
                 player,
                 true
         );
+
+        TankDebug.log("GUI container transfer result at " + tile.getBlockPos()
+                + ", success=" + transfer.isSuccess()
+                + ", tankAfter=" + tile.tank.getContentsString()
+                + ", returnedItem=" + transfer.getResult());
 
         if (!transfer.isSuccess()) {
             return ItemStack.EMPTY;
