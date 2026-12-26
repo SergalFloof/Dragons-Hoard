@@ -2,8 +2,6 @@ package dragonshoard.misc.pipes.item;
 
 import java.util.List;
 
-import com.mojang.authlib.GameProfile;
-
 import dragonshoard.api.pipes.core.IItemPipe;
 import dragonshoard.api.pipes.core.PipeApi;
 import dragonshoard.api.pipes.core.PipeDefinition;
