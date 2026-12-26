@@ -3,9 +3,19 @@ package dragonshoard.misc.tank.block;
 import dragonshoard.api.pipes.core.ICustomPipeConnection;
 import dragonshoard.api.properties.BuildCraftProperties;
 import dragonshoard.misc.tank.tile.TileTank;
+import dragonshoard.misc.tank.container.ContainerTank;
+import dragonshoard.misc.tank.menu.TankMenus;
 import dragonshoard.registry.BlockEntityReg;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraftforge.network.NetworkHooks;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -91,6 +101,44 @@ public class BlockTank extends BaseEntityBlock
     @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
+    }
+
+    @Override
+    public InteractionResult use(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            Player player,
+            InteractionHand hand,
+            BlockHitResult hit
+    ) {
+        if (!(level.getBlockEntity(pos) instanceof TileTank tank)) {
+            return InteractionResult.PASS;
+        }
+
+        if (level.isClientSide) {
+            return InteractionResult.SUCCESS;
+        }
+
+        if (player instanceof ServerPlayer serverPlayer) {
+            NetworkHooks.openScreen(
+                    serverPlayer,
+                    new SimpleMenuProvider(
+                            (containerId, inventory, menuPlayer) ->
+                                    new ContainerTank(
+                                            containerId,
+                                            inventory.player,
+                                            tank
+                                    ),
+                            Component.translatable(
+                                    state.getBlock().getDescriptionId()
+                            )
+                    ),
+                    buffer -> buffer.writeBlockPos(pos)
+            );
+        }
+
+        return InteractionResult.CONSUME;
     }
 
     // ---------------------------------------------------------------------
