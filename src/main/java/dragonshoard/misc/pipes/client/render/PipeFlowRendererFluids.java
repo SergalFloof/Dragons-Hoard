@@ -108,6 +108,31 @@ public enum PipeFlowRendererFluids
             Vec3 min = center.subtract(radius);
             Vec3 max = center.add(radius);
 
+            /*
+             * The side section represents the whole pipe arm, not only the
+             * short connector at its end. Extend horizontal fluid from the
+             * centre chamber to the pipe opening so the liquid remains
+             * visible along the complete pipe length while it moves.
+             */
+            if (face.getAxis() != Direction.Axis.Y) {
+                switch (face) {
+                    case EAST -> min = VecUtil.replaceValue(
+                            min, Direction.Axis.X, 0.74D
+                    );
+                    case WEST -> max = VecUtil.replaceValue(
+                            max, Direction.Axis.X, 0.26D
+                    );
+                    case SOUTH -> min = VecUtil.replaceValue(
+                            min, Direction.Axis.Z, 0.74D
+                    );
+                    case NORTH -> max = VecUtil.replaceValue(
+                            max, Direction.Axis.Z, 0.26D
+                    );
+                    default -> {
+                    }
+                }
+            }
+
             Vec3 renderOrigin = new Vec3(
                     x - offset.x,
                     y - offset.y,
