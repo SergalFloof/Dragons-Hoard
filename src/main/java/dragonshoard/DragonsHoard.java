@@ -10,6 +10,7 @@ import dragonshoard.core.marker.VolumeCache;
 import dragonshoard.misc.chunkloader.event.ChunkLoaderEvents;
 import dragonshoard.misc.chunkloader.fuel.ChunkLoaderFuels;
 import dragonshoard.misc.chunkloader.menu.ChunkLoaderMenus;
+import dragonshoard.misc.tank.menu.TankMenus;
 import dragonshoard.misc.pipes.core.PipeSystem;
 import dragonshoard.registry.AE2;
 import dragonshoard.registry.BlockEntityReg;
@@ -88,6 +89,7 @@ public class DragonsHoard {
         BlockEntityReg.register(modEventBus);
         FacadeItems.register(modEventBus);
         ChunkLoaderMenus.register(modEventBus);
+        TankMenus.register(modEventBus);
 
         if (ModList.get().isLoaded("ae2")) {
             AE2.register(modEventBus);
