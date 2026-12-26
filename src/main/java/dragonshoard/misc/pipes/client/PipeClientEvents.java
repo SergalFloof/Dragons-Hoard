@@ -149,7 +149,10 @@ public final class PipeClientEvents {
 
         if (blockId != null) {
             ModelResourceLocation blockModel =
-                    new ModelResourceLocation(blockId, "");
+                    net.minecraft.client.renderer.block.BlockModelShaper
+                            .stateToModelLocation(
+                                    BlockReg.PIPE_HOLDER.get().defaultBlockState()
+                            );
             models.put(blockModel, ModelPipe.INSTANCE);
         }
 
