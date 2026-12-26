@@ -70,6 +70,7 @@ public class DragonsHoard {
         
      // Register BuildCraft network messages.
         MessageMarker.register();
+        MessageUpdateTile.register();
         MessageContainer.register();
 
         // Finalize network channels during common setup.
