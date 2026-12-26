@@ -6,6 +6,7 @@ import java.util.List;
 
 import dragonshoard.core.client.render.fluid.FluidGuiRenderer;
 import dragonshoard.core.fluid.Tank;
+import dragonshoard.misc.tank.debug.TankDebug;
 import dragonshoard.core.gui.BuildCraftGui;
 import dragonshoard.core.gui.ContainerBC_Neptune;
 import dragonshoard.core.gui.GuiElementSimple;
@@ -73,6 +74,8 @@ public class WidgetFluidTank
             implements IInteractionElement {
 
         private final GuiIcon overlay;
+        private String lastLoggedFluid = "";
+        private int lastLoggedAmount = Integer.MIN_VALUE;
 
         private GuiElementFluidTank(
                 BuildCraftGui gui,
@@ -88,10 +91,27 @@ public class WidgetFluidTank
                 GuiGraphics graphics,
                 float partialTicks
         ) {
-            FluidStack fluid = tank.getFluidForRender();
+            FluidStack smoothedFluid = tank.getFluidForRender();
+            FluidStack fluid = smoothedFluid;
 
             if (fluid == null || fluid.isEmpty()) {
                 fluid = tank.getFluid();
+            }
+
+            String fluidName = fluid.isEmpty()
+                    ? "empty" : fluid.getFluid().toString();
+            int amount = fluid.isEmpty() ? 0 : fluid.getAmount();
+            if (!fluidName.equals(lastLoggedFluid)
+                    || amount != lastLoggedAmount) {
+                lastLoggedFluid = fluidName;
+                lastLoggedAmount = amount;
+                TankDebug.log("GUI render fluid state: fluid=" + fluidName
+                        + ", amount=" + amount + "mB"
+                        + ", tankStored=" + tank.getFluidAmount() + "mB"
+                        + ", capacity=" + tank.getCapacity() + "mB"
+                        + ", renderSource=" + (smoothedFluid == null
+                                || smoothedFluid.isEmpty()
+                                ? "local tank fallback" : "fluid smoother"));
             }
 
             if (!fluid.isEmpty() && tank.getCapacity() > 0) {
