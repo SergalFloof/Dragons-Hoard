@@ -22,15 +22,15 @@
   },
   "conditions": [
     {
-      "type": "minecraft:item_exists",
+      "type": "forge:item_exists",
       "item": "dragons_hoard:marker_connector"
     },
     {
-      "type": "minecraft:item_exists",
+      "type": "forge:item_exists",
       "item": "dragons_hoard:gear_wood"
     },
     {
-      "type": "minecraft:item_exists",
+      "type": "forge:item_exists",
       "item": "dragons_hoard:wrench"
     }
   ]
