@@ -157,8 +157,9 @@ public enum PipeFlowRendererFluids
                         min,
                         max,
                         vertexConsumer,
-                        sides
-                );
+                        sides,
+                        poseStack.last()
+            );
             } else {
                 FluidRenderer.renderFluid(
                         FluidSpriteType.FROZEN,
@@ -168,8 +169,9 @@ public enum PipeFlowRendererFluids
                         min,
                         max,
                         vertexConsumer,
-                        sides
-                );
+                        sides,
+                        poseStack.last()
+            );
             }
         }
 
@@ -210,7 +212,8 @@ public enum PipeFlowRendererFluids
                     min,
                     max,
                     vertexConsumer,
-                    sides
+                    sides,
+                    poseStack.last()
             );
 
             horizontalPosition +=
@@ -243,7 +246,8 @@ public enum PipeFlowRendererFluids
                     min,
                     max,
                     vertexConsumer,
-                    sides
+                    sides,
+                    poseStack.last()
             );
         }
     }
