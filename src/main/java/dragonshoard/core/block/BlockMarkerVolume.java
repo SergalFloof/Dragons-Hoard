@@ -4,6 +4,7 @@ package dragonshoard.core.block;
 import dragonshoard.core.tile.TileMarkerVolume;
 import dragonshoard.registry.BlockEntityReg;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -69,13 +70,39 @@ public class BlockMarkerVolume extends BlockMarkerBase {
             InteractionHand hand,
             BlockHitResult hit
     ) {
-        if (!level.isClientSide) {
-            if (level.getBlockEntity(pos) instanceof TileMarkerVolume volume) {
-                volume.onManualConnectionAttempt(player);
-            }
+        if (level.isClientSide) {
+            return InteractionResult.SUCCESS;
         }
 
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        if (!(level.getBlockEntity(pos) instanceof TileMarkerVolume volume)) {
+            player.sendSystemMessage(
+                    Component.literal(
+                            "[BuildCraft] ERROR: Volume Marker has no valid tile entity!"
+                    )
+            );
+            return InteractionResult.CONSUME;
+        }
+
+        boolean powered = level.hasNeighborSignal(pos);
+
+        int candidates = volume.getLocalCache()
+                .getValidConnections(pos)
+                .size();
+
+        volume.onManualConnectionAttempt(player);
+
+        boolean connected = volume.getCurrentConnection() != null;
+
+        player.sendSystemMessage(
+                Component.literal(
+                        "[BuildCraft] Volume Marker: "
+                        + "Powered=" + powered
+                        + ", Candidates=" + candidates
+                        + ", Connected=" + connected
+                )
+        );
+
+        return InteractionResult.CONSUME;
     }
 
     @Override
