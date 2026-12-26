@@ -5,6 +5,7 @@ import dragonshoard.api.properties.BuildCraftProperties;
 import dragonshoard.misc.tank.tile.TileTank;
 import dragonshoard.misc.tank.container.ContainerTank;
 import dragonshoard.misc.tank.menu.TankMenus;
+import dragonshoard.misc.tank.debug.TankDebug;
 import dragonshoard.registry.BlockEntityReg;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -121,6 +122,9 @@ public class BlockTank extends BaseEntityBlock
         }
 
         if (player instanceof ServerPlayer serverPlayer) {
+            TankDebug.log("GUI open requested by " + player.getName().getString()
+                    + " at " + pos
+                    + ", tank=" + tank.tank.getContentsString());
             NetworkHooks.openScreen(
                     serverPlayer,
                     new SimpleMenuProvider(
