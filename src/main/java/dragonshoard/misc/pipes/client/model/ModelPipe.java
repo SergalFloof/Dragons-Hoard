@@ -43,11 +43,23 @@ public enum ModelPipe implements BakedModel {
             ModelData modelData,
             RenderType renderType
     ) {
+        TilePipeHolder tile = modelData.get(TilePipeHolder.MODEL_DATA);
+
+        if (PipeRenderDebug.shouldLogModelCall()) {
+            PipeRenderDebug.log(
+                    "GET_QUADS side=" + side
+                            + ", renderType=" + renderType
+                            + ", state=" + state
+                            + ", modelDataEmpty=" + modelData.isEmpty()
+                            + ", tile=" + (tile == null ? "<null>" : tile.getClass().getSimpleName())
+                            + ", pipe=" + (tile == null || tile.getPipe() == null
+                                    ? "<null>" : tile.getPipe().getClass().getSimpleName())
+            );
+        }
+
         if (side != null) {
             return ImmutableList.of();
         }
-
-        TilePipeHolder tile = modelData.get(TilePipeHolder.MODEL_DATA);
 
         boolean translucent = renderType == RenderType.translucent();
 
@@ -64,6 +76,10 @@ public enum ModelPipe implements BakedModel {
                 );
             }
 
+            PipeRenderDebug.log(
+                    "GET_QUADS_RESULT defaultPipeModel translucent=" + translucent
+                            + ", quads=" + quads.size()
+            );
             return quads;
         }
 
@@ -73,6 +89,10 @@ public enum ModelPipe implements BakedModel {
             quads = PipeModelCacheAll.getCutoutModel(tile);
         }
 
+        PipeRenderDebug.log(
+                "GET_QUADS_RESULT tilePipe translucent=" + translucent
+                        + ", quads=" + quads.size()
+        );
         return quads;
     }
 
