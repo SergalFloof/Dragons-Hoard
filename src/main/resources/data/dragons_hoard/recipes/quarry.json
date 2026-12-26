@@ -31,7 +31,7 @@
   },
   "conditions": [
     {
-      "type": "minecraft:item_exists",
+      "type": "forge:item_exists",
       "item": "dragons_hoard:quarry"
     }
   ]
