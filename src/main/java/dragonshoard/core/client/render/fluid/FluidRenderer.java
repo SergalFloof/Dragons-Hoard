@@ -1,5 +1,6 @@
 package dragonshoard.core.client.render.fluid;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import dragonshoard.core.util.MathUtil;
@@ -81,6 +82,23 @@ public final class FluidRenderer {
             Vec3 max,
             VertexConsumer builder,
             boolean[] sideRender
+    ) {
+        renderFluid(
+                type, fluid, amount, capacity, min, max,
+                builder, sideRender, null
+        );
+    }
+
+    public static void renderFluid(
+            FluidSpriteType type,
+            FluidStack fluid,
+            double amount,
+            double capacity,
+            Vec3 min,
+            Vec3 max,
+            VertexConsumer builder,
+            boolean[] sideRender,
+            PoseStack.Pose pose
     ) {
         if (fluid == null || fluid.isEmpty()
                 || amount <= 0.0D
@@ -187,7 +205,7 @@ public final class FluidRenderer {
         // Top and bottom.
         if (sideRender[Direction.UP.ordinal()]) {
             renderFace(
-                    builder, sprite, frozenSprite,
+                    builder, sprite, frozenSprite, pose,
                     Direction.UP,
                     red, green, blue, alpha,
                     xTexDiff, yTexDiff, zTexDiff,
@@ -201,7 +219,7 @@ public final class FluidRenderer {
 
         if (sideRender[Direction.DOWN.ordinal()]) {
             renderFace(
-                    builder, sprite, frozenSprite,
+                    builder, sprite, frozenSprite, pose,
                     Direction.DOWN,
                     red, green, blue, alpha,
                     xTexDiff, yTexDiff, zTexDiff,
@@ -216,7 +234,7 @@ public final class FluidRenderer {
         // West and east.
         if (sideRender[Direction.WEST.ordinal()]) {
             renderFace(
-                    builder, sprite, frozenSprite,
+                    builder, sprite, frozenSprite, pose,
                     Direction.WEST,
                     red, green, blue, alpha,
                     xTexDiff, yTexDiff, zTexDiff,
@@ -230,7 +248,7 @@ public final class FluidRenderer {
 
         if (sideRender[Direction.EAST.ordinal()]) {
             renderFace(
-                    builder, sprite, frozenSprite,
+                    builder, sprite, frozenSprite, pose,
                     Direction.EAST,
                     red, green, blue, alpha,
                     xTexDiff, yTexDiff, zTexDiff,
@@ -245,7 +263,7 @@ public final class FluidRenderer {
         // North and south.
         if (sideRender[Direction.NORTH.ordinal()]) {
             renderFace(
-                    builder, sprite, frozenSprite,
+                    builder, sprite, frozenSprite, pose,
                     Direction.NORTH,
                     red, green, blue, alpha,
                     xTexDiff, yTexDiff, zTexDiff,
@@ -259,7 +277,7 @@ public final class FluidRenderer {
 
         if (sideRender[Direction.SOUTH.ordinal()]) {
             renderFace(
-                    builder, sprite, frozenSprite,
+                    builder, sprite, frozenSprite, pose,
                     Direction.SOUTH,
                     red, green, blue, alpha,
                     xTexDiff, yTexDiff, zTexDiff,
@@ -281,9 +299,10 @@ public final class FluidRenderer {
     }
 
     private static void renderFace(
-    		VertexConsumer builder,
+            VertexConsumer builder,
             TextureAtlasSprite sprite,
             SpriteFluidFrozen frozenSprite,
+            PoseStack.Pose pose,
             Direction face,
             float red,
             float green,
@@ -299,28 +318,28 @@ public final class FluidRenderer {
             double x4, double y4, double z4
     ) {
         renderVertex(
-                builder, sprite, frozenSprite, face,
+                builder, sprite, frozenSprite, pose, face,
                 red, green, blue, alpha,
                 xTexDiff, yTexDiff, zTexDiff,
                 texMap, x1, y1, z1
         );
 
         renderVertex(
-                builder, sprite, frozenSprite, face,
+                builder, sprite, frozenSprite, pose, face,
                 red, green, blue, alpha,
                 xTexDiff, yTexDiff, zTexDiff,
                 texMap, x2, y2, z2
         );
 
         renderVertex(
-                builder, sprite, frozenSprite, face,
+                builder, sprite, frozenSprite, pose, face,
                 red, green, blue, alpha,
                 xTexDiff, yTexDiff, zTexDiff,
                 texMap, x3, y3, z3
         );
 
         renderVertex(
-                builder, sprite, frozenSprite, face,
+                builder, sprite, frozenSprite, pose, face,
                 red, green, blue, alpha,
                 xTexDiff, yTexDiff, zTexDiff,
                 texMap, x4, y4, z4
@@ -328,9 +347,10 @@ public final class FluidRenderer {
     }
 
     private static void renderVertex(
-    		VertexConsumer builder,
+            VertexConsumer builder,
             TextureAtlasSprite sprite,
             SpriteFluidFrozen frozenSprite,
+            PoseStack.Pose pose,
             Direction face,
             float red,
             float green,
@@ -359,16 +379,30 @@ public final class FluidRenderer {
                 ? frozenSprite.getV(v)
                 : sprite.getV(v);
 
-        builder.vertex(x, y, z)
-                .color(red, green, blue, alpha)
-                .uv(textureU, textureV)
-                .uv2(240, 240)
-                .normal(
-                        face.getStepX(),
-                        face.getStepY(),
-                        face.getStepZ()
-                )
-                .endVertex();
+        if (pose == null) {
+            builder.vertex(x, y, z)
+                    .color(red, green, blue, alpha)
+                    .uv(textureU, textureV)
+                    .uv2(240, 240)
+                    .normal(
+                            face.getStepX(),
+                            face.getStepY(),
+                            face.getStepZ()
+                    )
+                    .endVertex();
+        } else {
+            builder.vertex(pose.pose(), (float) x, (float) y, (float) z)
+                    .color(red, green, blue, alpha)
+                    .uv(textureU, textureV)
+                    .uv2(240, 240)
+                    .normal(
+                            pose.normal(),
+                            (float) face.getStepX(),
+                            (float) face.getStepY(),
+                            (float) face.getStepZ()
+                    )
+                    .endVertex();
+        }
     }
 
     public static TextureAtlasSprite getFluidSprite(
