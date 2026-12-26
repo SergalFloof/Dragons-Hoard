@@ -133,7 +133,7 @@ public class WidgetFluidTank
             }
 
             if (overlay != null) {
-                overlay.drawCutInside(this);
+                overlay.drawCutInside(graphics, this);
             }
         }
 
