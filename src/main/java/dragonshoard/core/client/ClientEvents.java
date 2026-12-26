@@ -22,11 +22,14 @@ import dragonshoard.misc.pipes.core.flow.PipeFlowItems;
 import dragonshoard.misc.pipes.core.flow.PipeFlowRedstoneFlux;
 import dragonshoard.misc.pump.render.RenderPump;
 import dragonshoard.misc.tank.render.RenderTank;
+import dragonshoard.misc.tank.menu.TankMenus;
+import dragonshoard.misc.tank.gui.GuiTank;
 import dragonshoard.misc.quarry.render.RenderQuarry;
 import dragonshoard.registry.BlockEntityReg;
 import dragonshoard.core.client.model.MutableQuad;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
@@ -57,6 +60,10 @@ public final class ClientEvents {
         event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(
                 BlockReg.TANK.get(),
                 RenderType.cutout()
+        ));
+        event.enqueueWork(() -> MenuScreens.register(
+                TankMenus.TANK.get(),
+                GuiTank::new
         ));
     }
 
