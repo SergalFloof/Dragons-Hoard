@@ -19,6 +19,7 @@ import dragonshoard.registry.BlockEntityReg;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -69,6 +70,19 @@ public class TilePipeHolder extends BlockEntity implements IPipeHolder {
                     new PluggableHolder(this, direction)
             );
         }
+    }
+
+    // Client synchronization
+
+    @Override
+    public CompoundTag getUpdateTag() {
+        return saveWithoutMetadata();
+    }
+
+    @Override
+    @Nullable
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
     }
 
     // Persistence
