@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.minecraftforge.fluids.FluidStack;
+import dragonshoard.arboretum.core.fluids.Fluids;
 
 public final class FluidGuiRenderer {
     private FluidGuiRenderer() {
@@ -24,6 +25,22 @@ public final class FluidGuiRenderer {
             double endY
     ) {
         if (fluid == null || fluid.isEmpty()) {
+            return;
+        }
+
+        // Forestry's legacy fluid textures are not neutral tint masks.
+        // Render registered Forestry fluids using their defined liquid color
+        // instead of multiplying that color into the pre-colored texture.
+        Fluids forestryFluid = Fluids.getFluidDefinition(fluid);
+        if (forestryFluid != null) {
+            int color = forestryFluid.getParticleColor().getRGB();
+            graphics.fill(
+                    (int) Math.min(startX, endX),
+                    (int) Math.min(startY, endY),
+                    (int) Math.max(startX, endX),
+                    (int) Math.max(startY, endY),
+                    color
+            );
             return;
         }
 
