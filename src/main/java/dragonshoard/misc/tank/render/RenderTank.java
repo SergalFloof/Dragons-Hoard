@@ -1,14 +1,10 @@
 package dragonshoard.misc.tank.render;
 
-import java.util.HashMap;
-import java.util.Map;
-
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import dragonshoard.core.client.render.fluid.FluidRenderer;
 import dragonshoard.core.client.render.fluid.FluidSpriteType;
 import dragonshoard.core.fluid.FluidSmoother.FluidStackInterp;
-import dragonshoard.misc.tank.debug.TankDebug;
 import dragonshoard.misc.tank.tile.TileTank;
 
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -35,9 +31,6 @@ public class RenderTank implements BlockEntityRenderer<TileTank> {
 
     private static final Vec3 MAX_CONNECTED =
             new Vec3(0.86D, 1.0D - 1.0E-5D, 0.86D);
-
-    private static final Map<String, String> LAST_RENDER_STATE =
-            new HashMap<>();
 
     public RenderTank(BlockEntityRendererProvider.Context context) {
     }
@@ -67,9 +60,6 @@ public class RenderTank implements BlockEntityRenderer<TileTank> {
             FluidStack storedFluid = tile.tank.getFluid();
 
             if (storedFluid.isEmpty()) {
-                logRenderState(tile, "EMPTY; smoother="
-                        + describe(fluidForRender)
-                        + "; clientTank=empty");
                 return;
             }
 
@@ -87,18 +77,6 @@ public class RenderTank implements BlockEntityRenderer<TileTank> {
                 FluidSpriteType.STILL,
                 fluid
         );
-
-        logRenderState(tile,
-                "fluid=" + fluid.getFluid()
-                        + "; amount=" + amount
-                        + "; capacity=" + capacity
-                        + "; sprite=" + (sprite == null ? "NULL" : "OK")
-                        + "; tint=0x" + Integer.toHexString(
-                                net.minecraftforge.client.extensions.common
-                                        .IClientFluidTypeExtensions.of(fluid.getFluid())
-                                        .getTintColor(fluid))
-                        + "; smoother=" + describe(tile.getFluidForRender(partialTicks))
-                        + "; clientTank=" + tile.tank.getContentsString());
 
         if (sprite == null) {
             return;
@@ -132,24 +110,6 @@ public class RenderTank implements BlockEntityRenderer<TileTank> {
                 sideRender,
                 poseStack.last()
         );
-    }
-
-    private static String describe(FluidStackInterp fluid) {
-        if (fluid == null || fluid.fluid == null || fluid.fluid.isEmpty()) {
-            return "empty";
-        }
-
-        return fluid.fluid.getFluid() + "@" + fluid.amount;
-    }
-
-    private static void logRenderState(TileTank tile, String state) {
-        String key = tile.getLevel().dimension().location()
-                + "@" + tile.getBlockPos();
-        String previous = LAST_RENDER_STATE.put(key, state);
-
-        if (!state.equals(previous)) {
-            TankDebug.log("WORLD RENDER " + key + ": " + state);
-        }
     }
 
     private static boolean isFullyConnected(
