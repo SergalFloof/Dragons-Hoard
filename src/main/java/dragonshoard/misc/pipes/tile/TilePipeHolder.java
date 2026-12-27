@@ -1,7 +1,6 @@
 
 package dragonshoard.misc.pipes.tile;
 
-import java.io.IOException;
 import java.util.EnumMap;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -18,15 +17,10 @@ import dragonshoard.misc.pipes.core.Pipe;
 import dragonshoard.misc.pipes.core.PipeEventBus;
 import dragonshoard.misc.pipes.core.PluggableHolder;
 
-import dragonshoard.core.network.IPayloadReceiver;
-import dragonshoard.core.network.MessageUpdateTile;
-import dragonshoard.core.network.PacketBufferBC;
-import dragonshoard.core.util.MessageUtil;
 import dragonshoard.registry.BlockEntityReg;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import io.netty.buffer.Unpooled;
 
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.nbt.CompoundTag;
@@ -36,12 +30,10 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.client.model.data.ModelData;
 import net.minecraftforge.client.model.data.ModelProperty;
-import net.minecraftforge.fml.LogicalSide;
-import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.util.LazyOptional;
 
-public class TilePipeHolder extends BlockEntity implements IPipeHolder, IPayloadReceiver {
+public class TilePipeHolder extends BlockEntity implements IPipeHolder {
 
     private final EnumMap<Direction, PluggableHolder> pluggables =
             new EnumMap<>(Direction.class);
@@ -452,53 +444,11 @@ public class TilePipeHolder extends BlockEntity implements IPipeHolder, IPayload
             return;
         }
 
-        if (receiver == PipeMessageReceiver.FLOW) {
-            // Flow updates are frequent and already have a compact payload.
-            // Send that payload directly instead of relying on a block-entity
-            // update tag, which is intended for state synchronization.
-            PacketBufferBC payload = new PacketBufferBC(Unpooled.buffer());
-            writer.write(payload);
-
-            MessageUtil.sendToAllWatching(
-                    level,
-                    worldPosition,
-                    new MessageUpdateTile(worldPosition, payload)
-            );
-            return;
-        }
-
-        // Other holder state still uses the normal block-entity update path.
+        // Keep flow state on the same block-entity synchronization path as
+        // the rest of the holder. This guarantees the client receives the
+        // serialized fluid identity and section amounts together.
         BlockState state = getBlockState();
         level.sendBlockUpdated(worldPosition, state, state, 3);
-    }
-
-    @Override
-    public void receivePayload(
-            NetworkEvent.Context context,
-            PacketBufferBC buffer
-    ) throws IOException {
-        if (context.getDirection().getReceptionSide() != LogicalSide.CLIENT) {
-            return;
-        }
-
-        if (pipe == null || pipe.getFlow() == null) {
-            return;
-        }
-
-        // PipeFlow.sendCustomPayload writes a presence flag followed by the
-        // flow-specific payload id and its compact state data.
-        if (!buffer.readBoolean()) {
-            return;
-        }
-
-        int payloadId = buffer.readUnsignedShort();
-        pipe.getFlow().readPayload(payloadId, buffer, LogicalSide.CLIENT);
-
-        requestModelDataUpdate();
-        if (level != null) {
-            BlockState state = getBlockState();
-            level.sendBlockUpdated(worldPosition, state, state, 2);
-        }
     }
 
     @Override
