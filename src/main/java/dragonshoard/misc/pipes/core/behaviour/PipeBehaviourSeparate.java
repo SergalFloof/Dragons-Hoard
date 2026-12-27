@@ -2,6 +2,7 @@
 package dragonshoard.misc.pipes.core.behaviour;
 
 import dragonshoard.api.pipes.core.IPipe;
+import dragonshoard.api.pipes.core.IFlowFluid;
 import dragonshoard.api.pipes.core.PipeBehaviour;
 
 import net.minecraft.core.Direction;
@@ -19,6 +20,14 @@ public abstract class PipeBehaviourSeparate extends PipeBehaviour {
 
     @Override
     public boolean canConnect(Direction face, PipeBehaviour other) {
+        // Fluid pipes share one transport system, so different pipe
+        // behaviours must be allowed to join the same fluid network.
+        // Keep the material separation rule for item and other pipe types.
+        if (pipe.getFlow() instanceof IFlowFluid
+                && other.pipe.getFlow() instanceof IFlowFluid) {
+            return true;
+        }
+
         if (other instanceof PipeBehaviourSeparate) {
             return other.getClass() == getClass();
         }
