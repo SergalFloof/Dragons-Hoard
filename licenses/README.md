@@ -10,7 +10,7 @@ This directory contains complete upstream license texts where the applicable sou
 
 ## Still under review
 
-- **Immibis Core, Immibis's Peripherals, and Dimensional Anchors:** Nala reports using the latest archives. The official index currently lists 1.7.10 versions Core 59.1.4, Peripherals 59.0.3, and Dimensional Anchors 59.0.3. Inspect each archive's own `LICENSE.TXT`, verify the exact archive versions, and follow the modified AGPLv3 terms and special decompilation clause where applicable. Link to the author's official download index rather than bundling the original JARs.
+- **Immibis Core, Immibis's Peripherals, and Dimensional Anchors:** Nala confirmed that the archives used were the latest 1.7.10 releases listed by the author: Core 59.1.4, Peripherals 59.0.3, and Dimensional Anchors 59.0.3. The versions are confirmed; inspect each exact archive's own `LICENSE.TXT` and follow the modified AGPLv3 terms and special decompilation clause where applicable. Link to the author's official download index rather than bundling the original JARs.
 - **AE2 Stuff:** The source repository used for the port is `bdew-minecraft/ae2stuff`, which identifies itself as MIT licensed (copyright bdew, 2014–2020). The historical released mod is separately listed under MMPL; preserve the GitHub source's MIT notice for the code actually taken from that repository and record the exact commit.
 - **BuildCraft:** Determine the upstream version and license for each migrated file. BuildCraft's licensing changed across releases; preserve file-level headers.
 - **Other assets and dependencies:** Audit separately. A code license does not automatically establish the license for textures, sounds, documentation, or other assets.
