@@ -9,6 +9,7 @@ import dragonshoard.api.pipes.pluggable.IPlugDynamicRenderer;
 import dragonshoard.api.pipes.pluggable.PipePluggable;
 import dragonshoard.misc.pipes.client.PipeRegistryClient;
 import dragonshoard.misc.pipes.core.Pipe;
+import dragonshoard.misc.pipes.core.flow.PipeFlowFluids;
 import dragonshoard.misc.pipes.tile.TilePipeHolder;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -59,6 +60,7 @@ public class RenderPipeHolder implements BlockEntityRenderer<TilePipeHolder> {
                     pipe,
                     partialTicks,
                     poseStack,
+                    bufferSource,
                     buffer
             );
         } finally {
@@ -114,7 +116,8 @@ public class RenderPipeHolder implements BlockEntityRenderer<TilePipeHolder> {
             Pipe pipe,
             float partialTicks,
             PoseStack poseStack,
-            VertexConsumer buffer
+            MultiBufferSource bufferSource,
+            VertexConsumer cutoutBuffer
     ) {
         PipeFlow flow = pipe.getFlow();
 
@@ -123,7 +126,8 @@ public class RenderPipeHolder implements BlockEntityRenderer<TilePipeHolder> {
                     flow,
                     partialTicks,
                     poseStack,
-                    buffer
+                    bufferSource,
+                    cutoutBuffer
             );
         }
 
@@ -134,7 +138,7 @@ public class RenderPipeHolder implements BlockEntityRenderer<TilePipeHolder> {
                     behaviour,
                     partialTicks,
                     poseStack,
-                    buffer
+                    cutoutBuffer
             );
         }
     }
@@ -143,12 +147,20 @@ public class RenderPipeHolder implements BlockEntityRenderer<TilePipeHolder> {
             F flow,
             float partialTicks,
             PoseStack poseStack,
-            VertexConsumer buffer
+            MultiBufferSource bufferSource,
+            VertexConsumer cutoutBuffer
     ) {
         IPipeFlowRenderer<F> renderer =
                 PipeRegistryClient.getFlowRenderer(flow);
 
         if (renderer != null) {
+            // Fluid is a translucent surface inside the pipe, not part of
+            // the cutout pipe shell. Give it the proper render layer while
+            // leaving item flows and pipe behaviour on the existing layer.
+            VertexConsumer flowBuffer = flow instanceof PipeFlowFluids
+                    ? bufferSource.getBuffer(RenderType.translucent())
+                    : cutoutBuffer;
+
             renderer.render(
                     flow,
                     0,
@@ -156,7 +168,7 @@ public class RenderPipeHolder implements BlockEntityRenderer<TilePipeHolder> {
                     0,
                     partialTicks,
                     poseStack,
-                    buffer
+                    flowBuffer
             );
         }
     }
@@ -178,7 +190,7 @@ public class RenderPipeHolder implements BlockEntityRenderer<TilePipeHolder> {
                     0,
                     partialTicks,
                     poseStack,
-                    buffer
+                    cutoutBuffer
             );
         }
     }
