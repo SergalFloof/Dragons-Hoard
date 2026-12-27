@@ -243,6 +243,19 @@ public class TilePipeHolder extends BlockEntity implements IPipeHolder {
         tile.tick();
     }
 
+    public static void clientTick(
+            Level level,
+            BlockPos pos,
+            BlockState state,
+            TilePipeHolder tile
+    ) {
+        if (tile.pipe != null) {
+            // Fluid flow packets update interpolation targets. Advance the
+            // client flow every tick so every fluid pipe renders those updates.
+            tile.pipe.getFlow().onTick();
+        }
+    }
+
     public void tick() {
         if (level == null || level.isClientSide) {
             return;
