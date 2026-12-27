@@ -10,8 +10,8 @@ This directory contains complete upstream license texts where the applicable sou
 
 ## Still under review
 
-- **Immibis:** Determine the exact original mod/archive and inspect its individual `LICENSE.TXT`. The author changed licensing in April 2025 and states that terms vary by project and sometimes by file. Link to the official download index rather than bundling the original JARs.
-- **AE2 Stuff:** Resolve the difference between the MIT license in the GitHub source repository and the historical MMPL 1.0.1 listing on CurseForge by identifying the exact source revision used.
+- **Immibis Core, Immibis's Peripherals, and Dimensional Anchors:** Nala reports using the latest archives. The official index currently lists 1.7.10 versions Core 59.1.4, Peripherals 59.0.3, and Dimensional Anchors 59.0.3. Inspect each archive's own `LICENSE.TXT`, verify the exact archive versions, and follow the modified AGPLv3 terms and special decompilation clause where applicable. Link to the author's official download index rather than bundling the original JARs.
+- **AE2 Stuff:** The source repository used for the port is `bdew-minecraft/ae2stuff`, which identifies itself as MIT licensed (copyright bdew, 2014–2020). The historical released mod is separately listed under MMPL; preserve the GitHub source's MIT notice for the code actually taken from that repository and record the exact commit.
 - **BuildCraft:** Determine the upstream version and license for each migrated file. BuildCraft's licensing changed across releases; preserve file-level headers.
 - **Other assets and dependencies:** Audit separately. A code license does not automatically establish the license for textures, sounds, documentation, or other assets.
 
