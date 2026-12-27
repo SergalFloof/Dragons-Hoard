@@ -9,7 +9,6 @@ import dragonshoard.api.pipes.pluggable.IPlugDynamicRenderer;
 import dragonshoard.api.pipes.pluggable.PipePluggable;
 import dragonshoard.misc.pipes.client.PipeRegistryClient;
 import dragonshoard.misc.pipes.core.Pipe;
-import dragonshoard.misc.pipes.core.flow.PipeFlowFluids;
 import dragonshoard.misc.pipes.tile.TilePipeHolder;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -154,13 +153,6 @@ public class RenderPipeHolder implements BlockEntityRenderer<TilePipeHolder> {
                 PipeRegistryClient.getFlowRenderer(flow);
 
         if (renderer != null) {
-            // Fluid is a translucent surface inside the pipe, not part of
-            // the cutout pipe shell. Give it the proper render layer while
-            // leaving item flows and pipe behaviour on the existing layer.
-            VertexConsumer flowBuffer = flow instanceof PipeFlowFluids
-                    ? bufferSource.getBuffer(RenderType.translucent())
-                    : cutoutBuffer;
-
             renderer.render(
                     flow,
                     0,
@@ -168,7 +160,7 @@ public class RenderPipeHolder implements BlockEntityRenderer<TilePipeHolder> {
                     0,
                     partialTicks,
                     poseStack,
-                    flowBuffer
+                    cutoutBuffer
             );
         }
     }
