@@ -60,7 +60,8 @@ public class RenderPipeHolder implements BlockEntityRenderer<TilePipeHolder> {
                     partialTicks,
                     poseStack,
                     bufferSource,
-                    buffer
+                    buffer,
+                    bufferSource.getBuffer(RenderType.translucent())
             );
         } finally {
             poseStack.popPose();
@@ -116,7 +117,8 @@ public class RenderPipeHolder implements BlockEntityRenderer<TilePipeHolder> {
             float partialTicks,
             PoseStack poseStack,
             MultiBufferSource bufferSource,
-            VertexConsumer cutoutBuffer
+            VertexConsumer cutoutBuffer,
+            VertexConsumer fluidBuffer
     ) {
         PipeFlow flow = pipe.getFlow();
 
@@ -126,7 +128,7 @@ public class RenderPipeHolder implements BlockEntityRenderer<TilePipeHolder> {
                     partialTicks,
                     poseStack,
                     bufferSource,
-                    cutoutBuffer
+                    fluidBuffer
             );
         }
 
