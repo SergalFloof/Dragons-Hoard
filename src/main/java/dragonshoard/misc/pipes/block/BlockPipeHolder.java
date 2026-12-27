@@ -202,7 +202,11 @@ public class BlockPipeHolder extends BaseEntityBlock {
             BlockEntityType<T> type
     ) {
         if (level.isClientSide) {
-            return null;
+            return createTickerHelper(
+                    type,
+                    BlockEntityReg.PIPE_HOLDER.get(),
+                    TilePipeHolder::clientTick
+            );
         }
 
         return createTickerHelper(
