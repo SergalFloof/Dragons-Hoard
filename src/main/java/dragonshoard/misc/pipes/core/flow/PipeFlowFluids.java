@@ -135,18 +135,17 @@ public class PipeFlowFluids extends PipeFlow implements IFlowFluid, IDebuggable 
             }
         }
 
-        // The holder's initial/update NBT is the transport for pipe state.
-        // Seed the client render snapshot from the server's persisted section
-        // amounts so the renderer has fluid immediately after every update.
-        if (pipe.getHolder().getPipeWorld() != null
-                && pipe.getHolder().getPipeWorld().isClientSide) {
-            clientFluid = currentFluid == null ? null : currentFluid.copy();
+        // This flow is also constructed while a client block entity is
+        // loading its NBT, before the holder necessarily has a Level assigned.
+        // Do not gate the render snapshot on getPipeWorld(): that can be null
+        // during the initial chunk load, leaving clientFluid permanently empty
+        // until another fluid packet happens to arrive.
+        clientFluid = currentFluid == null ? null : currentFluid.copy();
 
-            for (Section section : sections.values()) {
-                section.target = section.amount;
-                section.clientAmountLast = section.amount;
-                section.clientAmountThis = section.amount;
-            }
+        for (Section section : sections.values()) {
+            section.target = section.amount;
+            section.clientAmountLast = section.amount;
+            section.clientAmountThis = section.amount;
         }
     }
 
