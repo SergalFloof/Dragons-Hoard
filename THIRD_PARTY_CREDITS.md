@@ -16,17 +16,17 @@ This document records third-party projects whose code, assets, designs, APIs, or
 - **Important conditions:** The CCPL permits use of its code and assets in other Minecraft mods only on a non-commercial basis, requires the resulting source to be made available at no cost, and requires covered copied/modified material to remain under the CCPL. Review the complete license before distribution.
 - **Credits:** ComputerCraft was originally created by Daniel Ratcliffe. Retain the original project's notices and the credits included with the relevant ROM resources.
 
-### Immibis's Peripherals
+### Immibis projects: Core, Peripherals, and Dimensional Anchors
 
-- **Original project:** Immibis's Peripherals (ComputerCraft peripheral addon)
 - **Original creator:** immibis.
-- **Official project/download index:** https://www.immibis.com/minecraft/
+- **Official project/download index:** https://www.immibis.com/minecraft/series1/i-understand-the-license-has-probably-changed/
 - **Official licensing information:** https://www.immibis.com/minecraft/licensing
-- **Original project reference:** https://ccf.squiddev.cc/topic/3728-mc-1710-cc-165-immibiss-peripherals.html
-- **Material used:** Dragons-Hoard contains peripherals identified in the source as Immibis-derived, including RFID and magnetic-card functionality. The exact original mod version and corresponding source files still need to be matched.
-- **License status:** Do not assume one license applies to every Immibis file. The author changed the licensing of the Series 1 mods in April 2025. The official licensing page states that terms vary by mod and, in some cases, by file; each downloaded archive should be checked for its own `LICENSE.TXT`.
-- **Distribution approach:** Dragons-Hoard should link users to the author's official download index for the original Immibis mod(s). Do not bundle or rehost the original Immibis mod JARs as part of Dragons-Hoard. The fact that portions were recovered by decompiling an older JAR does not remove the need to comply with the license applicable to those portions.
-- **Pending:** Identify the exact Immibis Peripherals and Immibis Core versions used, inspect the matching archives' license files, and map every derived file to its source.
+- **Projects used:** Immibis Core, Immibis's Peripherals, and Dimensional Anchors.
+- **Version identification:** Nala reports using the latest available versions of all three projects from the author's official download index. The index currently lists Minecraft 1.7.10 releases as Immibis Core **59.1.4**, Immibis's Peripherals **59.0.3**, and Dimensional Anchors **59.0.3**. These are recorded as the likely version identifiers pending confirmation against the exact archives used in the port.
+- **Source availability:** The source for the older releases used in this migration was not available as a normal source repository; the code was recovered by decompiling the original mod archives. Link users to the author's official download index for the original mods rather than bundling or rehosting those JARs.
+- **License status:** The author changed the licensing of the Series 1 mods in April 2025. The current licensing page applies the author's modified AGPLv3 terms to all versions of Immibis's Peripherals, Dimensional Anchors other than the special PR1/PR2/PR3 releases, and Immibis Core versions newer than 49.0.7. Each archive should contain its own `LICENSE.TXT`, which must be checked and preserved. The Core version range 48.0.1 through 51.0.1 also contains ComputerCraft interface files whose licensing status the author identifies as unclear; verify the exact Core archive and exclude or separately resolve any such files if present.
+- **Important decompilation condition:** The author's modified AGPL text includes a special permission for works that were never published in source form. It permits decompilation, but if the resulting decompiled work is conveyed in source or object form, that special clause must be removed and distribution must comply with the remainder of the license. This needs a careful review before release; do not assume that linking the original downloads alone satisfies the license.
+- **Pending:** Confirm the exact three archive versions and inspect each archive's own `LICENSE.TXT`; map the derived code to the original mod; preserve all required notices; and determine the compliant source-distribution terms for our decompiled and modified ports.
 
 ### Forestry
 
@@ -50,11 +50,12 @@ This document records third-party projects whose code, assets, designs, APIs, or
 
 - **Original project:** AE2 Stuff (not Applied Energistics 2)
 - **Original creator:** bdew.
-- **Source:** https://github.com/bdew-minecraft/ae2stuff
-- **Project page:** https://old-minecraft.bdew.net/ae2-stuff/
-- **License status:** The GitHub source repository contains an MIT license file, while the historical CurseForge project license page identifies the Minecraft Mod Public License (MMPL) 1.0.1. These records conflict. We must identify the exact source revision and files used in the Dragons-Hoard port before selecting and reproducing the applicable license.
-- **Material used:** The AE2 Stuff-derived additions are maintained in the AE2 Stuff portion of Dragons-Hoard. This entry is specifically for AE2 Stuff and must not be confused with the separate Applied Energistics 2 dependency.
-- **Pending:** Verify source provenance and resolve the license discrepancy. Do not treat the MIT file or MMPL listing as conclusive until the exact upstream version is identified.
+- **Source used for the port:** https://github.com/bdew-minecraft/ae2stuff
+- **Original creator:** bdew.
+- **License for the GitHub source used:** The repository identifies itself as MIT licensed and its `LICENSE.txt` carries the notice `Copyright (c) bdew, 2014 - 2020`. The MIT notice must be reproduced with the derived code and substantial portions.
+- **Historical distribution distinction:** The old AE2 Stuff project page and CurseForge listing identify the released mod under MMPL-1.0/1.0.1. That is a separate provenance record for the historical downloadable mod. Since the Dragons-Hoard port was taken from bdew's GitHub repository, we should attribute the GitHub source and follow the license in that repository for the source files actually used. Keep the historical MMPL note so it is not confused with the GitHub source license.
+- **Material used:** AE2 Stuff-derived additions are maintained in the AE2 Stuff portion of Dragons-Hoard. This is AE2 Stuff, not Applied Energistics 2 itself.
+- **Pending:** Confirm the exact Git commit/revision used for the port, retain its MIT copyright and permission notice, and map imported files to the upstream source.
 
 ### BuildCraft-derived code
 
