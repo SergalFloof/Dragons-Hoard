@@ -1,22 +1,23 @@
 
 package dragonshoard.misc.pipes.tile;
 
-import java.util.EnumMap;
 import java.io.IOException;
+import java.util.EnumMap;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import com.mojang.authlib.GameProfile;
 
 import dragonshoard.api.pipes.core.IPipe;
-import dragonshoard.api.pipes.core.IPipeHolder.PipeMessageReceiver;
 import dragonshoard.api.pipes.core.IPipeHolder;
+import dragonshoard.api.pipes.core.IPipeHolder.PipeMessageReceiver;
 import dragonshoard.api.pipes.core.PipeApi;
 import dragonshoard.api.pipes.core.PipeEvent;
 import dragonshoard.api.pipes.pluggable.PipePluggable;
 import dragonshoard.misc.pipes.core.Pipe;
 import dragonshoard.misc.pipes.core.PipeEventBus;
 import dragonshoard.misc.pipes.core.PluggableHolder;
+
 import dragonshoard.core.network.IPayloadReceiver;
 import dragonshoard.core.network.MessageUpdateTile;
 import dragonshoard.core.network.PacketBufferBC;
@@ -25,17 +26,18 @@ import dragonshoard.registry.BlockEntityReg;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import io.netty.buffer.Unpooled;
+
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.client.model.data.ModelData;
+import net.minecraftforge.client.model.data.ModelProperty;
 import net.minecraftforge.fml.LogicalSide;
 import net.minecraftforge.network.NetworkEvent;
-import net.minecraftforge.client.model.data.ModelProperty;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.util.LazyOptional;
 
