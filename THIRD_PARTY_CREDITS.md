@@ -11,7 +11,7 @@ This document records third-party projects whose code, assets, designs, APIs, or
 - **Original project:** ComputerCraft
 - **Original creator:** Daniel "dan200" Ratcliffe; the project also credits contributors including Aaron "Cloudy" Mills and program contributors named in ComputerCraft's own credits.
 - **Source:** https://github.com/dan200/ComputerCraft
-- **License:** ComputerCraft Public License (CCPL) 1.0.0.
+- **License:** ComputerCraft Public License (CCPL) 1.0.0. The complete upstream text is included at [licenses/computercraft/CCPL-1.0.0.txt](licenses/computercraft/CCPL-1.0.0.txt).
 - **Material used:** ComputerCraft-derived computer functionality, APIs, and ROM/help resources are present in the Dragons-Hoard source tree. The exact file-by-file provenance still needs to be recorded.
 - **Important conditions:** The CCPL permits use of its code and assets in other Minecraft mods only on a non-commercial basis, requires the resulting source to be made available at no cost, and requires covered copied/modified material to remain under the CCPL. Review the complete license before distribution.
 - **Credits:** ComputerCraft was originally created by Daniel Ratcliffe. Retain the original project's notices and the credits included with the relevant ROM resources.
@@ -33,7 +33,7 @@ This document records third-party projects whose code, assets, designs, APIs, or
 - **Original project:** Forestry
 - **Original author:** SirSengir, with contributors including CovertJaguar, Player, MysteriousAges, Binnie, RichardG, cpw, and others acknowledged by the project.
 - **Source:** https://github.com/ForestryMC/ForestryMC
-- **License:** GNU Lesser General Public License version 3 (LGPL-3.0), according to the Forestry project's published license notice.
+- **License:** The upstream `mc-1.12` branch supplies an LGPL-3.0 license text with additional permissions. The exact file is included at [licenses/forestry/LGPL-3.0-with-additional-permissions.txt](licenses/forestry/LGPL-3.0-with-additional-permissions.txt).
 - **Material used:** Forestry-derived code and resources are present in the Arboretum/Forestry portions of Dragons-Hoard. Exact source revision and file mapping remain to be completed.
 - **Pending:** Include the exact license text and preserve the applicable copyright headers/notices for the source revision used.
 
@@ -42,7 +42,7 @@ This document records third-party projects whose code, assets, designs, APIs, or
 - **Original project:** Binnie's Mods, including its Forestry addons such as Extra Bees, Extra Trees, and Genetics.
 - **Original creator/project:** Binnie and the Binnie's Mods contributors.
 - **Source:** https://github.com/ForestryMC/Binnie
-- **License:** The source repository's `LICENSE.txt` is LGPL-3.0 with additional permissions. Use that exact license file rather than substituting a generic LGPL notice.
+- **License:** The source repository's `LICENSE.txt` is LGPL-3.0 with additional permissions. Its complete text is included at [licenses/binnie/LGPL-3.0-with-additional-permissions.txt](licenses/binnie/LGPL-3.0-with-additional-permissions.txt).
 - **Material used:** Binnie-derived systems and resources are present in the Arboretum/Genetics portions of Dragons-Hoard.
 - **Pending:** Record the source revision and file mapping, and include the complete original `LICENSE.txt` and required notices.
 
