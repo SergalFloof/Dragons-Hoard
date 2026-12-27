@@ -423,6 +423,21 @@ public class TilePipeHolder extends BlockEntity implements IPipeHolder {
             IWriter writer
     ) {
         setChanged();
+
+        if (level == null || level.isClientSide) {
+            return;
+        }
+
+        // PipeFlow payloads previously stopped here: marking the chunk dirty
+        // does not send a packet to tracking clients. Send the holder's complete
+        // update tag, which contains the pipe flow NBT and its fluid sections.
+        BlockState state = getBlockState();
+        level.sendBlockUpdated(
+                worldPosition,
+                state,
+                state,
+                3
+        );
     }
 
     @Override
