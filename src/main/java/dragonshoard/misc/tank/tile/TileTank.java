@@ -225,8 +225,11 @@ public class TileTank extends TileBC_Neptune
         // Do not consume a can unless the tank accepts all of its contents.
         if (simulatedFill != contained.getAmount()) {
             TankDebug.log("HAND transfer rejected at " + getBlockPos()
-                    + ": tank cannot accept the complete can.");
-            return false;
+                    + ": tank cannot accept the complete can; interaction consumed.");
+            // This is still a filled fluid container interaction. Do not let
+            // BlockTank fall through and open the GUI just because the tank
+            // cannot accept the entire container.
+            return true;
         }
 
         isPlayerInteracting = true;
