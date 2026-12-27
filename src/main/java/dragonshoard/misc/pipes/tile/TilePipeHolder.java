@@ -2,12 +2,14 @@
 package dragonshoard.misc.pipes.tile;
 
 import java.util.EnumMap;
+import java.io.IOException;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import com.mojang.authlib.GameProfile;
 
 import dragonshoard.api.pipes.core.IPipe;
+import dragonshoard.api.pipes.core.IPipeHolder.PipeMessageReceiver;
 import dragonshoard.api.pipes.core.IPipeHolder;
 import dragonshoard.api.pipes.core.PipeApi;
 import dragonshoard.api.pipes.core.PipeEvent;
@@ -15,22 +17,29 @@ import dragonshoard.api.pipes.pluggable.PipePluggable;
 import dragonshoard.misc.pipes.core.Pipe;
 import dragonshoard.misc.pipes.core.PipeEventBus;
 import dragonshoard.misc.pipes.core.PluggableHolder;
+import dragonshoard.core.network.IPayloadReceiver;
+import dragonshoard.core.network.MessageUpdateTile;
+import dragonshoard.core.network.PacketBufferBC;
+import dragonshoard.core.util.MessageUtil;
 import dragonshoard.registry.BlockEntityReg;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import io.netty.buffer.Unpooled;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.client.model.data.ModelData;
+import net.minecraftforge.fml.LogicalSide;
+import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.client.model.data.ModelProperty;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.util.LazyOptional;
 
-public class TilePipeHolder extends BlockEntity implements IPipeHolder {
+public class TilePipeHolder extends BlockEntity implements IPipeHolder, IPayloadReceiver {
 
     private final EnumMap<Direction, PluggableHolder> pluggables =
             new EnumMap<>(Direction.class);
@@ -441,16 +450,53 @@ public class TilePipeHolder extends BlockEntity implements IPipeHolder {
             return;
         }
 
-        // PipeFlow payloads previously stopped here: marking the chunk dirty
-        // does not send a packet to tracking clients. Send the holder's complete
-        // update tag, which contains the pipe flow NBT and its fluid sections.
+        if (receiver == PipeMessageReceiver.FLOW) {
+            // Flow updates are frequent and already have a compact payload.
+            // Send that payload directly instead of relying on a block-entity
+            // update tag, which is intended for state synchronization.
+            PacketBufferBC payload = new PacketBufferBC(Unpooled.buffer());
+            writer.write(payload);
+
+            MessageUtil.sendToAllWatching(
+                    level,
+                    worldPosition,
+                    new MessageUpdateTile(worldPosition, payload)
+            );
+            return;
+        }
+
+        // Other holder state still uses the normal block-entity update path.
         BlockState state = getBlockState();
-        level.sendBlockUpdated(
-                worldPosition,
-                state,
-                state,
-                3
-        );
+        level.sendBlockUpdated(worldPosition, state, state, 3);
+    }
+
+    @Override
+    public void receivePayload(
+            NetworkEvent.Context context,
+            PacketBufferBC buffer
+    ) throws IOException {
+        if (context.getDirection().getReceptionSide() != LogicalSide.CLIENT) {
+            return;
+        }
+
+        if (pipe == null || pipe.getFlow() == null) {
+            return;
+        }
+
+        // PipeFlow.sendCustomPayload writes a presence flag followed by the
+        // flow-specific payload id and its compact state data.
+        if (!buffer.readBoolean()) {
+            return;
+        }
+
+        int payloadId = buffer.readUnsignedShort();
+        pipe.getFlow().readPayload(payloadId, buffer, LogicalSide.CLIENT);
+
+        requestModelDataUpdate();
+        if (level != null) {
+            BlockState state = getBlockState();
+            level.sendBlockUpdated(worldPosition, state, state, 2);
+        }
     }
 
     @Override
