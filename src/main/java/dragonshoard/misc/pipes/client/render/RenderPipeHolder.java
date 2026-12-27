@@ -61,7 +61,7 @@ public class RenderPipeHolder implements BlockEntityRenderer<TilePipeHolder> {
                     poseStack,
                     bufferSource,
                     buffer,
-                    bufferSource.getBuffer(RenderType.translucent())
+                    buffer
             );
         } finally {
             poseStack.popPose();
