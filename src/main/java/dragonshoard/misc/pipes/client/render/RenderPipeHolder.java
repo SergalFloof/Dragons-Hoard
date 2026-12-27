@@ -177,7 +177,7 @@ public class RenderPipeHolder implements BlockEntityRenderer<TilePipeHolder> {
             B behaviour,
             float partialTicks,
             PoseStack poseStack,
-            VertexConsumer buffer
+            VertexConsumer cutoutBuffer
     ) {
         IPipeBehaviourRenderer<B> renderer =
                 PipeRegistryClient.getBehaviourRenderer(behaviour);
